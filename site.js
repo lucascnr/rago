@@ -23,7 +23,7 @@ document.addEventListener("focusin", (event) => {
 matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false));
 
 // O leitor nativo continua disponível sem JavaScript.
-function setupFilm(video) {
+function setupFilm(video, language = "pt") {
   const screen = video.closest(".screen");
   const play = screen.querySelector(".video-play");
   const watch = document.querySelector(".watch");
@@ -61,8 +61,8 @@ function setupFilm(video) {
     showCover(true);
     // Repor a capa em vez de sobrepor o botão ao texto do último fotograma.
     video.load();
-    play.querySelector(".film-title").textContent = "Ver novamente";
-    play.setAttribute("aria-label", "Ver novamente 00:56 — Apresentação da RAGO");
+    play.querySelector(".film-title").textContent = language === "en" ? "Watch again" : "Ver novamente";
+    play.setAttribute("aria-label", language === "en" ? "Watch again, 00:56, RAGO introduction" : "Ver novamente 00:56 — Apresentação da RAGO");
     document.querySelector(".film-info .services-link").hidden = true;
     document.querySelector(".film-info .next").hidden = false;
     if (focused) play.focus({ preventScroll: true });
@@ -76,11 +76,11 @@ function setupFilm(video) {
   showCover(true);
 }
 
-function setupCalculator(calculator) {
+function setupCalculator(calculator, language = "pt") {
   const requests = document.getElementById("pedidos");
   const minutes = document.getElementById("minutos");
   const reset = calculator.querySelector("button");
-  const number = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 2 });
+  const number = new Intl.NumberFormat(language === "en" ? "en-GB" : "pt-PT", { maximumFractionDigits: 2 });
   function calculate() {
     const count = requests.valueAsNumber;
     const time = minutes.valueAsNumber;
@@ -88,7 +88,9 @@ function setupCalculator(calculator) {
     document.getElementById("saved").textContent = time;
     document.getElementById("hours").textContent = number.format((count * time) / 60);
     document.getElementById("calculation").textContent =
-      count + " pedidos × " + time + (time === 1 ? " minuto" : " minutos") + " ÷ 60";
+      language === "en"
+        ? count + (count === 1 ? " request × " : " requests × ") + time + (time === 1 ? " minute" : " minutes") + " ÷ 60"
+        : count + " pedidos × " + time + (time === 1 ? " minuto" : " minutos") + " ÷ 60";
   }
   calculator.addEventListener("input", calculate);
   reset.addEventListener("click", () => {
@@ -261,12 +263,12 @@ function setupContact(form) {
   loadVerification();
 }
 
-function setupEmailCopy(button, address, feedback) {
+function setupEmailCopy(button, address, feedback, language = "pt") {
   button.hidden = false;
   button.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(address.textContent.trim());
-      feedback.textContent = "Endereço de e-mail copiado.";
+      feedback.textContent = language === "en" ? "Email address copied." : "Endereço de e-mail copiado.";
     } catch {
       const selection = window.getSelection();
       if (selection) {
@@ -275,17 +277,18 @@ function setupEmailCopy(button, address, feedback) {
         selection.removeAllRanges();
         selection.addRange(range);
       }
-      feedback.textContent = "Copie o endereço de e-mail selecionando o texto.";
+      feedback.textContent = language === "en" ? "Select the email address to copy it." : "Copie o endereço de e-mail selecionando o texto.";
     }
   });
 }
 
 const video = document.getElementById("filme");
+const language = document.documentElement.lang.startsWith("en") ? "en" : "pt";
 const calculator = document.querySelector(".calculator");
 const form = document.getElementById("contact-form");
-if (video) setupFilm(video);
-if (calculator) setupCalculator(calculator);
+if (video) setupFilm(video, language);
+if (calculator) setupCalculator(calculator, language);
 if (form) setupContact(form);
 
 const emailCopy = document.querySelector(".copy-email");
-if (emailCopy) setupEmailCopy(emailCopy, document.getElementById("contact-email-address"), document.getElementById("copy-email-feedback"));
+if (emailCopy) setupEmailCopy(emailCopy, document.getElementById("contact-email-address"), document.getElementById("copy-email-feedback"), language);

@@ -1650,3 +1650,27 @@ textarea {
 .copy-email { color: #c6e8f7; border: 1px solid #536984; border-radius: .5rem; min-height: 44px; padding: .5rem .85rem; background: transparent; }
 .copy-email:hover { color: white; border-color: #42c7e9; }
 #copy-email-feedback:empty { display: none; }
+
+/* Language choice remains visible outside the mobile menu. */
+.nav-actions { display: flex; align-items: center; justify-self: end; gap: .9rem; }
+.language-switch { display: flex; align-items: center; flex: none; gap: .15rem; border: 1px solid #536984; border-radius: .6rem; padding: .18rem; }
+.language-switch a { display: grid; place-items: center; min-width: 2rem; min-height: 2.45rem; color: #c4d5e7; font-size: .79rem; font-weight: 650; border-radius: .4rem; }
+.language-switch a[aria-current="true"] { background: #193956; color: #b7f2ff; }
+.language-switch a:hover { color: white; background: #193956; }
+.navlinks .nav-mobile-diagnostic { display: none; }
+.film-language-note { font-size: .9rem; color: #c4d5e7; margin: 0; flex-basis: 100%; }
+@media (min-width: 851px) {
+  .nav { grid-template-columns: auto minmax(0, 1fr) max-content; gap: .9rem; }
+  .navlinks { justify-content: center; gap: clamp(.85rem, 2.6vw, 2.4rem); }
+  .navlinks a { white-space: nowrap; }
+  .nav-actions .button { white-space: nowrap; }
+}
+@media (max-width: 850px) {
+  .nav-actions { grid-column: 2; grid-row: 1; gap: .55rem; }
+}
+@media (max-width: 520px) {
+  .nav-actions > .button { display: none; }
+  .navlinks .nav-mobile-diagnostic { display: flex; }
+}
+
+html[lang^="en"] .film-info { flex-wrap: wrap; }
