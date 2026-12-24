@@ -981,6 +981,7 @@ textarea {
 }
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
@@ -996,6 +997,14 @@ textarea {
   display: flex;
   align-items: center;
   min-height: 44px;
+}
+
+.footer .footer-social {
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.footer-social svg {
+  flex: none;
 }
 
 /* Navegação e ecrãs compactos */
