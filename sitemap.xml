@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rago.pt/</loc></url>
-  <url><loc>https://rago.pt/especialista/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.rago.pt/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.rago.pt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rago.pt/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rago.pt/" />
+  </url>
+  <url>
+    <loc>https://www.rago.pt/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.rago.pt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rago.pt/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rago.pt/" />
+  </url>
+  <url>
+    <loc>https://www.rago.pt/especialista/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.rago.pt/especialista/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rago.pt/en/specialist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rago.pt/especialista/" />
+  </url>
+  <url>
+    <loc>https://www.rago.pt/en/specialist/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.rago.pt/especialista/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rago.pt/en/specialist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rago.pt/especialista/" />
+  </url>
 </urlset>
