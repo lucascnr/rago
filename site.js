@@ -261,9 +261,31 @@ function setupContact(form) {
   loadVerification();
 }
 
+function setupEmailCopy(button, address, feedback) {
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      feedback.textContent = "Endereço de e-mail copiado.";
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      feedback.textContent = "Copie o endereço de e-mail selecionando o texto.";
+    }
+  });
+}
+
 const video = document.getElementById("filme");
 const calculator = document.querySelector(".calculator");
 const form = document.getElementById("contact-form");
 if (video) setupFilm(video);
 if (calculator) setupCalculator(calculator);
 if (form) setupContact(form);
+
+const emailCopy = document.querySelector(".copy-email");
+if (emailCopy) setupEmailCopy(emailCopy, document.getElementById("contact-email-address"), document.getElementById("copy-email-feedback"));

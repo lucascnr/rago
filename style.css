@@ -1642,3 +1642,11 @@ textarea {
 .social-contact-actions { display: grid; gap: .85rem; }
 .contact .social-contact-actions .button { margin: 0; justify-content: space-between; }
 @media (max-width: 760px) { .social-contact { border-top: 1px solid var(--line); padding-top: 2rem; } }
+
+.contact-email { display: grid; gap: .75rem; }
+.contact .contact-email .button { margin: 0; justify-content: space-between; }
+.contact-email-address { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.contact .contact-email-address .link { margin: 0; overflow-wrap: anywhere; user-select: text; }
+.copy-email { color: #c6e8f7; border: 1px solid #536984; border-radius: .5rem; min-height: 44px; padding: .5rem .85rem; background: transparent; }
+.copy-email:hover { color: white; border-color: #42c7e9; }
+#copy-email-feedback:empty { display: none; }

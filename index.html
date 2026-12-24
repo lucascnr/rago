@@ -29,8 +29,8 @@
     <link rel="icon" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" sizes="64x64" href="/assets/favicon-64.png" />
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=8" />
-    <script defer src="/site.js?v=5"></script>
+    <link rel="stylesheet" href="/style.css?v=9" />
+    <script defer src="/site.js?v=6"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -41,6 +41,7 @@
             "name": "RAGO",
             "url": "https://rago.pt/",
             "logo": "https://rago.pt/assets/logo.png",
+            "email": "contacto@rago.pt",
             "sameAs": ["https://www.instagram.com/rago.pt/", "https://www.linkedin.com/company/mimo-media/"]
           },
           {
@@ -94,6 +95,7 @@
           <a href="#servicos">Serviços</a>
           <a href="#metodo">Como trabalhamos</a>
           <a href="/especialista/">O especialista</a>
+        <a href="mailto:contacto@rago.pt">contacto@rago.pt</a>
         </div>
         <a class="button outline" href="#contacto"
           >Marcar diagnóstico <svg aria-hidden="true"><use href="#arrow" /></svg
@@ -441,7 +443,15 @@
           </div>
           <div class="social-contact">
             <h3>Pedido de diagnóstico</h3>
-            <p>Envie-nos uma mensagem através do Instagram ou do LinkedIn. Conte-nos brevemente o que pretende melhorar e combinamos uma primeira reunião.</p>
+            <p>Envie-nos uma mensagem por e-mail, Instagram ou LinkedIn. Conte-nos brevemente o que pretende melhorar e combinamos uma primeira reunião.</p>
+            <div class="contact-email">
+              <a class="button" href="mailto:contacto@rago.pt?subject=Reuni%C3%A3o%20de%20diagn%C3%B3stico">Enviar e-mail <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+              <div class="contact-email-address">
+                <a class="link" id="contact-email-address" href="mailto:contacto@rago.pt">contacto@rago.pt</a>
+                <button class="copy-email" type="button" hidden>Copiar e-mail</button>
+              </div>
+              <p class="form-help" id="copy-email-feedback" role="status"></p>
+            </div>
             <div class="social-contact-actions">
               <a class="button" href="https://www.instagram.com/rago.pt/" target="_blank" rel="noopener noreferrer">Contactar pelo Instagram <svg aria-hidden="true"><use href="#arrow" /></svg></a>
               <a class="button" href="https://www.linkedin.com/company/mimo-media/" target="_blank" rel="noopener noreferrer">Contactar pelo LinkedIn <svg aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -458,6 +468,7 @@
         /></a>
         <p>Consultoria em IA e automação · Portugal</p>
         <a href="/especialista/">O especialista</a>
+        <a href="mailto:contacto@rago.pt">contacto@rago.pt</a>
         <a class="footer-social" href="https://www.instagram.com/rago.pt/" target="_blank" rel="noopener noreferrer" aria-label="RAGO no Instagram (@rago.pt)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
             <rect x="3" y="3" width="18" height="18" rx="5" />
