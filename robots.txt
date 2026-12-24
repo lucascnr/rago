@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rago.pt/sitemap.xml
