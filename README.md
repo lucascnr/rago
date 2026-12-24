@@ -14,7 +14,25 @@ Abra a [página inicial](http://127.0.0.1:8080/) ou o [percurso do especialista]
 
 ## Contacto e vídeo
 
-O formulário prepara uma mensagem dirigida a `contacto@rago.pt`. O visitante revê e envia o pedido na sua aplicação de e-mail. Em alternativa, pode copiar a mensagem. Não há servidor de envio nem reserva automática na agenda.
+O formulário envia o pedido por HTTPS para `/api/diagnostico`, tratado pelo Worker existente em modo avançado do Cloudflare Pages. A API valida os campos e o token Turnstile antes de usar a API da Resend para enviar o pedido para `contacto@rago.pt`. O remetente é um endereço verificado da RAGO; o e-mail do visitante é usado apenas no Reply-To. O visitante não precisa de abrir a sua aplicação de e-mail. O botão de cópia e o endereço de contacto mantêm-se como alternativas se o envio direto estiver indisponível. Não há reserva automática na agenda.
+
+### Configurar o envio direto
+
+1. Crie uma conta gratuita em [Resend](https://resend.com/) e adicione um subdomínio de envio, por exemplo `notificacoes.rago.pt`. Na Amen, adicione **apenas** os registos de autenticação indicados pela Resend para esse subdomínio. Não substitua os nameservers, MX ou registos de correio existentes em `rago.pt`; mantenha a caixa de correio na Amen. Não é necessário ativar receção de e-mail na Resend.
+2. Depois de o domínio de envio estar verificado, crie na Resend uma chave com permissão apenas de envio, limitada a esse domínio.
+3. Crie um [widget Turnstile](https://developers.cloudflare.com/turnstile/get-started/) na Cloudflare, em modo Managed, permitindo os hostnames em que o site será servido. O token é validado no servidor com ação `diagnostico` e hostname da página.
+4. No projeto Pages, em Settings → Variables and Secrets, configure estas variáveis no ambiente pretendido:
+
+| Nome | Tipo | Valor |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Secret | Chave de envio da Resend |
+| `RESEND_FROM` | Variável | `RAGO <diagnostico@notificacoes.rago.pt>` (domínio verificado) |
+| `TURNSTILE_SITE_KEY` | Variável | Site key do widget |
+| `TURNSTILE_SECRET_KEY` | Secret | Secret key do widget |
+
+Faça um novo deploy para aplicar as variáveis. A rota é incluída em `_routes.json`. Sem as quatro variáveis, o endpoint fica indisponível de forma segura e não efetua qualquer envio. Não coloque chaves no HTML, JavaScript do navegador, Git ou ficheiros servidos publicamente. Não envie mensagens de teste reais sem verificar o destinatário.
+
+Os testes automatizados com API simulada correm com `node --test tests/*.test.mjs`. Para um teste real, é necessário configurar Resend e Turnstile no ambiente de pré-visualização e confirmar a entrega na caixa da Amen após uma submissão. Um servidor HTTP estático local não executa o Worker; nesse caso, o formulário mantém a opção de copiar o pedido. Antes de publicar o formulário, confirme a informação de privacidade disponibilizada aos visitantes, incluindo o tratamento de dados pelo alojamento, Turnstile e fornecedor de envio.
 
 O vídeo institucional mantém as legendas incorporadas. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o pedido de diagnóstico pode ser feito por e-mail.
 

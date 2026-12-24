@@ -1,0 +1,6 @@
+# Segredos locais da Cloudflare/Resend — nunca versionar.
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler/

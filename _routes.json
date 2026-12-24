@@ -1,5 +1,8 @@
 {
   "version": 1,
-  "include": ["/assets/rago-video.mp4"],
+  "include": [
+    "/assets/rago-video.mp4",
+    "/api/diagnostico"
+  ],
   "exclude": []
 }
