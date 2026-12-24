@@ -1635,3 +1635,10 @@ textarea {
 }
 #diagnostic-turnstile:empty { display: none; }
 #diagnostic-turnstile { max-width: 100%; }
+
+/* Contacto pelas redes sociais */
+.social-contact { display: grid; gap: 1.2rem; }
+.social-contact h3, .social-contact p { margin: 0; }
+.social-contact-actions { display: grid; gap: .85rem; }
+.contact .social-contact-actions .button { margin: 0; justify-content: space-between; }
+@media (max-width: 760px) { .social-contact { border-top: 1px solid var(--line); padding-top: 2rem; } }
