@@ -1617,3 +1617,12 @@ textarea {
     background: ButtonFace;
   }
 }
+
+/* O botão indisponível não abre uma aplicação externa nem simula um envio. */
+.form-actions button[type="submit"]:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+  transform: none;
+}
+#diagnostic-turnstile:empty { display: none; }
+#diagnostic-turnstile { max-width: 100%; }

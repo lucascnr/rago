@@ -105,21 +105,34 @@ function setupContact(form) {
   const feedback = document.getElementById("feedback");
   const manual = document.getElementById("manual");
   const copy = form.querySelector(".copy");
+  const submit = form.querySelector('button[type="submit"]');
+  const widget = document.getElementById("diagnostic-turnstile");
   const address = "contacto@rago.pt";
-  const subject = "Pedido de reunião de diagnóstico";
+  let token = "";
+  let widgetId;
+  let sending = false;
+  let requestId = "";
+  let lastPayload = "";
+  let unavailable = false;
+
+  function fields() {
+    const data = new FormData(form);
+    return Object.fromEntries(["name", "empresa", "email", "processo"]
+      .map((key) => [key, String(data.get(key) || "").trim()]));
+  }
 
   function message() {
-    const data = new FormData(form);
+    const data = fields();
     return [
       "Olá, equipa da RAGO,",
       "",
       "Gostaria de marcar uma reunião de diagnóstico.",
-      "Nome: " + data.get("name").trim(),
-      "Empresa: " + data.get("empresa").trim(),
-      "E-mail: " + data.get("email").trim(),
+      "Nome: " + data.name,
+      "Empresa: " + data.empresa,
+      "E-mail: " + data.email,
       "",
       "Processo a melhorar:",
-      data.get("processo").trim(),
+      data.processo,
     ].join("\r\n");
   }
 
@@ -129,25 +142,105 @@ function setupContact(form) {
     manual.querySelector("textarea").value = "";
   }
 
+  function updateButton() {
+    submit.disabled = sending || unavailable || !token;
+    copy.disabled = sending;
+    form.setAttribute("aria-busy", String(sending));
+    for (const field of form.querySelectorAll("input[name], textarea[name]")) {
+      if (["name", "empresa", "email", "processo"].includes(field.name)) field.readOnly = sending;
+    }
+  }
+
+  function disableOnline() {
+    unavailable = true;
+    token = "";
+    updateButton();
+    feedback.textContent = "O envio direto está indisponível. Pode copiar o pedido e enviá-lo para " + address + ".";
+  }
+
+  async function loadVerification() {
+    try {
+      const response = await fetch("/api/diagnostico", { cache: "no-store" });
+      if (!response.ok) throw new Error("unavailable");
+      const config = await response.json();
+      if (typeof config.siteKey !== "string" || !config.siteKey) throw new Error("unavailable");
+      if (!window.turnstile) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+          script.async = true;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+      widgetId = window.turnstile.render(widget, {
+        sitekey: config.siteKey,
+        action: "diagnostico",
+        language: "pt",
+        appearance: "interaction-only",
+        callback(value) { token = value; updateButton(); },
+        "expired-callback"() { token = ""; updateButton(); },
+        "error-callback"() {
+          token = "";
+          updateButton();
+          feedback.textContent = "Não foi possível verificar o envio. Tente novamente ou copie o pedido.";
+        },
+      });
+    } catch {
+      disableOnline();
+    }
+  }
+
   form.addEventListener("input", (event) => {
-    if (manual.contains(event.target)) return;
-    clearFeedback();
-    const field = event.target;
-    field.setCustomValidity(field.value && !field.value.trim() ? "Preencha este campo." : "");
+    if (manual.contains(event.target) || sending) return;
+    if (event.target.name && ["name", "empresa", "email", "processo"].includes(event.target.name)) {
+      if (!unavailable) clearFeedback();
+      const field = event.target;
+      field.setCustomValidity(field.value && !field.value.trim() ? "Preencha este campo." : "");
+    }
   });
-  form.addEventListener("submit", (event) => {
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending || unavailable || !token || !form.reportValidity()) return;
+    const data = fields();
+    const fingerprint = JSON.stringify(data);
+    if (!requestId || fingerprint !== lastPayload) {
+      requestId = crypto.randomUUID();
+      lastPayload = fingerprint;
+    }
     clearFeedback();
-    feedback.textContent =
-      "Conclua o envio na aplicação de e-mail. Se não abrir, copie o pedido e envie-o para " + address + ".";
-    window.location.href =
-      "mailto:" +
-      address +
-      "?subject=" +
-      encodeURIComponent(subject) +
-      "&body=" +
-      encodeURIComponent(message());
+    sending = true;
+    updateButton();
+    feedback.textContent = "A enviar o pedido…";
+    try {
+      const response = await fetch("/api/diagnostico", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, token, requestId }),
+        signal: AbortSignal.timeout(30000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error(result.error || "delivery");
+      form.reset();
+      requestId = "";
+      lastPayload = "";
+      feedback.textContent = "Obrigado! O seu pedido foi recebido. Entraremos em contacto para combinar a reunião.";
+    } catch (error) {
+      feedback.textContent = error.message === "verification"
+        ? "A verificação expirou. Confirme-a novamente e tente enviar."
+        : "Não foi possível confirmar o envio. Os seus dados foram mantidos. Tente novamente ou copie o pedido.";
+    } finally {
+      token = "";
+      sending = false;
+      if (widgetId !== undefined && window.turnstile) {
+        try { window.turnstile.reset(widgetId); } catch { disableOnline(); }
+      }
+      updateButton();
+    }
   });
+
   copy.addEventListener("click", async () => {
     if (!form.reportValidity()) return;
     const text = message();
@@ -164,6 +257,8 @@ function setupContact(form) {
     }
   });
   form.hidden = false;
+  updateButton();
+  loadVerification();
 }
 
 const video = document.getElementById("filme");

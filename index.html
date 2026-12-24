@@ -444,7 +444,7 @@
           </div>
           <form id="contact-form" hidden>
             <h3>Pedido de diagnóstico</h3>
-            <p class="form-help">Vamos preparar a mensagem para a enviar na sua aplicação de e-mail.</p>
+            <p class="form-help">Envie o seu pedido diretamente à RAGO. Entraremos em contacto para combinar a reunião.</p>
             <div class="form-grid">
               <label
                 >Nome<input
@@ -485,9 +485,11 @@
                 placeholder="Descreva brevemente a tarefa ou dificuldade…"
               ></textarea>
             </label>
+            <p class="form-help">Usaremos os dados apenas para responder ao seu pedido. Evite incluir informação confidencial no formulário.</p>
+            <div id="diagnostic-turnstile"></div>
             <div class="form-actions">
-              <button type="submit" class="button">
-                Preparar e-mail <svg aria-hidden="true"><use href="#arrow" /></svg>
+              <button type="submit" class="button" disabled>
+                Enviar pedido <svg aria-hidden="true"><use href="#arrow" /></svg>
               </button>
               <button type="button" class="copy">Copiar pedido</button>
             </div>
