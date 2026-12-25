@@ -14,7 +14,7 @@ Abra a [página inicial](http://127.0.0.1:8080/) ou o [percurso do especialista]
 
 ## Idioma
 
-Português: `/` e `/especialista/`. Inglês: `/en/` e `/en/specialist/`. A primeira visita a um URL português usa o idioma preferido do navegador (português, inglês ou inglês se nenhum dos dois estiver disponível). Os URLs ingleses explícitos permanecem em inglês. O seletor PT/EN guarda a decisão do visitante no `localStorage` e mantém a página, a secção e os parâmetros do URL. Sem JavaScript, ambas as versões continuam acessíveis pelos links. O filme original mantém a locução portuguesa; a página inglesa disponibiliza a transcrição em inglês.
+Português: `/` e `/especialista/`. Inglês: `/en/` e `/en/specialist/`. A primeira visita a um URL português usa o idioma preferido do navegador (português, inglês ou inglês se nenhum dos dois estiver disponível). Os URLs ingleses explícitos permanecem em inglês. O seletor PT/EN guarda a decisão do visitante no `localStorage` e mantém a página, a secção e os parâmetros do URL. Sem JavaScript, ambas as versões continuam acessíveis pelos links. Cada página inicial usa o filme no respetivo idioma: `assets/rago-video.mp4` (PT) ou `assets/rago-video-en.mp4` (EN), com locução, legendas incorporadas, poster e versão em texto no idioma da página.
 
 ## Contacto e vídeo
 
@@ -40,7 +40,7 @@ Faça um novo deploy para aplicar as variáveis. A rota é incluída em `_routes
 
 Os testes automatizados com API simulada correm com `node --test tests/*.test.mjs`. Para um teste real, é necessário configurar Resend e Turnstile no ambiente de pré-visualização e confirmar a entrega na caixa da Amen após uma submissão. Um servidor HTTP estático local não executa o Worker; quando o formulário for reativado, mantém a opção de copiar o pedido. Antes de publicar o formulário, confirme a informação de privacidade disponibilizada aos visitantes, incluindo o tratamento de dados pelo alojamento, Turnstile e fornecedor de envio.
 
-O vídeo institucional mantém as legendas incorporadas. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o endereço de email e os links de contacto nas redes sociais continuam a funcionar.
+Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.json` encaminham os pedidos Range dos dois MP4; se substituir algum dos ficheiros, atualize também o tamanho de fallback em `_worker.js`. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o endereço de email e os links de contacto nas redes sociais continuam a funcionar.
 
 A simulação parte de 120 pedidos por mês e 10 minutos poupados por pedido. Os valores são ilustrativos.
 
