@@ -1,3 +1,10 @@
+// O tamanho de cada MP4 é necessário quando o binding ASSETS omite Content-Length.
+// Atualizar os valores ao substituir os ficheiros; os testes confirmam os tamanhos.
+const VIDEO_BYTES = new Map([
+  ["/assets/rago-video.mp4", 17_579_733],
+  ["/assets/rago-video-en.mp4", 16_751_986],
+]);
+
 // O Pages pode devolver o MP4 completo mesmo quando o leitor pede um intervalo.
 // Enviar apenas os bytes pedidos permite avançar sem carregar o vídeo em memória.
 async function sendRange(body, writable, start, end) {
@@ -166,17 +173,18 @@ async function diagnostic(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname === "/api/diagnostico") {
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/diagnostico") {
       return diagnostic(request, env);
     }
-    if (new URL(request.url).pathname !== "/assets/rago-video.mp4" || request.method !== "GET") {
+    if (!VIDEO_BYTES.has(pathname) || request.method !== "GET") {
       return env.ASSETS.fetch(request);
     }
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 200 || !asset.body) return asset;
 
-    const size = Number(asset.headers.get("Content-Length"));
-    if (!Number.isSafeInteger(size) || size <= 0) return asset;
+    const length = Number(asset.headers.get("Content-Length"));
+    const size = Number.isSafeInteger(length) && length > 0 ? length : VIDEO_BYTES.get(pathname);
     const headers = new Headers(asset.headers);
     headers.set("Accept-Ranges", "bytes");
     const match = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get("Range") || "");
@@ -196,9 +204,6 @@ export default {
     }
 
     headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
-    if (start === 0 && end === size - 1) {
-      return new Response(asset.body, { status: 206, headers });
-    }
     const { readable, writable } = new FixedLengthStream(end - start + 1);
     ctx.waitUntil(sendRange(asset.body, writable, start, end));
     return new Response(readable, { status: 206, headers });
