@@ -76,33 +76,6 @@ function setupFilm(video, language = "pt") {
   showCover(true);
 }
 
-function setupCalculator(calculator, language = "pt") {
-  const requests = document.getElementById("pedidos");
-  const minutes = document.getElementById("minutos");
-  const reset = calculator.querySelector("button");
-  const number = new Intl.NumberFormat(language === "en" ? "en-GB" : "pt-PT", { maximumFractionDigits: 2 });
-  function calculate() {
-    const count = requests.valueAsNumber;
-    const time = minutes.valueAsNumber;
-    document.getElementById("quantity").textContent = count;
-    document.getElementById("saved").textContent = time;
-    document.getElementById("hours").textContent = number.format((count * time) / 60);
-    document.getElementById("calculation").textContent =
-      language === "en"
-        ? count + (count === 1 ? " request × " : " requests × ") + time + (time === 1 ? " minute" : " minutes") + " ÷ 60"
-        : count + " pedidos × " + time + (time === 1 ? " minuto" : " minutos") + " ÷ 60";
-  }
-  calculator.addEventListener("input", calculate);
-  reset.addEventListener("click", () => {
-    requests.value = requests.defaultValue;
-    minutes.value = minutes.defaultValue;
-    calculate();
-  });
-  calculator.querySelector(".sliders").hidden = false;
-  reset.hidden = false;
-  calculate();
-}
-
 function setupContact(form) {
   const feedback = document.getElementById("feedback");
   const manual = document.getElementById("manual");
@@ -284,10 +257,8 @@ function setupEmailCopy(button, address, feedback, language = "pt") {
 
 const video = document.getElementById("filme");
 const language = document.documentElement.lang.startsWith("en") ? "en" : "pt";
-const calculator = document.querySelector(".calculator");
 const form = document.getElementById("contact-form");
 if (video) setupFilm(video, language);
-if (calculator) setupCalculator(calculator, language);
 if (form) setupContact(form);
 
 const emailCopy = document.querySelector(".copy-email");

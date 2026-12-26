@@ -730,72 +730,8 @@ figcaption {
   color: var(--accent);
 }
 
-/* Simulação */
-.example,
 .tinted {
   background: var(--ice);
-}
-.example small {
-  margin-top: 1.25rem;
-  display: block;
-  color: var(--body);
-  max-width: 51ch;
-}
-.calculator {
-  border-left: 1px solid var(--line);
-  padding-left: clamp(2rem, 5vw, 5rem);
-}
-output {
-  font: 620 clamp(3.75rem, 6.5vw, 6.7rem)/1 var(--title);
-  letter-spacing: -0.07em;
-  color: var(--accent);
-}
-output strong {
-  font-weight: inherit;
-}
-output span {
-  display: block;
-  font:
-    550 1.2rem/1.5 "DM Sans",
-    sans-serif;
-  letter-spacing: -0.025em;
-  color: var(--text);
-  margin-top: 0.5rem;
-}
-.sliders {
-  margin-top: 1.75rem;
-}
-.sliders label,
-.formula {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.96rem;
-  font-weight: 550;
-  gap: 0.8rem;
-}
-.sliders b {
-  color: var(--accent);
-}
-input[type="range"] {
-  margin: 0;
-  width: 100%;
-  height: 2.5rem;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-.formula {
-  font-size: 0.88rem;
-  color: var(--body);
-  margin-top: 0.75rem;
-  flex-wrap: wrap;
-}
-.formula button {
-  font-weight: 600;
-  min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
-  color: var(--accent);
 }
 
 /* Especialista */
@@ -1291,11 +1227,6 @@ textarea {
   .principles {
     margin-top: 2.8rem;
   }
-  .calculator {
-    padding: 1.75rem 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
   .profile {
     display: flex;
   }
@@ -1594,8 +1525,7 @@ textarea {
     .service-list article,
     .checks > div,
     .profile,
-    .role,
-    .calculator {
+    .role {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 24%;
