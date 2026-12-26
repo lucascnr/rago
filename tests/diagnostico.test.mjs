@@ -126,3 +126,15 @@ test("static asset and video requests still reach the existing worker flow", asy
   const video = await worker.fetch(new Request(host + "/assets/rago-video.mp4"), env, {});
   assert.equal(await video.text(), "asset");
 });
+
+test("name and email are sufficient, and omitted context is explicitly marked", async (t) => {
+  mockProviders(t);
+  const { empresa, processo, ...minimal } = payload;
+  const response = await worker.fetch(apiRequest(minimal), env, {});
+  assert.equal(response.status, 200);
+  assert.match(calls[1].body.text, /Empresa: Não indicada/);
+  assert.match(calls[1].body.text, /Não indicado/);
+  assert.equal(calls[1].body.reply_to, minimal.email);
+  const empty = await worker.fetch(apiRequest({ ...minimal, empresa: "  ", processo: "  " }), env, {});
+  assert.equal(empty.status, 200);
+});

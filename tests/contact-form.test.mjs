@@ -6,12 +6,12 @@ import vm from "node:vm";
 const script = await readFile(new URL("../site.js", import.meta.url), "utf8");
 const contactSource = script.slice(script.indexOf("function setupContact"), script.indexOf("\nconst video ="));
 
-function harness({ configured = true, status = 200, result = { ok: true }, clipboard = true } = {}) {
+function harness({ configured = true, status = 200, result = { ok: true }, clipboard = true, language = "pt", withDetails = true } = {}) {
   const values = {
     name: "Pessoa Teste",
-    empresa: "Empresa Teste",
+    empresa: withDetails ? "Empresa Teste" : "",
     email: "teste@example.com",
-    processo: "Reduzir tarefas repetitivas.",
+    processo: withDetails ? "Reduzir tarefas repetitivas." : "",
   };
   const submit = { disabled: true };
   const copy = { disabled: false, addEventListener(name, fn) { this[name] = fn; } };
@@ -57,7 +57,7 @@ function harness({ configured = true, status = 200, result = { ok: true }, clipb
     AbortSignal,
     form,
   });
-  vm.runInContext(contactSource + "\nsetupContact(form);", context);
+  vm.runInContext(contactSource + "\nsetupContact(form, " + JSON.stringify(language) + ");", context);
   return { form, values, submit, copy, feedback, manual, manualField, requests,
     get copied() { return copied; },
     get callbacks() { return callbacks; },
@@ -110,4 +110,24 @@ test("missing online configuration disables send and preserves explicit manual c
   assert.equal(h.manual.hidden, false);
   assert.match(h.manualField.value, /teste@example.com/);
   assert.equal(h.requests.length, 1);
+});
+
+test("English flow accepts only the required fields and localises feedback", async () => {
+  const h = harness({ language: "en", withDetails: false });
+  await settle();
+  assert.equal(h.callbacks.language, "en");
+  await h.form.eventHandlers.submit({ preventDefault() {} });
+  const payload = JSON.parse(h.requests[1].init.body);
+  assert.equal(payload.empresa, "");
+  assert.equal(payload.processo, "");
+  assert.match(h.feedback.textContent, /Thank you/);
+});
+
+test("English fallback keeps the request copyable without optional fields", async () => {
+  const h = harness({ language: "en", configured: false, clipboard: false, withDetails: false });
+  await settle();
+  assert.match(h.feedback.textContent, /Direct delivery is unavailable/);
+  await h.copy.click();
+  assert.match(h.manualField.value, /Company: Not provided/);
+  assert.match(h.manualField.value, /Email: teste@example.com/);
 });

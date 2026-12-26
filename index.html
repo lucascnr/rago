@@ -421,9 +421,28 @@
               sistemas
             </p>
           </div>
-          <div class="social-contact">
-            <h3>Pedido de diagnóstico</h3>
-            <p>Envie-nos uma mensagem por e-mail, Instagram ou LinkedIn. Conte-nos brevemente o que pretende melhorar e combinamos uma primeira reunião.</p>
+          <div class="contact-stack">
+            <form id="contact-form" class="diagnostic-form" hidden aria-labelledby="diagnostic-title">
+              <div>
+                <p class="eyebrow">Vamos conversar</p>
+                <h3 id="diagnostic-title">Pedido de diagnóstico</h3>
+                <p class="form-help">Deixe-nos o seu nome e e-mail. Entraremos em contacto para combinar a reunião.</p>
+              </div>
+              <label for="name">Nome <input id="name" name="name" required autocomplete="name" maxlength="80" placeholder="O seu nome" /></label>
+              <label for="email">E-mail <input id="email" name="email" type="email" required autocomplete="email" maxlength="150" placeholder="nome@empresa.pt" /></label>
+              <label for="empresa">Empresa <span class="optional">(opcional)</span><input id="empresa" name="empresa" autocomplete="organization" maxlength="100" placeholder="Nome da empresa" /></label>
+              <label for="processo">O que gostaria de melhorar? <span class="optional">(opcional)</span><textarea id="processo" name="processo" rows="3" maxlength="800" placeholder="Por exemplo, reduzir o tempo gasto a preparar relatórios."></textarea></label>
+              <p class="form-help">Usamos os dados para responder ao seu pedido. O envio utiliza a Resend e a verificação de segurança Cloudflare Turnstile. Não partilhe informações confidenciais.</p>
+              <div id="diagnostic-turnstile"></div>
+              <div class="form-actions">
+                <button type="submit" class="button" disabled>Enviar pedido <svg aria-hidden="true"><use href="#arrow" /></svg></button>
+                <button type="button" class="copy">Copiar pedido</button>
+              </div>
+              <p id="feedback" role="status" aria-live="polite"></p>
+              <label hidden id="manual">Copie este texto para enviar por e-mail<textarea readonly rows="6"></textarea></label>
+            </form>
+            <div class="social-contact contact-alternatives">
+            <h3>Prefere outra forma de contacto?</h3>
             <div class="contact-email">
               <a class="button" href="mailto:contacto@rago.pt?subject=Reuni%C3%A3o%20de%20diagn%C3%B3stico">Enviar e-mail <svg aria-hidden="true"><use href="#arrow" /></svg></a>
               <div class="contact-email-address">
@@ -432,11 +451,12 @@
               </div>
               <p class="form-help" id="copy-email-feedback" role="status"></p>
             </div>
-            <div class="social-contact-actions">
+            <div class="social-contact-actions compact-contact-actions">
               <a class="button" href="https://www.instagram.com/rago.pt/" target="_blank" rel="noopener noreferrer">Contactar pelo Instagram <svg aria-hidden="true"><use href="#arrow" /></svg></a>
               <a class="button" href="https://www.linkedin.com/company/mimo-media/" target="_blank" rel="noopener noreferrer">Contactar pelo LinkedIn <svg aria-hidden="true"><use href="#arrow" /></svg></a>
             </div>
             <p class="form-help">Evite partilhar informação confidencial na primeira mensagem.</p>
+            </div>
           </div>
         </div>
       </section>

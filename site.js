@@ -76,7 +76,36 @@ function setupFilm(video, language = "pt") {
   showCover(true);
 }
 
-function setupContact(form) {
+function setupContact(form, language = "pt") {
+  const ui = language === "en" ? {
+    greeting: "Hello RAGO team,",
+    request: "I would like to arrange a discovery meeting.",
+    name: "Name", company: "Company", email: "Email", process: "What I would like to improve",
+    unspecified: "Not provided",
+    pending: "Preparing secure delivery…",
+    unavailable: "Direct delivery is unavailable. You can copy your request and email it to ",
+    verification: "Security verification could not be completed. Try again or copy your request.",
+    expired: "Verification expired. Complete it again and try sending.",
+    required: "Please fill in this field.",
+    sending: "Sending your request…",
+    success: "Thank you! We’ve received your request. We’ll be in touch to arrange a meeting.",
+    failure: "We couldn’t confirm delivery. Your details are still here. Try again or copy your request.",
+    copied: "Request copied. Paste it into an email and send it to ",
+  } : {
+    greeting: "Olá, equipa da RAGO,",
+    request: "Gostaria de marcar uma reunião de diagnóstico.",
+    name: "Nome", company: "Empresa", email: "E-mail", process: "O que gostaria de melhorar",
+    unspecified: "Não indicado",
+    pending: "A preparar o envio seguro…",
+    unavailable: "O envio direto está indisponível. Pode copiar o pedido e enviá-lo para ",
+    verification: "Não foi possível verificar o envio. Tente novamente ou copie o pedido.",
+    expired: "A verificação expirou. Confirme-a novamente e tente enviar.",
+    required: "Preencha este campo.",
+    sending: "A enviar o pedido…",
+    success: "Obrigado! O seu pedido foi recebido. Entraremos em contacto para combinar a reunião.",
+    failure: "Não foi possível confirmar o envio. Os seus dados foram mantidos. Tente novamente ou copie o pedido.",
+    copied: "Pedido copiado. Cole-o num e-mail e envie-o para ",
+  };
   const feedback = document.getElementById("feedback");
   const manual = document.getElementById("manual");
   const copy = form.querySelector(".copy");
@@ -99,15 +128,15 @@ function setupContact(form) {
   function message() {
     const data = fields();
     return [
-      "Olá, equipa da RAGO,",
+      ui.greeting,
       "",
-      "Gostaria de marcar uma reunião de diagnóstico.",
-      "Nome: " + data.name,
-      "Empresa: " + data.empresa,
-      "E-mail: " + data.email,
+      ui.request,
+      ui.name + ": " + data.name,
+      ui.company + ": " + (data.empresa || ui.unspecified),
+      ui.email + ": " + data.email,
       "",
-      "Processo a melhorar:",
-      data.processo,
+      ui.process + ":",
+      data.processo || ui.unspecified,
     ].join("\r\n");
   }
 
@@ -130,7 +159,7 @@ function setupContact(form) {
     unavailable = true;
     token = "";
     updateButton();
-    feedback.textContent = "O envio direto está indisponível. Pode copiar o pedido e enviá-lo para " + address + ".";
+    feedback.textContent = ui.unavailable + address + ".";
   }
 
   async function loadVerification() {
@@ -152,14 +181,19 @@ function setupContact(form) {
       widgetId = window.turnstile.render(widget, {
         sitekey: config.siteKey,
         action: "diagnostico",
-        language: "pt",
+        language,
+        size: widget.clientWidth >= 300 ? "flexible" : "compact",
         appearance: "interaction-only",
-        callback(value) { token = value; updateButton(); },
+        callback(value) {
+          token = value;
+          if (feedback.textContent === ui.pending || feedback.textContent === ui.verification) feedback.textContent = "";
+          updateButton();
+        },
         "expired-callback"() { token = ""; updateButton(); },
         "error-callback"() {
           token = "";
           updateButton();
-          feedback.textContent = "Não foi possível verificar o envio. Tente novamente ou copie o pedido.";
+          feedback.textContent = ui.verification;
         },
       });
     } catch {
@@ -172,7 +206,7 @@ function setupContact(form) {
     if (event.target.name && ["name", "empresa", "email", "processo"].includes(event.target.name)) {
       if (!unavailable) clearFeedback();
       const field = event.target;
-      field.setCustomValidity(field.value && !field.value.trim() ? "Preencha este campo." : "");
+      field.setCustomValidity(field.required && !field.value.trim() ? ui.required : "");
     }
   });
 
@@ -188,7 +222,7 @@ function setupContact(form) {
     clearFeedback();
     sending = true;
     updateButton();
-    feedback.textContent = "A enviar o pedido…";
+    feedback.textContent = ui.sending;
     try {
       const response = await fetch("/api/diagnostico", {
         method: "POST",
@@ -201,11 +235,11 @@ function setupContact(form) {
       form.reset();
       requestId = "";
       lastPayload = "";
-      feedback.textContent = "Obrigado! O seu pedido foi recebido. Entraremos em contacto para combinar a reunião.";
+      feedback.textContent = ui.success;
     } catch (error) {
       feedback.textContent = error.message === "verification"
-        ? "A verificação expirou. Confirme-a novamente e tente enviar."
-        : "Não foi possível confirmar o envio. Os seus dados foram mantidos. Tente novamente ou copie o pedido.";
+        ? ui.expired
+        : ui.failure;
     } finally {
       token = "";
       sending = false;
@@ -222,7 +256,7 @@ function setupContact(form) {
     clearFeedback();
     try {
       await navigator.clipboard.writeText(text);
-      feedback.textContent = "Pedido copiado. Cole-o num e-mail e envie-o para " + address + ".";
+      feedback.textContent = ui.copied + address + ".";
     } catch {
       const field = manual.querySelector("textarea");
       field.value = text;
@@ -232,6 +266,7 @@ function setupContact(form) {
     }
   });
   form.hidden = false;
+  feedback.textContent = ui.pending;
   updateButton();
   loadVerification();
 }
@@ -259,7 +294,7 @@ const video = document.getElementById("filme");
 const language = document.documentElement.lang.startsWith("en") ? "en" : "pt";
 const form = document.getElementById("contact-form");
 if (video) setupFilm(video, language);
-if (form) setupContact(form);
+if (form) setupContact(form, language);
 
 const emailCopy = document.querySelector(".copy-email");
 if (emailCopy) setupEmailCopy(emailCopy, document.getElementById("contact-email-address"), document.getElementById("copy-email-feedback"), language);

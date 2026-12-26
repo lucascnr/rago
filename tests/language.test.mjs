@@ -46,6 +46,6 @@ test('all locales contain working links, reciprocal alternates and contact route
     assert.ok(html.includes(`rel="canonical" href="https://www.rago.pt${path}"`));
     assert.ok(html.includes(`href="https://www.rago.pt${other}"`));
     assert.ok(html.includes(`href="${other}?lang=${lang==='pt-PT'?'en':'pt'}"`));
-    assert.ok(html.includes('mailto:contacto@rago.pt'));assert.ok(html.includes('https://www.instagram.com/rago.pt/'));assert.ok(html.includes('https://www.linkedin.com/company/mimo-media/'));assert.ok(!html.includes('<form'));
+    assert.ok(html.includes('mailto:contacto@rago.pt'));assert.ok(html.includes('https://www.instagram.com/rago.pt/'));assert.ok(html.includes('https://www.linkedin.com/company/mimo-media/'));assert.equal(html.includes('<form id="contact-form"'), path === '/' || path === '/en/');
   }
 });

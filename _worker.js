@@ -83,9 +83,11 @@ function getFields(data) {
   const limits = { name: 80, empresa: 100, email: 150, processo: 800 };
   const result = {};
   for (const [field, max] of Object.entries(limits)) {
-    if (typeof data[field] !== "string") return null;
-    const value = data[field].trim();
-    if (!value || value.length > max) return null;
+    const required = field === "name" || field === "email";
+    const raw = data[field] === undefined && !required ? "" : data[field];
+    if (typeof raw !== "string" || raw.length > max) return null;
+    const value = raw.trim();
+    if (required && !value) return null;
     if (field !== "processo" && /[\x00-\x1f\x7f]/.test(value)) return null;
     if (field === "processo" && /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value)) return null;
     result[field] = value;
@@ -149,11 +151,11 @@ async function diagnostic(request, env) {
           "Novo pedido de diagnóstico recebido no website da RAGO.",
           "",
           "Nome: " + fields.name,
-          "Empresa: " + fields.empresa,
+          "Empresa: " + (fields.empresa || "Não indicada"),
           "E-mail: " + fields.email,
           "",
           "Processo a melhorar:",
-          fields.processo,
+          fields.processo || "Não indicado",
         ].join("\n"),
       }),
       signal: AbortSignal.timeout(12000),
