@@ -4,6 +4,7 @@
   const routes = [
     { pt: "/", en: "/en/" },
     { pt: "/especialista/", en: "/en/specialist/" },
+    { pt: "/privacidade/", en: "/en/privacy/" },
   ];
   const normalisePath = (path) => path.replace(/index\.html$/, "").replace(/\/?$/, "/");
   const path = normalisePath(location.pathname);
