@@ -840,6 +840,34 @@ figcaption {
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
 }
+.expert-tools summary::before {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.expert-tools[open] summary::before {
+  content: "−";
+}
+.expert-tools[open] summary {
+  margin-bottom: 1rem;
+}
+.expert-tools summary:hover,
+.expert-status a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.expert-note {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+.expert-status a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.expert-next {
+  max-width: 46ch;
+  margin-top: 1rem;
+}
 .edu {
   display: grid;
   grid-template-columns: 1fr 1fr;
