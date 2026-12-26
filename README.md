@@ -42,8 +42,6 @@ Os testes automatizados com API simulada correm com `node --test tests/*.test.mj
 
 Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.json` encaminham os pedidos Range dos dois MP4; se substituir algum dos ficheiros, atualize também o tamanho de fallback em `_worker.js`. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o endereço de email e os links de contacto nas redes sociais continuam a funcionar.
 
-A simulação parte de 120 pedidos por mês e 10 minutos poupados por pedido. Os valores são ilustrativos.
-
 ## Publicação
 
 A raiz do site corresponde a esta pasta. Os URLs canónicos, os metadados de partilha, os dados estruturados e o mapa do site assumem `https://www.rago.pt/`. Se o endereço público mudar, atualize as quatro páginas HTML, `robots.txt` e `sitemap.xml` em conjunto.
