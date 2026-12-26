@@ -16,6 +16,10 @@ Abra a [página inicial](http://127.0.0.1:8080/) ou o [percurso do especialista]
 
 Português: `/`, `/especialista/` e `/privacidade/`. Inglês: `/en/`, `/en/specialist/` e `/en/privacy/`. Na primeira visita, cada URL mostra o respetivo idioma. Se o navegador preferir inglês ou não indicar um idioma suportado, a página portuguesa sugere a tradução sem redirecionar. Uma escolha explícita de inglês continua a ser respeitada nas visitas seguintes. Os URLs ingleses explícitos permanecem em inglês. O seletor PT/EN guarda a decisão do visitante no `localStorage` e mantém a página, a secção e os parâmetros do URL. Sem JavaScript, ambas as versões continuam acessíveis pelos links. Cada página inicial usa o filme no respetivo idioma: `assets/rago-video.mp4` (PT) ou `assets/rago-video-en.mp4` (EN), com locução, legendas incorporadas, poster e versão em texto no idioma da página.
 
+## Privacidade no formulário
+
+A política completa permanece disponível nos URLs `/privacidade/` e `/en/privacy/`. Nas páginas comerciais, um clique normal abre o conteúdo numa janela acessível, sem sair da página nem apagar, armazenar ou transmitir valores do formulário. Os links continuam a funcionar sem JavaScript e podem abrir um novo separador. Se o carregamento da janela falhar, é apresentada uma alternativa para abrir o texto noutro separador.
+
 ## Contacto e vídeo
 
 **Contacto:** as páginas iniciais PT e EN incluem um formulário de diagnóstico com nome e e-mail obrigatórios e empresa e contexto opcionais. O e-mail manual (endereço clicável e copiável), Instagram e LinkedIn continuam disponíveis, mesmo sem JavaScript ou se o envio direto estiver indisponível.
