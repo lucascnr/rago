@@ -404,9 +404,28 @@
               <svg aria-hidden="true"><use href="#clock" /></svg>30–45 minutes · No changes to your systems
             </p>
           </div>
-          <div class="social-contact">
-            <h3>Discovery meeting request</h3>
-            <p>Send us a message by email, Instagram or LinkedIn. Briefly tell us what you want to improve and we will arrange an initial meeting.</p>
+          <div class="contact-stack">
+            <form id="contact-form" class="diagnostic-form" hidden aria-labelledby="diagnostic-title">
+              <div>
+                <p class="eyebrow">Let’s talk</p>
+                <h3 id="diagnostic-title">Request a discovery meeting</h3>
+                <p class="form-help">Leave your name and email address. We’ll get in touch to arrange a meeting.</p>
+              </div>
+              <label for="name">Name <input id="name" name="name" required autocomplete="name" maxlength="80" placeholder="Your name" /></label>
+              <label for="email">Email <input id="email" name="email" type="email" required autocomplete="email" maxlength="150" placeholder="name@company.com" /></label>
+              <label for="empresa">Company <span class="optional">(optional)</span><input id="empresa" name="empresa" autocomplete="organization" maxlength="100" placeholder="Company name" /></label>
+              <label for="processo">What would you like to improve? <span class="optional">(optional)</span><textarea id="processo" name="processo" rows="3" maxlength="800" placeholder="For example, reduce the time spent preparing reports."></textarea></label>
+              <p class="form-help">We use your details to respond to your request. Delivery uses Resend and security verification uses Cloudflare Turnstile. Please don’t share confidential information.</p>
+              <div id="diagnostic-turnstile"></div>
+              <div class="form-actions">
+                <button type="submit" class="button" disabled>Send request <svg aria-hidden="true"><use href="#arrow" /></svg></button>
+                <button type="button" class="copy">Copy request</button>
+              </div>
+              <p id="feedback" role="status" aria-live="polite"></p>
+              <label hidden id="manual">Copy this text to send by email<textarea readonly rows="6"></textarea></label>
+            </form>
+            <div class="social-contact contact-alternatives">
+            <h3>Prefer another way to get in touch?</h3>
             <div class="contact-email">
               <a class="button" href="mailto:contacto@rago.pt?subject=Discovery%20meeting">Send email <svg aria-hidden="true"><use href="#arrow" /></svg></a>
               <div class="contact-email-address">
@@ -415,11 +434,12 @@
               </div>
               <p class="form-help" id="copy-email-feedback" role="status"></p>
             </div>
-            <div class="social-contact-actions">
+            <div class="social-contact-actions compact-contact-actions">
               <a class="button" href="https://www.instagram.com/rago.pt/" target="_blank" rel="noopener noreferrer">Contact us on Instagram <svg aria-hidden="true"><use href="#arrow" /></svg></a>
               <a class="button" href="https://www.linkedin.com/company/mimo-media/" target="_blank" rel="noopener noreferrer">Contact us on LinkedIn <svg aria-hidden="true"><use href="#arrow" /></svg></a>
             </div>
             <p class="form-help">Please avoid sharing confidential information in your first message.</p>
+            </div>
           </div>
         </div>
       </section>

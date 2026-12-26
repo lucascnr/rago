@@ -1604,3 +1604,44 @@ textarea {
 }
 
 html[lang^="en"] .film-info { flex-wrap: wrap; }
+
+/* Formulário de diagnóstico: uma ação principal, contactos alternativos sempre disponíveis. */
+.contact-stack { display: grid; min-width: 0; gap: 2rem; }
+.contact .diagnostic-form {
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  border: 1px solid #335575;
+  border-radius: 1.15rem;
+  background: linear-gradient(155deg, #112b47, #0a192d);
+  box-shadow: 0 16px 48px #020a1840;
+  gap: 1rem;
+}
+.diagnostic-form h3 { margin: .25rem 0 .45rem; }
+.diagnostic-form .eyebrow { margin-bottom: .4rem; }
+.diagnostic-form label { display: block; min-width: 0; }
+.diagnostic-form label input, .diagnostic-form label textarea { display: block; margin-top: .42rem; color: #f0f7ff; min-height: 48px; }
+.diagnostic-form label textarea { min-height: 6rem; }
+.diagnostic-form .optional { color: #b6cadd; font-weight: 400; font-size: .86rem; }
+.diagnostic-form input:focus-visible, .diagnostic-form textarea:focus-visible, .diagnostic-form .copy:focus-visible {
+  outline: 2px solid #42c7e9; outline-offset: 3px;
+}
+#diagnostic-turnstile { min-width: 0; }
+#diagnostic-turnstile:empty { display: none; }
+.diagnostic-form .form-actions { gap: .75rem; align-items: center; }
+.diagnostic-form .form-actions .button { flex: 1 1 13rem; justify-content: center; min-height: 48px; }
+.diagnostic-form .copy { min-height: 44px; padding: .5rem .75rem; text-decoration: underline; text-underline-offset: .25rem; }
+.contact .contact-alternatives { border-top: 1px solid #335575; padding-top: 1.35rem; gap: .7rem; }
+.contact-alternatives h3 { font-size: 1.1rem; }
+.contact .contact-alternatives .button { background: transparent; color: #d7edff; border: 1px solid #536984; min-height: 44px; padding: .55rem .85rem; font-size: .94rem; box-shadow: none; }
+.contact .contact-alternatives .button:hover { background: #193650; color: white; border-color: #42c7e9; }
+.compact-contact-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.compact-contact-actions .button svg { flex: none; }
+@media (max-width: 560px) {
+  .compact-contact-actions { grid-template-columns: 1fr; }
+  .diagnostic-form .form-actions { align-items: stretch; }
+  .diagnostic-form .form-actions .button { flex: 1 1 100%; }
+}
+/* Keep the primary action on its own row at every viewport. */
+.diagnostic-form .form-actions { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.diagnostic-form .form-actions .button { width: 100%; min-width: 0; margin: 0; }
+.diagnostic-form .copy { justify-self: center; max-width: 100%; }

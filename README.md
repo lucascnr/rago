@@ -18,9 +18,9 @@ Português: `/` e `/especialista/`. Inglês: `/en/` e `/en/specialist/`. A prime
 
 ## Contacto e vídeo
 
-**Contacto temporário:** as páginas públicas encaminham os pedidos de diagnóstico para o email manual (endereço clicável e copiável), Instagram e LinkedIn. O formulário está retirado da interface até o envio de email estar resolvido; o JavaScript e Worker mantêm-se para futura reativação.
+**Contacto:** as páginas iniciais PT e EN incluem um formulário de diagnóstico com nome e e-mail obrigatórios e empresa e contexto opcionais. O e-mail manual (endereço clicável e copiável), Instagram e LinkedIn continuam disponíveis, mesmo sem JavaScript ou se o envio direto estiver indisponível.
 
-Quando reativado, o formulário envia o pedido por HTTPS para `/api/diagnostico`, tratado pelo Worker existente em modo avançado do Cloudflare Pages. A API valida os campos e o token Turnstile antes de usar a API da Resend para enviar o pedido para `contacto@rago.pt`. O remetente é um endereço verificado da RAGO; o e-mail do visitante é usado apenas no Reply-To. O visitante não precisa de abrir a sua aplicação de e-mail. O botão de cópia e o endereço de contacto mantêm-se como alternativas se o envio direto estiver indisponível. Não há reserva automática na agenda.
+O formulário envia o pedido por HTTPS para `/api/diagnostico`, tratado pelo Worker existente em modo avançado do Cloudflare Pages. A API valida os campos e o token Turnstile antes de usar a API da Resend para enviar o pedido para `contacto@rago.pt`. O remetente é um endereço verificado da RAGO; o e-mail do visitante é usado apenas no Reply-To. O visitante não precisa de abrir a sua aplicação de e-mail. O botão de cópia e o endereço de contacto mantêm-se como alternativas se o envio direto estiver indisponível. Não há reserva automática na agenda.
 
 ### Configurar o envio direto
 
@@ -38,7 +38,7 @@ Quando reativado, o formulário envia o pedido por HTTPS para `/api/diagnostico`
 
 Faça um novo deploy para aplicar as variáveis. A rota é incluída em `_routes.json`. Sem as quatro variáveis, o endpoint fica indisponível de forma segura e não efetua qualquer envio. Não coloque chaves no HTML, JavaScript do navegador, Git ou ficheiros servidos publicamente. Não envie mensagens de teste reais sem verificar o destinatário.
 
-Os testes automatizados com API simulada correm com `node --test tests/*.test.mjs`. Para um teste real, é necessário configurar Resend e Turnstile no ambiente de pré-visualização e confirmar a entrega na caixa da Amen após uma submissão. Um servidor HTTP estático local não executa o Worker; quando o formulário for reativado, mantém a opção de copiar o pedido. Antes de publicar o formulário, confirme a informação de privacidade disponibilizada aos visitantes, incluindo o tratamento de dados pelo alojamento, Turnstile e fornecedor de envio.
+Os testes automatizados com API simulada correm com `node --test tests/*.test.mjs`. Para um teste real, é necessário configurar Resend e Turnstile no ambiente de pré-visualização e confirmar a entrega na caixa da Amen após uma submissão. Um servidor HTTP estático local não executa o Worker; o formulário mantém a opção de copiar o pedido. Antes de publicar o formulário, confirme a informação de privacidade disponibilizada aos visitantes, incluindo o tratamento de dados pelo alojamento, Turnstile e fornecedor de envio.
 
 Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.json` encaminham os pedidos Range dos dois MP4; se substituir algum dos ficheiros, atualize também o tamanho de fallback em `_worker.js`. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o endereço de email e os links de contacto nas redes sociais continuam a funcionar.
 
