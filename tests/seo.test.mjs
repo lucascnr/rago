@@ -4,25 +4,25 @@ import { readFile } from 'node:fs/promises';
 
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
 const origin = 'https://www.rago.pt';
-const pages = ['/', '/en/', '/especialista/', '/en/specialist/'];
+const translations = [['/', '/en/'], ['/especialista/', '/en/specialist/'], ['/privacidade/', '/en/privacy/']];
 const metadata = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 
-test('sitemap lists the four indexable canonical URLs and reciprocal translations', async () => {
+test('sitemap lists the six indexable canonical URLs and reciprocal translations', async () => {
   assert.ok((await read('robots.txt')).includes('Sitemap: ' + origin + '/sitemap.xml'));
   const sitemap = await read('sitemap.xml');
   const entries = sitemap.match(/<url>[\s\S]*?<\/url>/g);
-  assert.equal(entries.length, pages.length);
-  for (const [i, path] of pages.entries()) {
-    const html = await read(path.slice(1) + 'index.html');
-    assert.doesNotMatch(html, /noindex/i);
-    assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
-    const entry = entries.find(item => item.includes('<loc>' + origin + path + '</loc>'));
-    assert.ok(entry, path);
-    const pt = i < 2 ? '/' : '/especialista/';
-    const en = i < 2 ? '/en/' : '/en/specialist/';
-    for (const [lang, target] of [['pt-PT',pt],['en',en],['x-default',pt]]) {
-      const pair = 'hreflang="' + lang + '" href="' + origin + target + '"';
-      assert.ok(entry.includes(pair) && html.includes(pair), pair);
+  assert.equal(entries.length, translations.flat().length);
+  for (const [pt, en] of translations) {
+    for (const path of [pt, en]) {
+      const html = await read(path.slice(1) + 'index.html');
+      assert.doesNotMatch(html, /noindex/i);
+      assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
+      const entry = entries.find(item => item.includes('<loc>' + origin + path + '</loc>'));
+      assert.ok(entry, path);
+      for (const [lang, target] of [['pt-PT',pt],['en',en],['x-default',pt]]) {
+        const pair = 'hreflang="' + lang + '" href="' + origin + target + '"';
+        assert.ok(entry.includes(pair) && html.includes(pair), pair);
+      }
     }
   }
 });

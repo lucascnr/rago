@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../_worker.js";
 
-const host = "https://rago.example";
+const host = "https://www.rago.pt";
 const endpoint = host + "/api/diagnostico";
 const env = {
   RESEND_API_KEY: "test-key-not-real",
@@ -20,7 +20,7 @@ const payload = {
   requestId: "12345678-1234-4234-8234-123456789abc",
 };
 const calls = [];
-const verifySuccess = { success: true, hostname: "rago.example", action: "diagnostico" };
+const verifySuccess = { success: true, hostname: "www.rago.pt", action: "diagnostico" };
 
 function apiRequest(data = payload, { headers = {}, method = "POST", raw } = {}) {
   return new Request(endpoint, {
@@ -137,4 +137,25 @@ test("name and email are sufficient, and omitted context is explicitly marked", 
   assert.equal(calls[1].body.reply_to, minimal.email);
   const empty = await worker.fetch(apiRequest({ ...minimal, empresa: "  ", processo: "  " }), env, {});
   assert.equal(empty.status, 200);
+});
+
+test("diagnostic access is limited to the public HTTPS hostname before provider calls", async (t) => {
+  mockProviders(t);
+  for (const address of ["https://rago-9kn.pages.dev", "https://preview.rago-9kn.pages.dev", "http://www.rago.pt", "http://localhost"]) {
+    const endpoint = address + "/api/diagnostico";
+    for (const method of ["GET", "POST"]) {
+      const result = await worker.fetch(new Request(endpoint, { method, headers: { Origin: address, "Content-Type": "application/json" }, ...(method === "POST" ? { body: JSON.stringify(payload) } : {}) }), env, {});
+      assert.equal(result.status, 403);
+    }
+  }
+  assert.equal(calls.length, 0);
+});
+
+test("production API returns security headers without exposing secrets", async () => {
+  const response = await worker.fetch(new Request(endpoint), env, {});
+  assert.equal(response.headers.get("X-Frame-Options"), "DENY");
+  assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(response.headers.get("Strict-Transport-Security"), "max-age=86400");
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+  assert.match(response.headers.get("Content-Security-Policy"), /default-src 'none'/);
 });

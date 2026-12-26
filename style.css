@@ -1647,3 +1647,15 @@ html[lang^="en"] .film-info { flex-wrap: wrap; }
 .diagnostic-form .form-actions { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
 .diagnostic-form .form-actions .button { width: 100%; min-width: 0; margin: 0; }
 .diagnostic-form .copy { justify-self: center; max-width: 100%; }
+
+/* Política de privacidade: partilha a tipografia e as cores existentes. */
+.privacy-header { background: var(--navy); border-bottom: 1px solid var(--line); }
+.privacy-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; justify-content: space-between; padding-block: 1rem; }
+.privacy-nav .brand img { width: 7.6rem; height: auto; }
+.privacy-copy { max-width: 760px; }
+.privacy-copy h1 { font-size: clamp(2.2rem, 5vw, 3.9rem); }
+.privacy-copy h2 { font-size: clamp(1.3rem, 2.5vw, 1.9rem); margin-top: 2rem; }
+.privacy-copy p { margin: .85rem 0; }
+.privacy-copy a { color: #155e9b; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.privacy-date { font-size: .92rem; color: var(--body); }
+.privacy-inline { text-decoration: underline; text-underline-offset: .2em; color: #d7edff; }
