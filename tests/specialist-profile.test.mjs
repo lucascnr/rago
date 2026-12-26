@@ -29,21 +29,31 @@ for (const [home, specialist, experience, label] of [
   });
 }
 
-const banking = 'https://www.datahouse.ch/en/banking-dataplatform/';
-for (const [home, specialist, country, distinction, cta] of [
-  ['index.html', 'especialista/index.html', 'empresa tecnológica suíça', 'não projetos da RAGO', '/#contacto'],
-  ['en/index.html', 'en/specialist/index.html', 'Swiss technology company', 'not RAGO projects', '/en/#contacto']
+for (const [home, specialist, role, distinction, cta] of [
+  ['index.html', 'especialista/index.html', 'Consultor de IA e automação', 'não implica qualquer parceria', '/#contacto'],
+  ['en/index.html', 'en/specialist/index.html', 'AI and automation consultant', 'do not imply a partnership', '/en/#contacto']
 ]) {
-  test(specialist + ': portrait, public banking reference and CTA', async () => {
+  test(specialist + ': portrait, consulting role and contact link', async () => {
     const [page, homepage] = await Promise.all([read(specialist), read(home)]);
     assert.match(page, /<img src="\/assets\/lucas-carneiro\.webp" width="800" height="797" alt="Lucas Carneiro" fetchpriority="high"/);
     assert.match(homepage, /class="profile-portrait" src="\/assets\/lucas-carneiro\.webp"[^>]+loading="lazy"/);
-    assert.ok(page.includes(country));
-    assert.ok(page.includes(distinction));
-    assert.ok(page.includes('href="' + banking + '" target="_blank" rel="noopener noreferrer"'));
-    assert.ok(page.includes('class="button" href="' + cta + '"'));
+    assert.ok(homepage.includes(role));
+    assert.ok(page.includes('<p class="expert-role">' + role + '</p>'));
+    const hero = page.match(/<section class="expert-hero">[\s\S]*?<\/section>/)[0];
+    assert.ok(hero.includes('class="button" href="' + cta + '"'));
+    assert.ok(homepage.includes('id="contacto"'));
     const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(data.mainEntity.jobTitle, role);
     assert.equal(data.mainEntity.image, 'https://www.rago.pt/assets/lucas-carneiro.webp');
+  });
+
+  test(specialist + ': employer appears only in the career history', async () => {
+    const [page, homepage] = await Promise.all([read(specialist), read(home)]);
+    const timeline = page.match(/<div class="timeline">[\s\S]*?<\/section>/)[0];
+    assert.match(timeline, /<p class="place">Datahouse · /);
+    assert.ok(page.includes(distinction));
+    assert.doesNotMatch(homepage + page.replace(timeline, ''), /datahouse/i);
+    assert.doesNotMatch(homepage + page, /banking-dataplatform|setor bancário|financial institutions|Expert Software Engineer/i);
   });
 }
 
