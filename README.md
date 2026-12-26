@@ -14,7 +14,7 @@ Abra a [página inicial](http://127.0.0.1:8080/) ou o [percurso do especialista]
 
 ## Idioma
 
-Português: `/` e `/especialista/`. Inglês: `/en/` e `/en/specialist/`. A primeira visita a um URL português usa o idioma preferido do navegador (português, inglês ou inglês se nenhum dos dois estiver disponível). Os URLs ingleses explícitos permanecem em inglês. O seletor PT/EN guarda a decisão do visitante no `localStorage` e mantém a página, a secção e os parâmetros do URL. Sem JavaScript, ambas as versões continuam acessíveis pelos links. Cada página inicial usa o filme no respetivo idioma: `assets/rago-video.mp4` (PT) ou `assets/rago-video-en.mp4` (EN), com locução, legendas incorporadas, poster e versão em texto no idioma da página.
+Português: `/` e `/especialista/`. Inglês: `/en/` e `/en/specialist/`. Na primeira visita, cada URL mostra o respetivo idioma. Se o navegador preferir inglês ou não indicar um idioma suportado, a página portuguesa sugere a tradução sem redirecionar. Uma escolha explícita de inglês continua a ser respeitada nas visitas seguintes. Os URLs ingleses explícitos permanecem em inglês. O seletor PT/EN guarda a decisão do visitante no `localStorage` e mantém a página, a secção e os parâmetros do URL. Sem JavaScript, ambas as versões continuam acessíveis pelos links. Cada página inicial usa o filme no respetivo idioma: `assets/rago-video.mp4` (PT) ou `assets/rago-video-en.mp4` (EN), com locução, legendas incorporadas, poster e versão em texto no idioma da página.
 
 ## Contacto e vídeo
 
@@ -46,4 +46,4 @@ Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.
 
 A raiz do site corresponde a esta pasta. Os URLs canónicos, os metadados de partilha, os dados estruturados e o mapa do site assumem `https://www.rago.pt/`. Se o endereço público mudar, atualize as quatro páginas HTML, `robots.txt` e `sitemap.xml` em conjunto.
 
-As quatro páginas estão preparadas para indexação. Se publicar uma pré-visualização que deva permanecer privada, limite o acesso no alojamento. Na publicação definitiva, confirme os redirecionamentos para o domínio canónico, o acesso aos recursos e a disponibilidade de `/sitemap.xml`.
+Inclua o ficheiro `404.html` na raiz da publicação para que o Cloudflare Pages devolva HTTP 404 nos endereços inexistentes. As quatro páginas estão preparadas para indexação. Se publicar uma pré-visualização que deva permanecer privada, limite o acesso no alojamento. Na publicação definitiva, confirme os redirecionamentos para o domínio canónico, o acesso aos recursos e a disponibilidade de `/sitemap.xml`.
