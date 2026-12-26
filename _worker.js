@@ -30,6 +30,14 @@ async function sendRange(body, writable, start, end) {
 }
 
 const CONTACT_ADDRESS = "contacto@rago.pt";
+const DIAGNOSTIC_HOST = "www.rago.pt";
+// Preview and local tests must not use production delivery credentials.
+const SAFE_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+};
 const MAX_REQUEST_BYTES = 16 * 1024;
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -38,7 +46,7 @@ function json(data, status = 200, extraHeaders = {}) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
+      ...SAFE_HEADERS,
       ...extraHeaders,
     },
   });
@@ -100,6 +108,10 @@ function getFields(data) {
 }
 
 async function diagnostic(request, env) {
+  const url = new URL(request.url);
+  if (url.protocol !== "https:" || url.hostname !== DIAGNOSTIC_HOST) {
+    return json({ error: "origin" }, 403);
+  }
   if (request.method === "GET") {
     return isConfigured(env) ?
       json({ siteKey: env.TURNSTILE_SITE_KEY }) :
@@ -107,7 +119,6 @@ async function diagnostic(request, env) {
   }
   if (request.method !== "POST") return json({ error: "method" }, 405, { Allow: "GET, POST" });
   if (!isConfigured(env)) return json({ error: "unavailable" }, 503);
-  const url = new URL(request.url);
   // No cross-origin submission; Turnstile is still mandatory for non-browser callers.
   if (request.headers.get("Origin") !== url.origin) return json({ error: "origin" }, 403);
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("Content-Type") || "")) {
@@ -177,7 +188,13 @@ export default {
   async fetch(request, env, ctx) {
     const pathname = new URL(request.url).pathname;
     if (pathname === "/api/diagnostico") {
-      return diagnostic(request, env);
+      const response = await diagnostic(request, env);
+      const headers = new Headers(response.headers);
+      headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+      if (new URL(request.url).hostname === DIAGNOSTIC_HOST) {
+        headers.set("Strict-Transport-Security", "max-age=86400");
+      }
+      return new Response(response.body, { status: response.status, headers });
     }
     if (!VIDEO_BYTES.has(pathname) || request.method !== "GET") {
       return env.ASSETS.fetch(request);
@@ -189,6 +206,10 @@ export default {
     const size = Number.isSafeInteger(length) && length > 0 ? length : VIDEO_BYTES.get(pathname);
     const headers = new Headers(asset.headers);
     headers.set("Accept-Ranges", "bytes");
+    for (const [name, value] of Object.entries(SAFE_HEADERS)) headers.set(name, value);
+    if (new URL(request.url).hostname === DIAGNOSTIC_HOST) {
+      headers.set("Strict-Transport-Security", "max-age=86400");
+    }
     const match = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get("Range") || "");
     const validator = request.headers.get("If-Range");
     if (!match || (!match[1] && !match[2]) || (validator && validator !== headers.get("ETag"))) {
@@ -201,7 +222,7 @@ export default {
       await asset.body.cancel();
       return new Response(null, {
         status: 416,
-        headers: { "Content-Range": `bytes */${size}`, "Accept-Ranges": "bytes" },
+        headers: { ...SAFE_HEADERS, "Content-Range": `bytes */${size}`, "Accept-Ranges": "bytes" },
       });
     }
 

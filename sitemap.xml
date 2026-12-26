@@ -24,4 +24,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rago.pt/en/specialist/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rago.pt/especialista/" />
   </url>
+  <url>
+    <loc>https://www.rago.pt/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.rago.pt/privacidade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rago.pt/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rago.pt/privacidade/" />
+  </url>
+  <url>
+    <loc>https://www.rago.pt/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.rago.pt/privacidade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rago.pt/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rago.pt/privacidade/" />
+  </url>
 </urlset>
