@@ -290,6 +290,151 @@ function setupEmailCopy(button, address, feedback, language = "pt") {
   });
 }
 
+// Keep the full privacy notice at its stable URL, and read it in-place on the
+// commercial pages. No form values are copied, persisted or transmitted.
+function privacyDestination(link, base) {
+  try {
+    const url = new URL(link.href, base);
+    if (url.origin === new URL(base).origin &&
+        ["/privacidade/", "/en/privacy/"].includes(url.pathname) &&
+        (!link.target || link.target === "_self") && !link.hasAttribute("download")) return url;
+  } catch { /* Leave ordinary navigation intact. */ }
+  return null;
+}
+
+function safePrivacyHref(value, base) {
+  try {
+    const url = new URL(value, base);
+    return ["https:", "mailto:"].includes(url.protocol) || url.origin === new URL(base).origin ? url.href : null;
+  } catch { return null; }
+}
+
+function copyPrivacyContent(source, destination, base) {
+  const allowed = new Set(["P", "H2", "H3", "UL", "OL", "LI", "STRONG", "EM", "B", "I", "A", "SPAN", "BR"]);
+  function append(node, parent) {
+    if (node.nodeType === 3) {
+      parent.append(document.createTextNode(node.textContent));
+      return;
+    }
+    if (node.nodeType !== 1 || !allowed.has(node.tagName)) return;
+    const element = document.createElement(node.tagName.toLowerCase());
+    if (node.tagName === "A") {
+      const href = safePrivacyHref(node.getAttribute("href") || "", base);
+      if (href) {
+        element.href = href;
+        // External help and email links cannot replace the in-progress form.
+        element.target = "_blank";
+        element.rel = "noopener noreferrer";
+      }
+    }
+    if (node.classList.contains("privacy-date")) element.className = "privacy-date";
+    for (const child of node.childNodes) append(child, element);
+    parent.append(element);
+  }
+  // The dialog header supplies the accessible title; copy every substantive
+  // block after the policy page's H1 without retaining executable markup.
+  for (const child of source.childNodes) append(child, destination);
+}
+
+function setupPrivacyDialog(language) {
+  if (!("HTMLDialogElement" in window) || typeof HTMLDialogElement.prototype.showModal !== "function") return;
+  const links = [...document.querySelectorAll('a[href]')].filter(link => privacyDestination(link, location.href));
+  if (!links.length) return;
+  const ui = language === "en" ? {
+    title: "Privacy policy", close: "Close", loading: "Loading the privacy policy…",
+    failure: "The privacy policy could not be loaded here. You can open it in a new tab without losing your form.",
+    open: "Open privacy policy in a new tab",
+  } : {
+    title: "Política de privacidade", close: "Fechar", loading: "A carregar a política de privacidade…",
+    failure: "Não foi possível carregar a política aqui. Pode abri-la num novo separador sem perder o formulário.",
+    open: "Abrir a política de privacidade num novo separador",
+  };
+  const dialog = document.createElement("dialog");
+  dialog.className = "privacy-dialog";
+  dialog.setAttribute("aria-labelledby", "privacy-dialog-title");
+  const header = document.createElement("div");
+  header.className = "privacy-dialog-header";
+  const title = document.createElement("h2");
+  title.id = "privacy-dialog-title";
+  title.textContent = ui.title;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "privacy-dialog-close";
+  close.textContent = ui.close;
+  close.setAttribute("autofocus", "");
+  header.append(title, close);
+  const content = document.createElement("div");
+  content.className = "privacy-dialog-content";
+  content.tabIndex = 0;
+  content.setAttribute("role", "region");
+  content.setAttribute("aria-labelledby", title.id);
+  dialog.append(header, content);
+  document.body.append(dialog);
+
+  let opener = null;
+  let pageScroll = null;
+  let generation = 0;
+  const cached = new Map();
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    generation++;
+    document.body.classList.remove("privacy-dialog-open");
+    opener?.focus({ preventScroll: true });
+    if (pageScroll) window.scrollTo({ left: pageScroll.x, top: pageScroll.y, behavior: "instant" });
+    opener = null;
+    pageScroll = null;
+  });
+
+  async function load(url, requestGeneration) {
+    try {
+      let policy = cached.get(url.pathname);
+      if (!policy) {
+        const response = await fetch(url.href, { credentials: "same-origin", redirect: "error", signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error("unavailable");
+        const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
+        policy = parsed.querySelector(".privacy-copy");
+        if (!policy || !policy.querySelector("h1")) throw new Error("missing policy");
+        cached.set(url.pathname, policy);
+      }
+      if (!dialog.open || requestGeneration !== generation) return;
+      content.replaceChildren();
+      copyPrivacyContent(policy, content, url.href);
+      content.scrollTop = 0;
+    } catch {
+      if (!dialog.open || requestGeneration !== generation) return;
+      const message = document.createElement("p");
+      message.setAttribute("role", "status");
+      message.textContent = ui.failure;
+      const fallback = document.createElement("a");
+      fallback.href = url.href;
+      fallback.target = "_blank";
+      fallback.rel = "noopener noreferrer";
+      fallback.textContent = ui.open;
+      content.replaceChildren(message, fallback);
+    }
+  }
+
+  for (const link of links) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const url = privacyDestination(link, location.href);
+      if (!url || dialog.open) return;
+      const loading = document.createElement("p");
+      loading.setAttribute("role", "status");
+      loading.textContent = ui.loading;
+      content.replaceChildren(loading);
+      opener = link;
+      pageScroll = { x: window.scrollX, y: window.scrollY };
+      try { dialog.showModal(); } catch { opener = null; pageScroll = null; return; }
+      event.preventDefault();
+      document.body.classList.add("privacy-dialog-open");
+      close.focus({ preventScroll: true });
+      load(url, ++generation);
+    });
+  }
+}
+
 const video = document.getElementById("filme");
 const language = document.documentElement.lang.startsWith("en") ? "en" : "pt";
 const form = document.getElementById("contact-form");
@@ -298,3 +443,5 @@ if (form) setupContact(form, language);
 
 const emailCopy = document.querySelector(".copy-email");
 if (emailCopy) setupEmailCopy(emailCopy, document.getElementById("contact-email-address"), document.getElementById("copy-email-feedback"), language);
+
+setupPrivacyDialog(language);
