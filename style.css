@@ -1583,6 +1583,8 @@ textarea {
 
 /* Language choice remains visible outside the mobile menu. */
 .nav-actions { display: flex; align-items: center; justify-self: end; gap: .9rem; }
+.language-hint { text-align: center; background: #102640; }
+.language-hint .link { color: #b7f2ff; margin: 0; min-height: 44px; }
 .language-switch { display: flex; align-items: center; flex: none; gap: .15rem; border: 1px solid #536984; border-radius: .6rem; padding: .18rem; }
 .language-switch a { display: grid; place-items: center; min-width: 2rem; min-height: 2.45rem; color: #c4d5e7; font-size: .79rem; font-weight: 650; border-radius: .4rem; }
 .language-switch a[aria-current="true"] { background: #193956; color: #b7f2ff; }

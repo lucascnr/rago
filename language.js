@@ -1,4 +1,4 @@
-/* The Portuguese URLs are the default entry points; /en/ URLs are explicit. */
+/* Browser language suggests a translation. Only a visitor choice can redirect. */
 (() => {
   const preferenceKey = "rago-language";
   const routes = [
@@ -35,9 +35,9 @@
   const selected = url.searchParams.get("lang");
   const explicitlySelected = isLanguage(selected);
   const saved = explicitlySelected ? remember(selected) : false;
-  const preference = explicitlySelected ? selected : readPreference() || browserPreference();
+  const preference = explicitlySelected ? selected : readPreference();
   // Respect explicit English URLs even when the browser defaults to Portuguese.
-  const desired = explicitlySelected ? selected : current === "en" ? "en" : preference;
+  const desired = explicitlySelected ? selected : current === "en" ? "en" : preference || current;
   if (desired !== current) {
     url.pathname = route[desired];
     if (explicitlySelected && saved) url.searchParams.delete("lang");
@@ -70,6 +70,12 @@
       }
     }
   }
-  document.addEventListener("DOMContentLoaded", updateLinks);
+  document.addEventListener("DOMContentLoaded", () => {
+    updateLinks();
+    if (current === "pt" && !preference && browserPreference() === "en") {
+      const hint = document.querySelector(".language-hint");
+      if (hint) hint.hidden = false;
+    }
+  });
   window.addEventListener("hashchange", updateLinks);
 })();
