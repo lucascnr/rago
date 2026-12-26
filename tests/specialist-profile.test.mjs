@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const profile = 'https://www.linkedin.com/in/lucas-souza-455447134';
+const profile = 'https://www.linkedin.com/in/lucas-c-souza-455447134';
 const company = 'https://www.linkedin.com/company/mimo-media/';
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
 
