@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 
 test('both homepages focus on the method without an illustrative savings calculator', async () => {
   for (const [file, description] of [
-    ['index.html', 'Mapear um processo real, as ferramentas utilizadas e onde a equipa perde tempo.'],
-    ['en/index.html', 'Map a real process, the tools in use and where your team loses time.'],
+    ['index.html', 'Compreender os processos, os sistemas existentes e onde há perdas de tempo ou custos evitáveis.'],
+    ['en/index.html', 'Understand your processes, existing systems and where time or costs could be saved.'],
   ]) {
     const html = await readFile(new URL('../' + file, import.meta.url), 'utf8');
     assert.doesNotMatch(html, /Exemplo ilustrativo|Illustrative example|class="calculator"|id="pedidos"|id="minutos"/);
