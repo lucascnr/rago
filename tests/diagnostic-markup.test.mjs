@@ -21,7 +21,7 @@ test('both homepages offer the short accessible form and manual alternatives', a
     assert.match(form, /role="status"/);
     assert.match(form, /id="diagnostic-turnstile"/);
     assert.match(form, /type="submit" class="button" disabled/);
-    assert.match(form, /<button type="button" class="copy" hidden>/);
+    assert.match(form, /<button type="button" class="button outline email-request" hidden>/);
     assert.doesNotMatch(form, /Resend|Turnstile\./, 'providers are explained in the privacy policy');
     const alternatives = html.slice(html.indexOf('</form>'));
     assert.match(alternatives, /mailto:contacto@rago\.pt/);
