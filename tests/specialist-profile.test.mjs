@@ -94,12 +94,13 @@ for (const [file, role, specialistLink] of [
     const team = page.match(/<section class="section light tinted specialist">[\s\S]*?<\/section>/)[0];
     const cards = [...team.matchAll(/<article class="profile">([\s\S]*?)<\/article>/g)];
     assert.equal(cards.length, 2);
-    assert.ok(cards[0][1].includes('<h3>Lucas Carneiro</h3>'));
-    assert.ok(cards[0][1].includes('href="' + specialistLink + '"'));
-    assert.ok(cards[1][1].includes('<h3>Ricardo Barceló</h3>'));
-    assert.ok(cards[1][1].includes('<p class="team-role">' + role + '</p>'));
-    assert.match(cards[1][1], /src="\/assets\/ricardo-barcelo\.webp" width="640" height="640" alt="Ricardo Barceló" loading="lazy"/);
-    assert.ok(cards[1][1].includes('href="#contacto"'));
+    assert.ok(cards[1][1].includes('<h3>Lucas Carneiro</h3>'));
+    assert.ok(cards[1][1].includes('href="' + specialistLink + '"'));
+    assert.ok(cards[0][1].includes('<h3>Ricardo Barceló</h3>'));
+    assert.ok(cards[0][1].includes('<p class="team-role">' + role + '</p>'));
+    assert.match(cards[0][1], /src="\/assets\/ricardo-barcelo\.webp" width="640" height="640" alt="Ricardo Barceló" loading="lazy"/);
+    assert.ok(cards[0][1].includes('href="https://wa.me/351962492949" target="_blank" rel="noopener noreferrer"'));
+    assert.ok(cards[0][1].includes(file === 'index.html' ? 'Contactar por WhatsApp' : 'Contact on WhatsApp'));
     assert.ok(page.includes('id="contacto"'));
   });
 }
