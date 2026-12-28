@@ -28,7 +28,7 @@ test('the first diagnostic meeting is explicitly free on both homepages and spec
   ]) {
     const html = await read(home);
     const profile = await read(specialist);
-    const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+    const hero = html.match(/<div class="hero"[\s\S]*?<a class="explore"/)[0];
     const contact = html.match(/<section class="section contact"[\s\S]*?<\/section>/)[0];
     assert.ok(hero.includes(cta) && hero.includes(first), home);
     assert.ok(contact.includes(explanation) && contact.includes(form), home);

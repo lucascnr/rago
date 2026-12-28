@@ -6,26 +6,30 @@ import worker from '../_worker.js';
 const root = new URL('../', import.meta.url);
 const routes = JSON.parse(await readFile(new URL('_routes.json', root), 'utf8'));
 const urls = [
-  ['index.html', '/assets/rago-video.mp4', '/assets/video-poster.jpg', 'pt-PT'],
-  ['en/index.html', '/assets/rago-video-en.mp4', '/assets/video-poster-en.jpg', 'en-GB'],
+  ['index.html', '/assets/rago-video.mp4', '/assets/video-poster.jpg', 'pt-PT', '/assets/rago-previa.mp4', '/assets/video-capa.jpg'],
+  ['en/index.html', '/assets/rago-video-en.mp4', '/assets/video-poster-en.jpg', 'en-GB', '/assets/rago-previa-en.mp4', '/assets/video-capa-en.jpg'],
 ];
 
 test('the selected language loads its own MP4, poster and fallback links', async () => {
-  for (const [file, video, poster, lang] of urls) {
+  for (const [file, video, poster, lang, preview, cover] of urls) {
     const html = await readFile(new URL(file, root), 'utf8');
     assert.ok(html.includes('<html lang="' + lang + '">'));
     assert.ok(html.includes('<source src="' + video + '" type="video/mp4"'));
     assert.equal(html.split('href="' + video + '"').length - 1, 2);
-    assert.ok(html.includes('poster="' + poster + '"'));
+    assert.equal(html.split('<video').length - 1, 1, 'the film appears only once');
+    assert.ok(html.includes('poster="' + cover + '"'));
+    assert.ok(html.includes('data-previa="' + preview + '"'));
     assert.ok(html.includes('content="https://www.rago.pt' + poster + '"'));
-    assert.ok(routes.include.includes(video));
+    assert.ok(routes.include.includes(video) && routes.include.includes(preview));
+    assert.ok((await stat(new URL(preview.slice(1), root))).size < 400_000, 'the silent preview stays light');
+    assert.ok((await stat(new URL(cover.slice(1), root))).size > 0);
     assert.ok((await stat(new URL(poster.slice(1), root))).size > 0);
     if (lang === 'en-GB') assert.ok(!html.includes('Portuguese audio') && !html.includes('Original film in Portuguese'));
   }
   assert.ok(routes.include.includes('/api/diagnostico'));
 });
 
-for (const [, video] of urls) {
+for (const video of urls.flatMap(([, film, , , preview]) => [film, preview])) {
   test(video + ': byte ranges work even when ASSETS omits Content-Length', async t => {
     const bytes = await readFile(new URL(video.slice(1), root));
     const size = bytes.length;

@@ -1,48 +1,31 @@
-const menu = document.querySelector(".menu-toggle");
-const links = document.getElementById("navlinks");
-
-function setMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  links.classList.toggle("open", open);
-}
-
-menu.hidden = false;
-menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-document.addEventListener("click", (event) => {
-  if (!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && links.classList.contains("open")) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-document.addEventListener("focusin", (event) => {
-  if (!links.contains(event.target) && !menu.contains(event.target)) setMenu(false);
-});
-matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false));
-
+// Um só vídeo: mostra uma prévia curta, sem som, até alguém pedir o filme completo.
 // O leitor nativo continua disponível sem JavaScript.
 function setupFilm(video, language = "pt") {
-  const screen = video.closest(".screen");
-  const play = screen.querySelector(".video-play");
+  const screen = video.closest(".tela");
+  const play = screen.querySelector(".tocar");
   const watch = document.querySelector(".watch");
   const error = document.querySelector(".video-error");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
 
   function showCover(cover) {
-    screen.classList.toggle("preview", cover);
+    screen.classList.toggle("previa", cover);
     video.controls = !cover;
     video.tabIndex = cover ? -1 : 0;
+    video.muted = cover;
+    video.loop = cover;
     play.hidden = !cover;
+    if (cover && !still.matches) video.src = video.dataset.previa;
+    else video.removeAttribute("src"); // volta a <source>: o filme completo
+    video.load();
   }
 
   function start() {
     showCover(false);
     error.hidden = true;
-    screen.scrollIntoView({ block: "center" });
+    screen.dispatchEvent(new Event("filme:inicio"));
     video.focus({ preventScroll: true });
     video.play().catch(() => {
-      if (video.paused && !video.ended) error.hidden = false;
+      if (video.paused && !video.ended && !screen.classList.contains("previa")) error.hidden = false;
     });
   }
 
@@ -52,15 +35,11 @@ function setupFilm(video, language = "pt") {
     event.preventDefault();
     start();
   });
-  video.addEventListener("playing", () => {
-    error.hidden = true;
-    showCover(false);
-  });
+  video.addEventListener("playing", () => { error.hidden = true; });
   video.addEventListener("ended", () => {
+    if (screen.classList.contains("previa")) return;
     const focused = document.activeElement === video;
     showCover(true);
-    // Repor a capa em vez de sobrepor o botão ao texto do último fotograma.
-    video.load();
     play.querySelector(".film-title").textContent = language === "en" ? "Watch again" : "Ver novamente";
     play.setAttribute("aria-label", language === "en" ? "Watch again, 00:56, RAGO introduction" : "Ver novamente 00:56 — Apresentação da RAGO");
     document.querySelector(".film-info .services-link").hidden = true;
@@ -68,8 +47,8 @@ function setupFilm(video, language = "pt") {
     if (focused) play.focus({ preventScroll: true });
   });
   function showError() {
-    showCover(false);
-    error.hidden = false;
+    // Uma prévia que falha deixa a capa e o botão; só o filme pedido mostra o erro.
+    if (!screen.classList.contains("previa")) error.hidden = false;
   }
   video.addEventListener("error", showError);
   video.querySelector("source").addEventListener("error", showError);
@@ -158,6 +137,7 @@ function setupContact(form, language = "pt") {
   function disableOnline() {
     unavailable = true;
     token = "";
+    copy.hidden = false;
     updateButton();
     feedback.textContent = ui.unavailable + address + ".";
   }
@@ -192,6 +172,7 @@ function setupContact(form, language = "pt") {
         "expired-callback"() { token = ""; updateButton(); },
         "error-callback"() {
           token = "";
+          copy.hidden = false;
           updateButton();
           feedback.textContent = ui.verification;
         },
@@ -235,8 +216,10 @@ function setupContact(form, language = "pt") {
       form.reset();
       requestId = "";
       lastPayload = "";
+      copy.hidden = true;
       feedback.textContent = ui.success;
     } catch (error) {
+      copy.hidden = false;
       feedback.textContent = error.message === "verification"
         ? ui.expired
         : ui.failure;
@@ -265,6 +248,8 @@ function setupContact(form, language = "pt") {
       field.select();
     }
   });
+  // Copiar o pedido é uma alternativa: só aparece quando o envio direto falha.
+  copy.hidden = true;
   form.hidden = false;
   feedback.textContent = ui.pending;
   updateButton();
@@ -311,12 +296,19 @@ function safePrivacyHref(value, base) {
 
 function copyPrivacyContent(source, destination, base) {
   const allowed = new Set(["P", "H2", "H3", "UL", "OL", "LI", "STRONG", "EM", "B", "I", "A", "SPAN", "BR"]);
+  // Layout wrappers are read through; navigation (index, back link) is left out.
+  const wrappers = new Set(["DIV", "HEADER"]);
   function append(node, parent) {
     if (node.nodeType === 3) {
       parent.append(document.createTextNode(node.textContent));
       return;
     }
-    if (node.nodeType !== 1 || !allowed.has(node.tagName)) return;
+    if (node.nodeType !== 1) return;
+    if (wrappers.has(node.tagName)) {
+      for (const child of node.childNodes) append(child, parent);
+      return;
+    }
+    if (!allowed.has(node.tagName)) return;
     const element = document.createElement(node.tagName.toLowerCase());
     if (node.tagName === "A") {
       const href = safePrivacyHref(node.getAttribute("href") || "", base);

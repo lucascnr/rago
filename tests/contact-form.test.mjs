@@ -131,3 +131,20 @@ test("English fallback keeps the request copyable without optional fields", asyn
   assert.match(h.manualField.value, /Company: Not provided/);
   assert.match(h.manualField.value, /Email: teste@example.com/);
 });
+
+test("copying the request is offered only when direct delivery fails", async () => {
+  const ready = harness();
+  await settle();
+  assert.equal(ready.copy.hidden, true);
+  const offline = harness({ configured: false });
+  await settle();
+  assert.equal(offline.copy.hidden, false);
+  const failed = harness({ status: 502, result: { error: "delivery" } });
+  await settle();
+  await failed.form.eventHandlers.submit({ preventDefault() {} });
+  assert.equal(failed.copy.hidden, false);
+  const sent = harness();
+  await settle();
+  await sent.form.eventHandlers.submit({ preventDefault() {} });
+  assert.equal(sent.copy.hidden, true);
+});

@@ -27,7 +27,7 @@ test('sitemap lists the six indexable canonical URLs and reciprocal translations
   }
 });
 
-test('both homepages identify one RAGO website, publisher and service in Portugal', async () => {
+test('both homepages identify one RAGO website, publisher and service, and address every kind of business', async () => {
   for (const page of ['index.html', 'en/index.html']) {
     const html = await read(page);
     const graph = metadata(html)['@graph'];
@@ -42,7 +42,10 @@ test('both homepages identify one RAGO website, publisher and service in Portuga
     assert.equal(service.provider['@id'], org['@id']);
     assert.equal(service.areaServed.name, 'Portugal');
     assert.match(html, /<title>RAGO [^<]+Portugal<\/title>/);
-    assert.match(html, /<p class="lead">[^<]*RAGO[^<]+Portugal/);
+    // O mercado é Portugal; o texto dirige-se a empresas de qualquer setor e dimensão.
+    const lead = html.match(/<p class="lead">([^<]*)</)[1];
+    assert.match(lead, /RAGO[^<]+(?:empresas de todos os setores e dimensões|businesses of every size and sector)/);
+    for (const text of [lead, html.match(/name="description"\s+content="([^"]+)"/)[1], org.description]) assert.doesNotMatch(text, /Portugal/);
   }
 });
 

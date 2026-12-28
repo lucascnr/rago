@@ -10,45 +10,107 @@
   <link rel="alternate" hreflang="en" href="https://www.rago.pt/en/privacy/">
   <link rel="alternate" hreflang="x-default" href="https://www.rago.pt/privacidade/">
   <link rel="icon" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="stylesheet" href="/style.css?v=13">
-  <script src="/language.js?v=4"></script>
+  <link rel="stylesheet" href="/style.css?v=20">
+  <script src="/language.js?v=5"></script>
+  <script defer src="/paginas.js?v=1"></script>
 </head>
-<body>
-  <header class="privacy-header">
-    <div class="shell privacy-nav">
-      <a class="brand" href="/?lang=pt"><img src="/assets/logo-light-450.webp" width="450" height="150" alt="RAGO"></a>
-      <a class="link" href="/?lang=pt">Voltar ao início</a>
-      <nav class="language-switch" aria-label="Language / Idioma">
-        <a data-language="pt" href="/privacidade/?lang=pt" aria-current="true">PT</a>
-        <a data-language="en" href="/en/privacy/?lang=en" >EN</a>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 4.9C6 3.4 7.5 2.6 8.8 3.4L21 10.6q1.6 1.4 0 2.8L8.8 20.6C7.5 21.4 6 20.6 6 19.1Z"
+        />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 6.5V12l3.5 2" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+    </svg>
+  <header class="topbar">
+      <nav class="shell nav" aria-label="Navegação principal">
+        <a class="brand" href="/" aria-label="RAGO, início"
+          ><img src="/assets/logo-light-450.webp" width="450" height="150" alt="RAGO"
+        /></a>
+        <div class="nav-actions">
+        <div class="language-switch" role="group" aria-label="Idioma">
+          <a lang="pt-PT" hreflang="pt-PT" data-language="pt" href="/privacidade/?lang=pt" aria-current="true" aria-label="Português">PT</a>
+          <a lang="en" hreflang="en" data-language="en" href="/en/privacy/?lang=en" aria-label="English">EN</a>
+        </div>
+        <a class="button" href="/#contacto"
+          >Reunião gratuita <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        </div>
       </nav>
-    </div>
-  </header>
-  <main class="section light">
-    <article class="shell privacy-copy">
-      <h1>Política de privacidade</h1>
-<p class="privacy-date">Atualizada em 26 de dezembro de 2026</p>
-<p>Esta política explica como tratamos os dados pessoais quando utiliza o website da RAGO ou nos contacta através dos canais aqui indicados.</p>
-<h2>1. Responsável pelo tratamento</h2>
-<p>Lucas Carneiro de Souza, profissional independente que atua sob a marca RAGO, em Portugal. Para assuntos de privacidade ou para exercer os seus direitos, contacte <a href="mailto:contacto@rago.pt">contacto@rago.pt</a>.</p>
-<h2>2. Dados, finalidade e fundamento jurídico</h2>
-<p>O formulário recolhe nome e e-mail (obrigatórios), empresa e descrição do pedido (opcionais). Também tratamos a informação que decide partilhar por e-mail ou pelas redes sociais. Utilizamos os dados para esclarecer dúvidas, organizar reuniões de diagnóstico, avaliar oportunidades de colaboração e responder ao seu contacto.</p>
-<p>Quando solicita serviços em nome próprio, o fundamento são as diligências pré-contratuais a seu pedido (art. 6.º, n.º 1, al. b) do RGPD). Se contacta em representação de uma organização ou faz um pedido geral, tratamos os dados com base no interesse legítimo em responder e gerir relações profissionais (al. f)). O funcionamento e a segurança do website, incluindo a prevenção de abuso, assentam no interesse legítimo em proteger o serviço. Obrigações legais, quando aplicáveis, são tratadas ao abrigo da al. c).</p>
-<p>Os campos obrigatórios permitem identificar o pedido e responder-lhe; sem eles não é possível enviar pelo formulário. Não precisa de fornecer os campos opcionais. Não inclua palavras-passe, dados sensíveis ou informação confidencial.</p>
-<h2>3. Prestadores de serviços</h2>
-<p>Recorremos à Cloudflare Pages e Turnstile para alojamento e proteção contra abuso, à Resend para encaminhar o pedido por e-mail, à Amen para o serviço de correio eletrónico e de domínio, e à redirect.pizza para encaminhar o domínio sem www. Estes serviços podem tratar dados necessários ao funcionamento, como o endereço IP e informações técnicas do navegador, ou os dados do pedido no caso do encaminhamento por e-mail. A Resend recebe os dados do formulário e entrega a mensagem na caixa de correio da RAGO. Os links do Instagram e LinkedIn levam a plataformas que aplicam as próprias políticas de privacidade.</p>
-<p>Os dados podem também ser divulgados quando exigido por lei. Não utilizamos os pedidos de diagnóstico para publicidade direcionada ou venda de dados.</p>
-<h2>4. Transferências internacionais</h2>
-<p>Alguns prestadores operam internacionalmente e podem tratar dados fora do Espaço Económico Europeu. A região de envio da Resend é a Irlanda, mas isso não limita todo o tratamento à UE. Os acordos de tratamento da <a href="https://resend.com/legal/dpa">Resend</a> e da <a href="https://www.cloudflare.com/cloudflare-customer-scc/">Cloudflare</a> preveem mecanismos de proteção, incluindo cláusulas contratuais-tipo, quando aplicáveis. Pode solicitar informações sobre as garantias utilizadas pelo nosso endereço de contacto.</p>
-<h2>5. Conservação</h2>
-<p>Os pedidos sem seguimento comercial serão conservados durante um máximo de 12 meses após o último contacto, salvo necessidade justificada de cumprir uma obrigação legal ou defender um direito. Se for iniciada uma relação contratual, os dados necessários serão conservados durante a relação e pelos prazos legais aplicáveis. Os registos técnicos dos prestadores seguem os prazos necessários à operação e segurança do serviço, de acordo com as suas condições.</p>
-<h2>6. Preferências do website e segurança</h2>
-<p>Guardamos a escolha de idioma localmente no seu navegador para manter a preferência entre visitas; pode apagá-la nas definições do navegador. O Turnstile utiliza sinais técnicos para distinguir visitantes de tráfego automatizado, conforme a sua <a href="https://www.cloudflare.com/turnstile-privacy-policy/">informação de privacidade</a>. Não há rastreamento publicitário nem armazenamos o texto do formulário no armazenamento local do navegador. A proteção automatizada contra abuso não toma decisões comerciais sobre os seus pedidos; em caso de dificuldade, pode contactar-nos por e-mail.</p>
-<h2>7. Os seus direitos</h2>
-<p>Nos termos do RGPD, pode pedir acesso, retificação, apagamento, limitação, portabilidade, quando aplicável, e opor-se a tratamentos baseados em interesse legítimo, através de <a href="mailto:contacto@rago.pt">contacto@rago.pt</a>. Pode também apresentar reclamação à <a href="https://www.cnpd.pt/cidadaos/participacoes/">Comissão Nacional de Proteção de Dados (CNPD)</a>.</p>
-<p>Se esta política for alterada, atualizaremos a data acima.</p>
+    </header>
+  <main id="conteudo">
+    <article class="privacy-copy">
+      <header class="abre">
+        <div class="shell">
+          <nav><a class="link" href="/?lang=pt">Voltar ao início</a></nav>
+          <h1>Política de privacidade</h1>
+          <p>Esta política explica como tratamos os dados pessoais quando utiliza o website da RAGO ou nos contacta através dos canais aqui indicados.</p>
+          <p class="privacy-date">Atualizada em 28 de dezembro de 2026</p>
+        </div>
+      </header>
+      <div class="light">
+        <div class="shell leitura">
+          <nav class="indice" aria-label="Política de privacidade"><ol>
+            <li><a href="#ponto-1">1. Responsável pelo tratamento</a></li>
+            <li><a href="#ponto-2">2. Dados, finalidade e fundamento jurídico</a></li>
+            <li><a href="#ponto-3">3. Prestadores de serviços</a></li>
+            <li><a href="#ponto-4">4. Transferências internacionais</a></li>
+            <li><a href="#ponto-5">5. Conservação</a></li>
+            <li><a href="#ponto-6">6. Preferências do website e segurança</a></li>
+            <li><a href="#ponto-7">7. Os seus direitos</a></li>
+          </ol></nav>
+          <div>
+          <h2 id="ponto-1">1. Responsável pelo tratamento</h2>
+          <p>Lucas Carneiro de Souza, profissional independente que atua sob a marca RAGO, em Portugal. Para assuntos de privacidade ou para exercer os seus direitos, contacte <a href="mailto:contacto@rago.pt">contacto@rago.pt</a>.</p>
+          <h2 id="ponto-2">2. Dados, finalidade e fundamento jurídico</h2>
+          <p>O formulário recolhe nome e e-mail (obrigatórios), empresa e descrição do pedido (opcionais). Também tratamos a informação que decide partilhar por e-mail, WhatsApp ou pelas redes sociais. Utilizamos os dados para esclarecer dúvidas, organizar reuniões de diagnóstico, avaliar oportunidades de colaboração e responder ao seu contacto.</p>
+          <p>Quando solicita serviços em nome próprio, o fundamento são as diligências pré-contratuais a seu pedido (art. 6.º, n.º 1, al. b) do RGPD). Se contacta em representação de uma organização ou faz um pedido geral, tratamos os dados com base no interesse legítimo em responder e gerir relações profissionais (al. f)). O funcionamento e a segurança do website, incluindo a prevenção de abuso, assentam no interesse legítimo em proteger o serviço. Obrigações legais, quando aplicáveis, são tratadas ao abrigo da al. c).</p>
+          <p>Os campos obrigatórios permitem identificar o pedido e responder-lhe; sem eles não é possível enviar pelo formulário. Não precisa de fornecer os campos opcionais. Não inclua palavras-passe, dados sensíveis ou informação confidencial.</p>
+          <h2 id="ponto-3">3. Prestadores de serviços</h2>
+          <p>Recorremos à Cloudflare Pages e Turnstile para alojamento e proteção contra abuso, à Resend para encaminhar o pedido por e-mail, à Amen para o serviço de correio eletrónico e de domínio, e à redirect.pizza para encaminhar o domínio sem www. Estes serviços podem tratar dados necessários ao funcionamento, como o endereço IP e informações técnicas do navegador, ou os dados do pedido no caso do encaminhamento por e-mail. A Resend recebe os dados do formulário e entrega a mensagem na caixa de correio da RAGO. Os links do Instagram, LinkedIn e WhatsApp levam a plataformas que aplicam as próprias políticas de privacidade.</p>
+          <p>Os dados podem também ser divulgados quando exigido por lei. Não utilizamos os pedidos de diagnóstico para publicidade direcionada ou venda de dados.</p>
+          <h2 id="ponto-4">4. Transferências internacionais</h2>
+          <p>Alguns prestadores operam internacionalmente e podem tratar dados fora do Espaço Económico Europeu. A região de envio da Resend é a Irlanda, mas isso não limita todo o tratamento à UE. Os acordos de tratamento da <a href="https://resend.com/legal/dpa">Resend</a> e da <a href="https://www.cloudflare.com/cloudflare-customer-scc/">Cloudflare</a> preveem mecanismos de proteção, incluindo cláusulas contratuais-tipo, quando aplicáveis. Pode solicitar informações sobre as garantias utilizadas pelo nosso endereço de contacto.</p>
+          <h2 id="ponto-5">5. Conservação</h2>
+          <p>Os pedidos sem seguimento comercial serão conservados durante um máximo de 12 meses após o último contacto, salvo necessidade justificada de cumprir uma obrigação legal ou defender um direito. Se for iniciada uma relação contratual, os dados necessários serão conservados durante a relação e pelos prazos legais aplicáveis. Os registos técnicos dos prestadores seguem os prazos necessários à operação e segurança do serviço, de acordo com as suas condições.</p>
+          <h2 id="ponto-6">6. Preferências do website e segurança</h2>
+          <p>Guardamos a escolha de idioma localmente no seu navegador para manter a preferência entre visitas; pode apagá-la nas definições do navegador. O Turnstile utiliza sinais técnicos para distinguir visitantes de tráfego automatizado, conforme a sua <a href="https://www.cloudflare.com/turnstile-privacy-policy/">informação de privacidade</a>. Não há rastreio publicitário nem armazenamos o texto do formulário no armazenamento local do navegador. A proteção automatizada contra abuso não toma decisões comerciais sobre os seus pedidos; em caso de dificuldade, pode contactar-nos por e-mail.</p>
+          <h2 id="ponto-7">7. Os seus direitos</h2>
+          <p>Nos termos do RGPD, pode pedir acesso, retificação, apagamento, limitação, portabilidade, quando aplicável, e opor-se a tratamentos baseados em interesse legítimo, através de <a href="mailto:contacto@rago.pt">contacto@rago.pt</a>. Pode também apresentar reclamação à <a href="https://www.cnpd.pt/cidadaos/participacoes/">Comissão Nacional de Proteção de Dados (CNPD)</a>.</p>
+          <p>Se esta política for alterada, atualizaremos a data acima.</p>
+          </div>
+        </div>
+      </div>
     </article>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><a href="/?lang=pt">RAGO</a><a href="mailto:contacto@rago.pt">contacto@rago.pt</a></div></footer>
+  <footer class="footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="/" aria-label="RAGO, voltar ao início"
+          ><img src="/assets/logo-light-450.webp" alt="RAGO" width="450" height="150"
+        /></a>
+        <p>Consultoria em IA e automação · Portugal</p>
+        <a href="/especialista/">O especialista</a>
+        <a href="mailto:contacto@rago.pt">contacto@rago.pt</a>
+        <a href="/privacidade/">Política de privacidade</a>
+        <a class="footer-social" href="https://www.instagram.com/rago.pt/" target="_blank" rel="noopener noreferrer" aria-label="RAGO no Instagram (@rago.pt)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@rago.pt</span>
+        </a>
+        <a class="footer-social" href="https://www.linkedin.com/company/mimo-media/" target="_blank" rel="noopener noreferrer" aria-label="RAGO no LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM2 9h4v13H2zm7 0h4v2h.1c.6-1.1 1.8-2.3 4-2.3C21 8.7 22 11.1 22 14.3V22h-4v-6.8c0-1.6-.4-3-2.4-3S13 13.7 13 15.2V22H9Z"/></svg><span>LinkedIn</span></a>
+      </div>
+    </footer>
 </body>
 </html>

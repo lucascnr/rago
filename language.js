@@ -1,3 +1,10 @@
+/* Mark JavaScript before the first paint. If the homepage story does not start,
+   its content goes back to the plain, sequential layout. */
+document.documentElement?.classList.add("js");
+window.addEventListener("load", () => {
+  if (document.querySelector(".viagem") && !document.documentElement.dataset.historia) document.documentElement.classList.remove("js");
+});
+
 /* Language changes follow an explicit or saved visitor choice. */
 (() => {
   const preferenceKey = "rago-language";

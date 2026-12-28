@@ -91,7 +91,7 @@ for (const [file, role, specialistLink] of [
 ]) {
   test(file + ': team profiles and role-specific links are present', async () => {
     const page = await read(file);
-    const team = page.match(/<section class="section light tinted specialist">[\s\S]*?<\/section>/)[0];
+    const team = page.match(/<section class="section light tinted specialist" id="equipa">[\s\S]*?<\/section>/)[0];
     const cards = [...team.matchAll(/<article class="profile">([\s\S]*?)<\/article>/g)];
     assert.equal(cards.length, 2);
     assert.ok(cards[1][1].includes('<h3>Lucas Carneiro</h3>'));
@@ -142,8 +142,8 @@ test('the official Tech Visa purpose is prominent in both specialist pages', asy
     assert.ok(timeline);
     assert.ok(timeline.indexOf('<div class="career-note">') > timeline.lastIndexOf('</article>'));
     assert.match(timeline, /<div class="career-note">\s*<p class="expert-note">/);
-    assert.doesNotMatch(page.slice(page.indexOf('<div class="section-head career-heading">'),page.indexOf('<div class="timeline">')), /expert-note/);
-    assert.match(page, /style\.css\?v=19/);
+    assert.doesNotMatch(page.slice(page.indexOf('class="section light percurso"'),page.indexOf('<div class="timeline">')), /expert-note/);
+    assert.match(page, /style\.css\?v=20/);
   }
   const css = await read('style.css');
   assert.match(css, /\.tech-visa-highlight \{[\s\S]*?background: #0a172e/);
