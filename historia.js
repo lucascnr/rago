@@ -229,7 +229,7 @@
     toForm(still.matches ? "auto" : "smooth");
     if (!narrow && matchMedia("(hover: hover)").matches) document.getElementById("name").focus({ preventScroll: true });
   }));
-  if (location.hash === "#contacto") {
+  if (location.hash === "#contacto" && !document.documentElement.dataset.languageScroll) {
     // As fontes e as imagens ainda podem mexer na altura: manter o alvo até a página assentar.
     const arrive = () => toForm("instant");
     const settle = new ResizeObserver(arrive);
