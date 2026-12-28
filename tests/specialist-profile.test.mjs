@@ -71,3 +71,16 @@ test('approved portrait is a lightweight WebP without private image metadata', a
   const {publicFiles} = await import('../scripts/public-files.mjs');
   assert.ok(publicFiles.includes('assets/lucas-carneiro.webp'));
 });
+
+for (const [specialist, heading, location, collaboration] of [
+  ['especialista/index.html', 'Experiência em Portugal, na Suíça, no Brasil e em Itália', 'Datahouse · Zurique, Suíça / Lisboa, Portugal', 'A partir do escritório em Lisboa, trabalho diretamente com as equipas da sede em Zurique.'],
+  ['en/specialist/index.html', 'Experience in Portugal, Switzerland, Brazil and Italy', 'Datahouse · Zurich, Switzerland / Lisbon, Portugal', 'Based in the Lisbon office, I work directly with the teams at the Zurich headquarters.']
+]) {
+  test(specialist + ': international experience distinguishes headquarters and work location', async () => {
+    const page = await read(specialist);
+    assert.ok(page.includes('<h2>' + heading + '</h2>'));
+    const timeline = page.match(/<div class="timeline">[\s\S]*?<\/section>/)[0];
+    assert.ok(timeline.includes('<p class="place">' + location + '</p>'));
+    assert.ok(timeline.includes(collaboration));
+  });
+}
