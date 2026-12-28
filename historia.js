@@ -29,8 +29,8 @@
   const NARROW = {
     dados:  [OFF, OFF, [.2, .24, -8, 1, 1], [.24, .2, 0, 1.1, 1], [.5, .5, 0, 1, 1], [.16, .16, 0, .85, 1], [.5, .5, 0, .5, 0]],
     emails: [OFF, OFF, [.76, .18, 7, 1, 1], [.76, .2, 0, 1.1, 1], [.2, .14, 0, .95, 1], [.84, .16, 0, .85, 1], [.5, .5, 0, .5, 0]],
-    docs:   [OFF, OFF, [.8, .68, -6, 1, 1], [.76, .7, 0, 1.1, 1], [.8, .14, 0, .95, 1], [.84, .84, 0, .85, 1], [.5, .5, 0, .5, 0]],
-    rel:    [OFF, OFF, [.28, .78, 5, 1, 1], [.24, .7, 0, 1.1, 1], [.5, .87, 0, .95, 1], [.16, .84, 0, .85, 1], [.5, .5, 0, .9, 0]],
+    docs:   [OFF, OFF, [.8, .62, -6, 1, 1], [.76, .7, 0, 1.1, 1], [.8, .14, 0, .95, 1], [.84, .84, 0, .85, 1], [.5, .5, 0, .5, 0]],
+    rel:    [OFF, OFF, [.28, .68, 5, 1, 1], [.24, .7, 0, 1.1, 1], [.5, .87, 0, .95, 1], [.16, .84, 0, .85, 1], [.5, .5, 0, .9, 0]],
   };
   const ECHOES = [[.5, .02, 8], [.02, .5, -12], [.55, 1, -5], [1.02, .44, 10]];
   // [de, para, opacidade por cena, curvatura]
@@ -201,7 +201,8 @@
     echoes.forEach((card, n) => {
       const [x, y, angle] = ECHOES[n];
       card.style.transform = `translate(${(mix(.5, x, mess) * width).toFixed(1)}px,${(mix(.5, y, mess) * height).toFixed(1)}px) rotate(${angle}deg) scale(${(.72 * scale * mix(.3, 1, mess)).toFixed(3)})`;
-      card.style.opacity = (.26 * clamp(mess * 2 - 1)).toFixed(3);
+      const behindTitle = narrow && n === 2;
+      card.style.opacity = behindTitle ? 0 : (.26 * clamp(mess * 2 - 1)).toFixed(3);
     });
 
     wires.setAttribute("viewBox", `0 0 ${width} ${height}`);

@@ -1930,6 +1930,11 @@ html[lang^="en"] .film-info {
   font-size: clamp(2.35rem, 3.9vw, 3.9rem);
   animation: none !important;
 }
+/* A pergunta é mais comprida do que os outros títulos */
+.cena .pergunta {
+  font-size: clamp(1.9rem, 2.9vw, 3rem);
+  line-height: 1.14;
+}
 .cena h3 {
   font-size: clamp(2.2rem, 3.5vw, 3.5rem);
   line-height: 1.1;
@@ -2962,6 +2967,9 @@ html:not(.js) .tela {
   .cena h3 {
     font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
+  .cena .pergunta {
+    font-size: clamp(1.25rem, 6.2vw, 1.8rem);
+  }
   .cena :is(h2, h3) + p {
     font-size: 1.03rem;
     line-height: 1.48;
@@ -3227,6 +3235,9 @@ html:not(.js) .tela {
   .cena h2,
   .cena h3 {
     font-size: clamp(1.45rem, 8svh, 3rem);
+  }
+  .cena .pergunta {
+    font-size: clamp(1.15rem, 6svh, 2.2rem);
   }
   .cena :is(h2, h3) + p {
     margin-top: clamp(0.4rem, 2svh, 1rem);
