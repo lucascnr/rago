@@ -203,8 +203,7 @@ figcaption {
 }
 .button,
 .link,
-.watch,
-.copy {
+.watch {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -247,8 +246,7 @@ figcaption {
   justify-content: flex-start;
 }
 .link:hover,
-.footer a:not(.brand):hover,
-.copy:hover {
+.footer a:not(.brand):hover {
   text-decoration: underline;
   text-underline-offset: 0.35em;
 }
@@ -733,9 +731,6 @@ textarea {
 }
 .form-actions .button {
   margin-top: 0;
-}
-.copy {
-  color: #c6e8f7;
 }
 .footer {
   border-top: 1px solid var(--line);
@@ -1346,8 +1341,7 @@ html[lang^="en"] .film-info {
   font-size: 0.86rem;
 }
 .diagnostic-form input:focus-visible,
-.diagnostic-form textarea:focus-visible,
-.diagnostic-form .copy:focus-visible {
+.diagnostic-form textarea:focus-visible {
   outline: 2px solid #42c7e9;
   outline-offset: 3px;
 }
@@ -1365,12 +1359,6 @@ html[lang^="en"] .film-info {
   flex: 1 1 13rem;
   justify-content: center;
   min-height: 48px;
-}
-.diagnostic-form .copy {
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
 }
 .contact .contact-alternatives {
   border-top: 1px solid #335575;
@@ -1422,10 +1410,6 @@ html[lang^="en"] .film-info {
   width: 100%;
   min-width: 0;
   margin: 0;
-}
-.diagnostic-form .copy {
-  justify-self: center;
-  max-width: 100%;
 }
 
 /* Política de privacidade: partilha a tipografia e as cores existentes. */

@@ -56,32 +56,34 @@ function setupContact(form, language = "pt") {
     name: "Name", company: "Company", email: "Email", process: "What I would like to improve",
     unspecified: "Not provided",
     pending: "Preparing secure delivery…",
-    unavailable: "Direct delivery is unavailable. You can copy your request and email it to ",
-    verification: "Security verification could not be completed. Try again or copy your request.",
+    unavailable: "Direct delivery is unavailable. Please send your request by email to ",
+    verification: "Security verification could not be completed. Try again or send your request by email.",
     expired: "Verification expired. Complete it again and try sending.",
     required: "Please fill in this field.",
     sending: "Sending your request…",
     success: "Thank you! We’ve received your request. We’ll be in touch to arrange a meeting.",
-    failure: "We couldn’t confirm delivery. Your details are still here. Try again or copy your request.",
-    copied: "Request copied. Paste it into an email and send it to ",
+    failure: "We couldn’t confirm delivery. Your details are still here. Try again or send your request by email.",
+    subject: "Discovery meeting request",
+    emailed: "Check the email that opened and send it. If nothing opened, copy the text below and send it to ",
   } : {
     greeting: "Olá, equipa da RAGO,",
     request: "Gostaria de marcar uma reunião de diagnóstico.",
     name: "Nome", company: "Empresa", email: "E-mail", process: "O que gostaria de melhorar",
     unspecified: "Não indicado",
     pending: "A preparar o envio seguro…",
-    unavailable: "O envio direto está indisponível. Pode copiar o pedido e enviá-lo para ",
-    verification: "Não foi possível verificar o envio. Tente novamente ou copie o pedido.",
+    unavailable: "O envio direto está indisponível. Envie o pedido por e-mail para ",
+    verification: "Não foi possível verificar o envio. Tente novamente ou envie o pedido por e-mail.",
     expired: "A verificação expirou. Confirme-a novamente e tente enviar.",
     required: "Preencha este campo.",
     sending: "A enviar o pedido…",
     success: "Obrigado! O seu pedido foi recebido. Entraremos em contacto para combinar a reunião.",
-    failure: "Não foi possível confirmar o envio. Os seus dados foram mantidos. Tente novamente ou copie o pedido.",
-    copied: "Pedido copiado. Cole-o num e-mail e envie-o para ",
+    failure: "Não foi possível confirmar o envio. Os seus dados foram mantidos. Tente novamente ou envie o pedido por e-mail.",
+    subject: "Pedido de reunião de diagnóstico",
+    emailed: "Confirme e envie o e-mail que se abriu. Se nada abriu, copie o texto abaixo e envie-o para ",
   };
   const feedback = document.getElementById("feedback");
   const manual = document.getElementById("manual");
-  const copy = form.querySelector(".copy");
+  const email = form.querySelector(".email-request");
   const submit = form.querySelector('button[type="submit"]');
   const widget = document.getElementById("diagnostic-turnstile");
   const address = "contacto@rago.pt";
@@ -121,7 +123,9 @@ function setupContact(form, language = "pt") {
 
   function updateButton() {
     submit.disabled = sending || unavailable || !token;
-    copy.disabled = sending;
+    submit.hidden = unavailable; // sem envio direto, o e-mail passa a ser a ação principal
+    email.disabled = sending;
+    email.classList.toggle("outline", !unavailable);
     form.setAttribute("aria-busy", String(sending));
     for (const field of form.querySelectorAll("input[name], textarea[name]")) {
       if (["name", "empresa", "email", "processo"].includes(field.name)) field.readOnly = sending;
@@ -131,7 +135,7 @@ function setupContact(form, language = "pt") {
   function disableOnline() {
     unavailable = true;
     token = "";
-    copy.hidden = false;
+    email.hidden = false;
     updateButton();
     feedback.textContent = ui.unavailable + address + ".";
   }
@@ -166,7 +170,7 @@ function setupContact(form, language = "pt") {
         "expired-callback"() { token = ""; updateButton(); },
         "error-callback"() {
           token = "";
-          copy.hidden = false;
+          email.hidden = false;
           updateButton();
           feedback.textContent = ui.verification;
         },
@@ -179,7 +183,8 @@ function setupContact(form, language = "pt") {
   form.addEventListener("input", (event) => {
     if (manual.contains(event.target) || sending) return;
     if (event.target.name && ["name", "empresa", "email", "processo"].includes(event.target.name)) {
-      if (!unavailable) clearFeedback();
+      if (unavailable) manual.hidden = true; // o texto mostrado deixou de corresponder ao formulário
+      else clearFeedback();
       const field = event.target;
       field.setCustomValidity(field.required && !field.value.trim() ? ui.required : "");
     }
@@ -210,10 +215,10 @@ function setupContact(form, language = "pt") {
       form.reset();
       requestId = "";
       lastPayload = "";
-      copy.hidden = true;
+      email.hidden = true;
       feedback.textContent = ui.success;
     } catch (error) {
-      copy.hidden = false;
+      email.hidden = false;
       feedback.textContent = error.message === "verification"
         ? ui.expired
         : ui.failure;
@@ -227,23 +232,17 @@ function setupContact(form, language = "pt") {
     }
   });
 
-  copy.addEventListener("click", async () => {
+  email.addEventListener("click", () => {
     if (!form.reportValidity()) return;
     const text = message();
-    clearFeedback();
-    try {
-      await navigator.clipboard.writeText(text);
-      feedback.textContent = ui.copied + address + ".";
-    } catch {
-      const field = manual.querySelector("textarea");
-      field.value = text;
-      manual.hidden = false;
-      field.focus();
-      field.select();
-    }
+    // O browser não diz se há programa de e-mail: o texto fica também à vista, para nada se perder.
+    manual.querySelector("textarea").value = text;
+    manual.hidden = false;
+    feedback.textContent = ui.emailed + address + ".";
+    window.location.href = "mailto:" + address + "?subject=" + encodeURIComponent(ui.subject) + "&body=" + encodeURIComponent(text);
   });
-  // Copiar o pedido é uma alternativa: só aparece quando o envio direto falha.
-  copy.hidden = true;
+  // O e-mail é uma alternativa: só aparece quando o envio direto falha.
+  email.hidden = true;
   form.hidden = false;
   feedback.textContent = ui.pending;
   updateButton();
