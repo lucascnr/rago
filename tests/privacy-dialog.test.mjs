@@ -27,7 +27,7 @@ test('privacy notice remains reachable by ordinary links without JavaScript', as
   for (const [file,route] of [['index.html','/privacidade/'],['en/index.html','/en/privacy/'],['especialista/index.html','/privacidade/'],['en/specialist/index.html','/en/privacy/']]) {
     const html = await readFile(new URL('../'+file,import.meta.url), 'utf8');
     assert.ok(html.includes('href="'+route+'"'));
-    assert.ok(html.includes('site.js?v=9'));
+    assert.ok(html.includes('site.js?v=10'));
   }
   assert.match(source,/dialog\.showModal\(\)/);
   assert.match(source,/opener\?\.focus\(\{ preventScroll: true \}\)/);
