@@ -20,3 +20,20 @@ for (const [file, benefits, narrow, prompt] of [
     assert.match(html, /E-mails, relatórios, dados copiados|Emails, reports, data copied/);
   });
 }
+
+test('the first diagnostic meeting is explicitly free on both homepages and specialist pages', async () => {
+  for (const [home, specialist, cta, first, explanation, form] of [
+    ['index.html', 'especialista/index.html', 'Pedir reunião gratuita', 'Primeira reunião gratuita · 30–45 minutos', 'A primeira reunião de diagnóstico é gratuita e sem compromisso.', 'para combinar a sua primeira reunião gratuita.'],
+    ['en/index.html', 'en/specialist/index.html', 'Request a free meeting', 'Free first meeting · 30–45 minutes', 'The first discovery meeting is free, with no obligation.', 'to arrange your free first meeting.'],
+  ]) {
+    const html = await read(home);
+    const profile = await read(specialist);
+    const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+    const contact = html.match(/<section class="section contact"[\s\S]*?<\/section>/)[0];
+    assert.ok(hero.includes(cta) && hero.includes(first), home);
+    assert.ok(contact.includes(explanation) && contact.includes(form), home);
+    assert.ok(profile.includes(cta), specialist);
+    assert.match(profile, /primeira reunião gratuita|free, no-obligation first meeting/);
+    assert.match(html, /name="description"\s+content="[^"]*(?:Primeira reunião gratuita|Free first meeting)/);
+  }
+});
