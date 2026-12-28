@@ -1,4 +1,4 @@
-/* Browser language suggests a translation. Only a visitor choice can redirect. */
+/* Language changes follow an explicit or saved visitor choice. */
 (() => {
   const preferenceKey = "rago-language";
   const routes = [
@@ -22,14 +22,6 @@
   function remember(language) {
     try { localStorage.setItem(preferenceKey, language); return true; }
     catch { return false; }
-  }
-  function browserPreference() {
-    const languages = navigator.languages?.length ? navigator.languages : [navigator.language].filter(Boolean);
-    for (const language of languages) {
-      const base = language.toLowerCase().split(/[-_]/)[0];
-      if (isLanguage(base)) return base;
-    }
-    return languages.length ? "en" : "pt";
   }
   const url = new URL(location.href);
   const selected = url.searchParams.get("lang");
@@ -70,12 +62,6 @@
       }
     }
   }
-  document.addEventListener("DOMContentLoaded", () => {
-    updateLinks();
-    if (current === "pt" && !preference && browserPreference() === "en") {
-      const hint = document.querySelector(".language-hint");
-      if (hint) hint.hidden = false;
-    }
-  });
+  document.addEventListener("DOMContentLoaded", updateLinks);
   window.addEventListener("hashchange", updateLinks);
 })();
