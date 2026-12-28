@@ -84,3 +84,38 @@ for (const [specialist, heading, location, collaboration] of [
     assert.ok(timeline.includes(collaboration));
   });
 }
+
+for (const [file, role, specialistLink] of [
+  ['index.html', 'Diretor comercial', '/especialista/'],
+  ['en/index.html', 'Commercial Director', '/en/specialist/']
+]) {
+  test(file + ': team profiles and role-specific links are present', async () => {
+    const page = await read(file);
+    const team = page.match(/<section class="section light tinted specialist">[\s\S]*?<\/section>/)[0];
+    const cards = [...team.matchAll(/<article class="profile">([\s\S]*?)<\/article>/g)];
+    assert.equal(cards.length, 2);
+    assert.ok(cards[0][1].includes('<h3>Lucas Carneiro</h3>'));
+    assert.ok(cards[0][1].includes('href="' + specialistLink + '"'));
+    assert.ok(cards[1][1].includes('<h3>Ricardo Barceló</h3>'));
+    assert.ok(cards[1][1].includes('<p class="team-role">' + role + '</p>'));
+    assert.match(cards[1][1], /src="\/assets\/ricardo-barcelo\.webp" width="640" height="640" alt="Ricardo Barceló" loading="lazy"/);
+    assert.ok(cards[1][1].includes('href="#contacto"'));
+    assert.ok(page.includes('id="contacto"'));
+  });
+}
+
+test('commercial director portrait is explicitly published without private image metadata', async () => {
+  const file = 'assets/ricardo-barcelo.webp';
+  const portrait = await readFile(new URL('../' + file, import.meta.url));
+  assert.equal(portrait.subarray(0, 4).toString(), 'RIFF');
+  assert.equal(portrait.subarray(8, 12).toString(), 'WEBP');
+  assert.ok(portrait.length < 80_000);
+  for (let offset = 12; offset + 8 <= portrait.length;) {
+    const chunk = portrait.subarray(offset, offset + 4).toString();
+    const size = portrait.readUInt32LE(offset + 4);
+    assert.ok(!['EXIF', 'XMP ', 'ICCP'].includes(chunk));
+    offset += 8 + size + size % 2;
+  }
+  const {publicFiles} = await import('../scripts/public-files.mjs');
+  assert.ok(publicFiles.includes(file));
+});

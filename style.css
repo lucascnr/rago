@@ -1768,3 +1768,49 @@ html[lang^="en"] .film-info { flex-wrap: wrap; }
 @media (max-width: 520px) {
   .privacy-dialog { width: calc(100vw - 1rem); max-height: 94vh; max-height: 94dvh; border-radius: .8rem; }
 }
+
+
+/* Team: equal cards with consistent portraits and a single column on mobile. */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.team-grid .profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.4vw, 1.8rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 36px #102e4c08;
+}
+.team-grid .profile-portrait {
+  width: clamp(5rem, 10vw, 9.5rem);
+  margin: 0;
+}
+.team-grid .profile h3 {
+  font-size: clamp(1.4rem, 2.35vw, 2rem);
+  margin-bottom: 0.35rem;
+}
+.team-grid .team-role {
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+.team-grid .profile .link {
+  margin-top: 1rem;
+}
+@media (max-width: 900px) {
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .team-grid .profile {
+    gap: 0.9rem;
+    padding: 1.15rem;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+  .team-grid .profile-portrait { width: 4.5rem; }
+}
