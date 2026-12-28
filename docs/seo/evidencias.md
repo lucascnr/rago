@@ -38,12 +38,12 @@ Os números Q indicam descoberta na amostra, incluindo referências já sugerida
 
 | Referência | Origem | Percurso observado | Aplicação proposta à RAGO |
 | --- | --- | --- | --- |
-| [Emantrigo](https://www.emantrigo.com/servicos/automacoes-e-ia) | Q05, Q09, Q12 | Software → automação, antes/depois, orçamento, FAQ e guia de custos. | Mostrar os passos que deixam de ser manuais e os que ainda exigem confirmação. |
+| [Emantrigo](https://www.emantrigo.com/servicos/automacoes-e-ia) | Q05, Q09 | Software → automação, antes/depois, orçamento, FAQ e guia de custos. | Mostrar os passos que deixam de ser manuais e os que ainda exigem confirmação. |
 | [automaite](https://automaite.pt/automacao-de-processos) | Q12 | Serviços por tarefa, exemplos de faturas, secções de casos e preços, conversa no calendário. | Ajudar a reconhecer sinais de trabalho duplicado. Separar demonstrações de resultados de clientes. |
 | [simplesIA](https://simples-ia.com/oferta/) | Estrutura | Oferta por etapas, exclusões, preços, perguntas e pedido de diagnóstico. | Distinguir a conversa gratuita da avaliação ou implementação posterior. |
 | [Procezo](https://procezo.pt/) | Q05 | Consultoria, automação e agentes com ligações a método, casos, FAQ e contacto. | Explicar a diferença entre executar regras e interpretar dados. Evitar criar uma página para cada ferramenta. |
 | [AGENs](https://agens.pt/sobre) | Estrutura | PME portuguesas de serviços, consultores identificados, perfis, casos, diagnóstico. | Ligar exemplos ao perfil do especialista sem restringir a oferta da RAGO a um setor. |
-| [Raggio AI](https://www.raggioai.com/servicos) | Estrutura e marca | Catálogo com automação, OCR e assistentes na mesma página, projetos e agenda externa. | A semelhança gráfica justifica medir variantes separadas. Não há base para inferir concorrência local, confusão real ou conflito jurídico. |
+| [Raggio AI](https://www.raggioai.com/servicos) | Estrutura e marca | Catálogo com automação, OCR e assistentes na mesma página, projetos e agenda externa. | A semelhança gráfica justifica medir variantes separadas. Não há base para inferir concorrência local. |
 | [ValIA](https://valia.pt/) | Q02–Q05, Q08, Q10, Q11 | Serviços ligados a setores, casos e diagnóstico. A automação inclui aprovações e ligação ao ERP. | Organizar por problema. Só abrir páginas por setor se houver conteúdo próprio comprovado. |
 | [Fiorde](https://fiorde.pt/servicos/consultoria-inteligencia-artificial) | Nova · Q01, Q09 | Dois serviços distintos, perguntas, leitura sugerida e diagnóstico. | Criar ligações nos dois sentidos entre a explicação do problema e o serviço. |
 | [AvantIT](https://www.avantit.pt/pt/solutions/automation/) | Nova · Q04, Q09, Q11, Q16 | Soluções por necessidade, comparação de agentes, ligações a tecnologia e chamada. | Ajudar a escolher entre regras, IA e intervenção humana sem prometer compatibilidades. |

@@ -21,15 +21,16 @@ Q14 serve apenas para observação técnica e Q15 para acompanhar nomes semelhan
 
 ## H · Consultoria e diagnóstico
 
-Manter os títulos atuais e o H1 de marca. A descrição alternativa abaixo é uma hipótese de teste caso haja impressões relevantes com poucos cliques. O H2 sugerido cabe junto da secção de ferramentas, fora da apresentação animada.
+Manter os títulos atuais e o H1 de marca. A descrição alternativa abaixo é uma hipótese de teste caso haja impressões relevantes com poucos cliques. Desde o [PR #31](https://github.com/lucascnr/rago/pull/31), a apresentação já faz uma pergunta em H2. Não acrescentar outra. A pergunta sobre a tarefa mais demorada passa a texto de introdução da ligação a A, junto da secção de ferramentas. «Consultoria em IA e automação» deixou de ser H2, mas continua no título da página e no texto visível. Rever essa escolha apenas com dados de pesquisa.
 
 | Elemento | PT-PT | EN |
 | --- | --- | --- |
 | Title | RAGO \| Consultoria em IA e automação em Portugal | RAGO \| AI and automation consulting in Portugal |
 | Description | Descubra que tarefas pode simplificar com as ferramentas que já utiliza. Peça à RAGO uma primeira reunião de diagnóstico gratuita, sem compromisso. | Find out which tasks you could simplify with tools you already use. Request a free initial meeting with RAGO, with no obligation. |
 | H1 | A IA certa para o seu negócio. | The right AI for your business. |
-| H2 proposto | Que tarefa ocupa mais tempo à sua equipa? | Which task takes up most of your team’s time? |
-| CTA para D | Pedir reunião gratuita | Request a free meeting |
+| H2 atual, a manter | Há milhares de ferramentas de IA. Quais fazem sentido para o seu negócio? | There are thousands of AI tools. Which ones make sense for your business? |
+| Introdução da ligação a A | Que tarefa ocupa mais tempo à sua equipa? | Which task takes up most of your team’s time? |
+| CTA para D | Pedir reunião gratuita · Vamos descobrir, na apresentação | Request a free meeting · Let’s find out, in the story |
 
 **Exemplo de ligação a A.** «Se a sua equipa copia os mesmos dados para vários ficheiros, comece por identificar onde se repetem os registos. Veja como avaliar a automatização desse processo.» Em inglês, usar «See how to assess a process for automation». Ligar também a E na equipa e a R quando houver guias. Manter a barra atual.
 
@@ -42,10 +43,12 @@ Manter os títulos atuais e o H1 de marca. A descrição alternativa abaixo é u
 | Title | Automação de processos empresariais \| RAGO | Business process automation \| RAGO |
 | Description | A sua equipa volta a introduzir os mesmos dados? Veja como avaliar o tempo, os custos e as exceções antes de automatizar um processo. | Does your team enter the same data twice? Assess time, costs and exceptions before automating a business process. |
 | H1 | Que processos da sua empresa vale a pena automatizar? | Which business processes are worth automating? |
-| H2 | Onde se repete o trabalho? · Quando bastam regras simples? · Quanto custa manter a solução? · Quem confirma as exceções? | Where is work repeated? · When are rules enough? · What will upkeep cost? · Who checks exceptions? |
+| H2 | Onde se repete o trabalho? · Quando bastam regras simples? · Quanto custa manter a solução? · Quem confirma as exceções? · Que aplicações precisam de trocar dados? | Where is work repeated? · When are rules enough? · What will upkeep cost? · Who checks exceptions? · Which applications need to share data? |
 | CTA para D | Pedir uma reunião gratuita sobre este processo | Request a free meeting about this process |
 
 **Demonstração fictícia.** Para preparar um relatório semanal, uma pessoa reúne dois ficheiros, confere totais e envia o resultado. Se ambos partilharem um identificador fiável, uma importação pode juntar as linhas. Os registos sem correspondência ficam para revisão. Se a origem não for consistente, começar por corrigir a recolha. O responsável valida os totais antes do envio.
+
+**Secção de integração.** «Que aplicações precisam de trocar dados?» tem âncora própria, `#integracao` em PT e `#integration` em EN. Explicar em poucas linhas que dados cada aplicação lê ou altera, quem aprova uma alteração e o que acontece se a ligação falhar. Enquanto I não existir, é o destino de serviço de S05 e S06. Se I avançar, reduzir esta secção a um resumo com ligação, manter a âncora e atualizar os dois artigos.
 
 Responder a «É preciso mudar de programa?» com critérios de exportação, permissões e custo da licença atual. Em «É sempre preciso IA?», distinguir regras estáveis de interpretação de texto variável. Ligar a S01 pelo cálculo, a H pela consultoria e a I só quando existir. Voltar de S01 para A com «Avaliar se este processo pode ser automatizado».
 
@@ -59,7 +62,7 @@ Responder a «É preciso mudar de programa?» com critérios de exportação, pe
 | H2 | Que dados são necessários? · Quem pode alterar um registo? · O que acontece se a ligação falhar? | What data is needed? · Who can update a record? · What happens if a connection fails? |
 | CTA para D | Pedir uma reunião gratuita sobre integração | Request a free meeting about integration |
 
-Seguir um pedido fictício recebido por e-mail até à proposta de atualização de um registo. Distinguir leitura de escrita, prever aprovação humana e explicar como evitar duplicados numa repetição. FAQ sobre acesso limitado e alternativa manual. Ligar a A, E e S05. Não prometer suporte para uma aplicação sem verificar a versão, o plano e a documentação. Se I avançar, deixar em A um resumo e a ligação, sem repetir o exemplo.
+Seguir um pedido fictício recebido por e-mail até à proposta de atualização de um registo. Distinguir leitura de escrita, prever aprovação humana e explicar como evitar duplicados numa repetição. FAQ sobre acesso limitado e alternativa manual. Ligar a A, E e S05. Não prometer suporte para uma aplicação sem verificar a versão, o plano e a documentação. Se I avançar, a secção de integração de A fica com um resumo e a ligação, sem repetir o exemplo.
 
 ## R · Índice de recursos e S01 · primeiro guia
 
@@ -78,6 +81,7 @@ R apresenta pergunta, resumo, data e ligação para cada guia. Com um só guia, 
 
 ## Critérios para futuros PRs
 
+- Criar o modelo de página antes do segundo artigo. O site não tem gerador e dez artigos em PT e EN são 20 ficheiros HTML com cabeçalho, rodapé e metadados repetidos. O modelo deve produzir HTML estático para rever no PR e atualizar numa só operação os pares de idioma, o manifesto e o sitemap. Se esta solução não for aprovada, contar o trabalho manual por artigo no calendário.
 - Incluir links HTML descritivos de entrada e regresso no mesmo idioma. Validar o salto de qualquer página para D, incluindo no telemóvel. Sem cópias do formulário, redirecionamentos por idioma forçados ou alterações às credenciais.
 - Atualizar em conjunto os pares em [language.js](../../language.js), o [manifesto de publicação](../../scripts/public-files.mjs), o [sitemap](../../sitemap.xml) e os [testes SEO](../../tests/seo.test.mjs), que hoje esperam seis URLs. Confirmar o destino do seletor com e sem JavaScript, parâmetros e âncoras.
 - Por URL publicada, exigir 200, canonical próprio, título e descrição específicos, H1 único e alternativos recíprocos apenas para traduções reais. Manter `pt-PT`, `en` e `x-default` para PT. Excluir rascunhos, parâmetros e âncoras do mapa. Preservar os identificadores das entidades existentes.

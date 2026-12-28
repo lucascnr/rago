@@ -20,19 +20,21 @@ A oportunidade editorial é explicar **quando não compensa automatizar**. Em ca
 
 ## Piloto semanal
 
-Semana 1 começa após aprovação da política e disponibilidade do serviço A. As letras seguem o [mapa de destinos](paginas.md). H aponta para consultoria em `/#servicos`, A para automatização e I para integração. Enquanto I não existir, usar a secção de integração em A. Manter sempre o pedido de reunião em D no idioma correspondente. Cada caminho da tabela fica sob `/recursos/` ou `/en/resources/`, com barra final.
+Semana 1 começa após aprovação da política e disponibilidade do serviço A. A semana 2 depende também do [modelo de página](paginas.md), porque cada tema acrescenta uma página PT e outra EN. As letras seguem o [mapa de destinos](paginas.md). H aponta para consultoria em `/#servicos`, A para automatização e I para integração. Enquanto I não existir, usar a secção de integração em A, `/automacao-de-processos/#integracao` e `/en/process-automation/#integration`. Manter sempre o pedido de reunião em D no idioma correspondente. Cada caminho da tabela fica sob `/recursos/` ou `/en/resources/`, com barra final.
+
+Os temas marcados como **hipótese** são sugestões editoriais. Nenhuma das 19 consultas pesquisou essa pergunta. Antes de os agendar, confirmar o interesse com consultas da Search Console ou dúvidas repetidas de clientes, sem dados pessoais. Sem essa confirmação, trocar o tema ou adiá-lo.
 
 | Semana e pergunta de pesquisa | Intenção | Material útil e verificação antes de publicar | Serviço | Caminho PT · EN |
 | --- | --- | --- | --- | --- |
 | S01 · Quanto custa automatizar um relatório semanal? | Informativa, Q12/Q16 | Cálculo abaixo. Validar unidades, revisão e manutenção. | A | `custo-automatizar-processo` · `process-automation-cost` |
 | S02 · Por onde começar a usar IA numa PME? | Informativa, Q06 | Grelha de frequência, esforço e risco para escolher uma tarefa, incluindo uma razão para a adiar. | H | `primeira-tarefa-ia-pme` · `first-ai-task-sme` |
-| S03 · Já pago por uma ferramenta que faz isto? | Comercial, Q08 | Comparar uma função incluída com nova subscrição. Verificar plano, região, limites e data nas páginas oficiais. | H | `rever-licencas` · `review-existing-licences` |
+| S03 · Já pago por uma ferramenta que faz isto? | Comercial, hipótese | Comparar uma função incluída com nova subscrição. Verificar plano, região, limites e data nas páginas oficiais. | H | `rever-licencas` · `review-existing-licences` |
 | S04 · Como evitar introduzir os mesmos dados duas vezes? | Informativa, Q05 | Mostrar uma importação fictícia, um duplicado e uma linha sem correspondência. Repetir a demonstração com dados sintéticos. | A | `evitar-registos-duplicados` · `prevent-duplicate-records` |
 | S05 · O que verificar antes de ligar duas aplicações? | Comercial, Q07 | Diagrama de leitura, escrita e recuperação. Confirmar permissões e limites na documentação do fornecedor. | I | `ligar-aplicacoes` · `connect-applications` |
-| S06 · Que dados deve retirar antes de testar IA? | Informativa, Q07 | Usar um formulário fictício, substituir dados reais por valores sintéticos e rever o acesso. Verificar fontes oficiais e delimitar questões jurídicas. | I | `dados-para-testes-ia` · `ai-test-data` |
+| S06 · Que dados deve retirar antes de testar IA? | Informativa, hipótese | Usar um formulário fictício, substituir dados reais por valores sintéticos e rever o acesso. Verificar fontes oficiais e delimitar questões jurídicas. | I | `dados-para-testes-ia` · `ai-test-data` |
 | S07 · Quando basta uma regra e quando faz sentido um agente de IA? | Informativa, Q11 | Comparar três decisões de triagem e o que fazer num caso ambíguo. Confirmar os limites da ferramenta testada. | A | `regras-ou-agentes-ia` · `rules-or-ai-agents` |
-| S08 · Quem deve confirmar uma resposta preparada por IA? | Informativa, Q09 | Matriz de impacto de erro e revisão. Usar dois pedidos inventados e uma exceção que exige uma pessoa. | A | `revisao-humana-respostas` · `human-review-of-replies` |
-| S09 · Como decidir se um piloto deve avançar? | Comercial, Q08 | Comparar antes e depois com igual volume. Incluir retrabalho, falhas e critérios para parar o teste. | H | `avaliar-piloto-ia` · `evaluate-ai-pilot` |
+| S08 · Quem deve confirmar uma resposta preparada por IA? | Informativa, hipótese | Matriz de impacto de erro e revisão. Usar dois pedidos inventados e uma exceção que exige uma pessoa. | A | `revisao-humana-respostas` · `human-review-of-replies` |
+| S09 · Como decidir se um piloto deve avançar? | Comercial, hipótese | Comparar antes e depois com igual volume. Incluir retrabalho, falhas e critérios para parar o teste. | H | `avaliar-piloto-ia` · `evaluate-ai-pilot` |
 | S10 · O que preparar para uma reunião de diagnóstico de IA? | Transacional, Q10 | Lista breve de tarefas, frequência e obstáculos. Rever condições comerciais com Lucas. Sem anexos confidenciais. | H → D | `preparar-diagnostico-ia` · `prepare-for-ai-discovery` |
 
 ### Exemplo para S01
