@@ -17,7 +17,7 @@ Abra a [página inicial](http://127.0.0.1:8080/) ou o [percurso do especialista]
 A secção `.viagem` é alta e o palco `.palco` fica fixo enquanto se desce. `historia.js` converte o scroll numa posição de 0 a 6: abertura, vídeo em grande, introdução aos serviços e um serviço por cena. Os textos estão todos no HTML; o script só move o que já existe.
 
 - **O contacto é a ação principal.** A barra tem apenas o logótipo, o idioma e o botão de reunião. Os links `#contacto`, também a partir das outras páginas, param no formulário.
-- **Movimento reduzido:** com `prefers-reduced-motion`, as cenas trocam sem animação e a prévia do vídeo não arranca.
+- **Movimento reduzido:** com `prefers-reduced-motion`, as cenas trocam sem animação.
 - **Sem JavaScript**, ou se `historia.js` falhar, `language.js` retira a classe `js` e a página volta a ser uma sequência normal de blocos.
 - A política de segurança (`_headers`) não prevê estilos nem scripts no HTML; use classes.
 
@@ -53,9 +53,9 @@ Faça um novo deploy para aplicar as variáveis. A rota é incluída em `_routes
 
 Os ambientes locais e os URLs alternativos não enviam pedidos com credenciais de produção; use fornecedores simulados nos testes. Os testes automatizados com API simulada correm com `node --test tests/*.test.mjs`. Para um teste real de produção, confirme a configuração e a entrega na caixa da Amen após uma submissão fictícia no hostname oficial, após autorização de publicação. Um servidor HTTP estático local não executa o Worker; o formulário mantém a opção de copiar o pedido. Antes de publicar o formulário, confirme a informação de privacidade disponibilizada aos visitantes, incluindo o tratamento de dados pelo alojamento, Turnstile e fornecedor de envio.
 
-Cada página inicial tem um só leitor. Até haver um clique, mostra uma prévia sem som de oito segundos (`assets/rago-previa.mp4` e `assets/rago-previa-en.mp4`); clicar em qualquer ponto da imagem troca-a pelo filme completo, com som, no mesmo sítio. Ao substituir um filme, gere também a prévia e a capa (`assets/video-capa.jpg` e `assets/video-capa-en.jpg`).
+Cada página inicial tem um só leitor. Mostra uma capa parada com um botão de play grande ao centro e nada toca até haver um clique; o filme completo começa então do início, com som, no mesmo sítio. Ao substituir um filme, gere também a capa (`assets/video-capa.jpg` e `assets/video-capa-en.jpg`) a partir de um fotograma com o centro livre, onde fica o play.
 
-Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.json` encaminham os pedidos Range dos quatro MP4; se substituir algum dos ficheiros, atualize também o tamanho de fallback em `_worker.js`. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o endereço de email e os links de contacto nas redes sociais continuam a funcionar.
+Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.json` encaminham os pedidos Range dos dois MP4; se substituir algum dos ficheiros, atualize também o tamanho de fallback em `_worker.js`. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o endereço de email e os links de contacto nas redes sociais continuam a funcionar.
 
 ## Publicação
 

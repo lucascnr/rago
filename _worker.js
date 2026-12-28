@@ -3,8 +3,6 @@
 const VIDEO_BYTES = new Map([
   ["/assets/rago-video.mp4", 17_579_733],
   ["/assets/rago-video-en.mp4", 16_751_986],
-  ["/assets/rago-previa.mp4", 294_641],
-  ["/assets/rago-previa-en.mp4", 290_443],
 ]);
 
 // O Pages pode devolver o MP4 completo mesmo quando o leitor pede um intervalo.

@@ -6,16 +6,23 @@
   <title>Página não encontrada | RAGO</title>
   <meta name="robots" content="noindex">
   <link rel="icon" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="stylesheet" href="/style.css?v=10">
+  <link rel="stylesheet" href="/style.css?v=20">
 </head>
 <body>
-  <main class="section">
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="RAGO, início"><img src="/assets/logo-light-450.webp" width="450" height="150" alt="RAGO"></a>
+    </div>
+  </header>
+  <main class="perdida">
     <div class="shell">
-      <a class="brand" href="/"><img src="/assets/logo-light-450.webp" width="450" height="150" alt="RAGO"></a>
       <p class="eyebrow">404</p>
       <h1>Página não encontrada.</h1>
-      <p>Page not found. Volte ao início ou continue em inglês.</p>
-      <p><a class="button" href="/?lang=pt">Página inicial</a> <a class="button outline" href="/en/?lang=en">English home</a></p>
+      <p class="lead"><span lang="en">Page not found.</span> Volte ao início ou continue em inglês.</p>
+      <div class="hero-actions">
+        <a class="button" href="/?lang=pt">Página inicial</a>
+        <a class="button outline" href="/en/?lang=en" hreflang="en" lang="en">English home</a>
+      </div>
     </div>
   </main>
 </body>

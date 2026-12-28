@@ -1,22 +1,16 @@
-// Um só vídeo: mostra uma prévia curta, sem som, até alguém pedir o filme completo.
+// Um só vídeo: capa parada com um play grande. Nada toca até haver um clique, e o filme começa logo com som.
 // O leitor nativo continua disponível sem JavaScript.
 function setupFilm(video, language = "pt") {
   const screen = video.closest(".tela");
   const play = screen.querySelector(".tocar");
   const watch = document.querySelector(".watch");
   const error = document.querySelector(".video-error");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
 
   function showCover(cover) {
-    screen.classList.toggle("previa", cover);
+    screen.classList.toggle("capa", cover);
     video.controls = !cover;
     video.tabIndex = cover ? -1 : 0;
-    video.muted = cover;
-    video.loop = cover;
     play.hidden = !cover;
-    if (cover && !still.matches) video.src = video.dataset.previa;
-    else video.removeAttribute("src"); // volta a <source>: o filme completo
-    video.load();
   }
 
   function start() {
@@ -24,8 +18,9 @@ function setupFilm(video, language = "pt") {
     error.hidden = true;
     screen.dispatchEvent(new Event("filme:inicio"));
     video.focus({ preventScroll: true });
+    video.muted = false;
     video.play().catch(() => {
-      if (video.paused && !video.ended && !screen.classList.contains("previa")) error.hidden = false;
+      if (video.paused && !video.ended && !screen.classList.contains("capa")) error.hidden = false;
     });
   }
 
@@ -37,9 +32,9 @@ function setupFilm(video, language = "pt") {
   });
   video.addEventListener("playing", () => { error.hidden = true; });
   video.addEventListener("ended", () => {
-    if (screen.classList.contains("previa")) return;
     const focused = document.activeElement === video;
     showCover(true);
+    video.load(); // volta ao início e à capa
     play.querySelector(".film-title").textContent = language === "en" ? "Watch again" : "Ver novamente";
     play.setAttribute("aria-label", language === "en" ? "Watch again, 00:56, RAGO introduction" : "Ver novamente 00:56 — Apresentação da RAGO");
     document.querySelector(".film-info .services-link").hidden = true;
@@ -47,8 +42,7 @@ function setupFilm(video, language = "pt") {
     if (focused) play.focus({ preventScroll: true });
   });
   function showError() {
-    // Uma prévia que falha deixa a capa e o botão; só o filme pedido mostra o erro.
-    if (!screen.classList.contains("previa")) error.hidden = false;
+    if (!screen.classList.contains("capa")) error.hidden = false;
   }
   video.addEventListener("error", showError);
   video.querySelector("source").addEventListener("error", showError);

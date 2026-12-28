@@ -6,6 +6,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const LAST = 6;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const low = matchMedia("(orientation: landscape) and (max-height: 599px)"); // telemóvel deitado, como em style.css
   const story = $(".viagem"), stage = $(".palco"), board = $(".quadro"), wires = $(".fios");
   const hero = $(".palco .hero"), art = $(".hero-art"), copy = $(".hero-copy"), explore = $(".explore"), slot = $(".lugar");
   const screen = $(".tela"), film = $("#filme"), filmInfo = $(".palco .film-info");
@@ -68,16 +69,19 @@
     bar = parseFloat(getComputedStyle(stage).top) || 0;
     width = board.clientWidth;
     height = board.clientHeight;
-    scale = clamp(Math.min(width / 700, height / 540), narrow ? .4 : .62, 1.12);
+    scale = clamp(Math.min(width / 700, height / 540), narrow || low.matches ? .4 : .62, 1.12);
     step = (story.offsetHeight - stage.offsetHeight) / LAST || 1;
     const origin = stage.getBoundingClientRect(), place = slot.getBoundingClientRect(), area = board.getBoundingClientRect();
     const strip = $(".faixa").offsetHeight || (narrow ? 56 : 66);
-    const heroHeight = place.width * 9 / 16 + strip;
-    inHero = [place.left - origin.left, place.top - origin.top + (place.height - heroHeight) / 2, place.width, heroHeight];
-    const below = filmInfo.offsetHeight + (narrow ? 34 : 30);
-    const free = origin.height - below - (narrow ? 30 : 36);
+    // Em ecrãs pequenos o lugar pode ser mais baixo do que o vídeo pede: cabe o que couber, ao centro.
+    const heroWidth = narrow || low.matches ? Math.min(place.width, (place.height - strip) * 16 / 9) : place.width;
+    const heroHeight = heroWidth * 9 / 16 + strip;
+    inHero = [place.left - origin.left + (place.width - heroWidth) / 2, place.top - origin.top + (place.height - heroHeight) / 2, heroWidth, heroHeight];
+    // Deitado, a informação do filme fica ao lado dele e não por baixo.
+    const below = low.matches ? 30 : filmInfo.offsetHeight + (narrow ? 34 : 30);
+    const free = origin.height - below - (low.matches ? 14 : narrow ? 30 : 36);
     const largeWidth = Math.min(origin.width * (narrow ? 1 : .94), (free - strip) * 16 / 9), largeHeight = largeWidth * 9 / 16 + strip;
-    large = [(origin.width - largeWidth) / 2, Math.max(18, (origin.height - below - largeHeight) / 2), largeWidth, largeHeight];
+    large = [(origin.width - largeWidth) / 2, Math.max(low.matches ? 8 : 18, (origin.height - below - largeHeight) / 2), largeWidth, largeHeight];
     retreat = [area.left - origin.left + width * .3, area.top - origin.top + height * .38, width * .4, width * .4 * 9 / 16 + strip];
     onScroll();
   }
@@ -115,7 +119,6 @@
     screen.style.opacity = shown;
     screen.style.visibility = shown > .01 ? "visible" : "hidden";
     if (shown < .05) film.pause();
-    else if (screen.classList.contains("previa") && !still.matches && film.paused) film.play().catch(() => {});
     const info = clamp(1 - Math.abs(s - 1) * 4);
     filmInfo.style.opacity = info;
     filmInfo.style.visibility = info > .02 ? "visible" : "hidden";

@@ -3,8 +3,6 @@
   "include": [
     "/assets/rago-video.mp4",
     "/assets/rago-video-en.mp4",
-    "/assets/rago-previa.mp4",
-    "/assets/rago-previa-en.mp4",
     "/api/diagnostico"
   ],
   "exclude": []
