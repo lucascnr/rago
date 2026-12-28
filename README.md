@@ -17,6 +17,9 @@ Abra a [página inicial](http://127.0.0.1:8080/) ou o [percurso do especialista]
 A secção `.viagem` é alta e o palco `.palco` fica fixo enquanto se desce. `historia.js` converte o scroll numa posição de 0 a 6: abertura, vídeo em grande, introdução aos serviços e um serviço por cena. Os textos estão todos no HTML; o script só move o que já existe.
 
 - **O contacto é a ação principal.** A barra tem apenas o logótipo, o idioma e o botão de reunião. Os links `#contacto`, também a partir das outras páginas, param no formulário.
+- **Ninguém fica preso:** cada cena ocupa pouco mais de meio ecrã de scroll (`--passo`), as pausas são curtas e "Saltar apresentação" leva à secção seguinte.
+- **Telemóvel e tablet:** cada deslize passa uma só cena, por mais longo ou rápido que seja. Na última cena, o scroll volta a ser o normal. Nada avança sozinho.
+- **Computador:** quem fica 5 segundos sem scroll vê "Continue a descer", no máximo duas vezes.
 - **Movimento reduzido:** com `prefers-reduced-motion`, as cenas trocam sem animação.
 - **Sem JavaScript**, ou se `historia.js` falhar, `language.js` retira a classe `js` e a página volta a ser uma sequência normal de blocos.
 - A política de segurança (`_headers`) não prevê estilos nem scripts no HTML; use classes.

@@ -1702,7 +1702,7 @@ html[lang^="en"] .film-info {
 
 /* ===== Palco fixo: o scroll conduz ===== */
 .viagem {
-  --passo: 82svh;
+  --passo: 55svh;
   position: relative;
   height: calc(6 * var(--passo) + 100svh);
   background: var(--night);
@@ -1881,7 +1881,7 @@ html[lang^="en"] .film-info {
   z-index: 5;
   left: 50%;
   translate: -50% 0;
-  bottom: 1.6rem;
+  bottom: 2.2rem;
   padding: 0;
   align-items: center;
   opacity: 0;
@@ -1894,7 +1894,8 @@ html[lang^="en"] .film-info {
   position: absolute;
   bottom: 100%;
   left: 0;
-  width: min(88vw, 40rem);
+  box-sizing: border-box; /* a regra geral não chega a este pseudo-elemento */
+  width: min(88vw, 43rem);
   max-height: 55svh;
   overflow: auto;
   padding: 0 1.4rem 1.3rem;
@@ -2058,6 +2059,14 @@ html[lang^="en"] .film-info {
   display: block;
   width: 100%;
 }
+.grafico text {
+  font-size: 27px;
+  font-weight: 600;
+  fill: #c9d6ff;
+}
+.grafico .custos {
+  fill: var(--cyan);
+}
 .curva {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -2070,20 +2079,98 @@ html[lang^="en"] .film-info {
   bottom: 0;
   pointer-events: none;
 }
+.guia .shell {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2rem;
+}
 .guia ol {
+  flex: 1;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 0.5rem;
 }
-.guia a {
+.guia .saltar {
+  display: flex;
+  align-items: center;
+  min-height: 2.2rem;
+  font-size: 0.86rem;
+  white-space: pre;
+  color: #c0d0e3;
+  pointer-events: auto;
+}
+.guia .saltar:hover {
+  color: white;
+}
+.guia .saltar svg {
+  margin-left: 0.45rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--cyan);
+}
+/* Computador: aviso para quem ficou parado */
+.dica,
+.explore.chama {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #51def8a6;
+  border-radius: 2rem;
+  background: #0a1a33;
+  color: white;
+}
+.dica {
+  position: absolute;
+  right: 0;
+  bottom: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: surgir 0.4s both;
+}
+.dica svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--cyan);
+}
+.services-link.chama {
+  position: relative;
+}
+.services-link.chama::before {
+  content: "";
+  position: absolute;
+  inset: 0.1rem -1rem;
+  border: 1px solid #51def8a6;
+  border-radius: 2rem;
+  pointer-events: none;
+}
+.dica svg,
+.explore.chama svg {
+  animation: descer 1.4s ease-in-out infinite;
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes descer {
+  50% {
+    transform: translateY(0.3rem);
+  }
+}
+.guia li a {
   display: block;
   height: 1.6rem;
   position: relative;
   pointer-events: auto;
 }
-.guia a::before,
-.guia a::after {
+.guia li a::before,
+.guia li a::after {
   content: "";
   position: absolute;
   bottom: 0.55rem;
@@ -2093,7 +2180,7 @@ html[lang^="en"] .film-info {
   border-radius: 3px;
   background: #243d5f;
 }
-.guia a::after {
+.guia li a::after {
   background: var(--cyan);
   transform-origin: left;
   transform: scaleX(var(--f, 0));
@@ -2800,7 +2887,13 @@ html:not(.js) .tela {
 }
 @media (max-width: 760px) {
   .viagem {
-    --passo: 76svh;
+    --passo: 51svh;
+  }
+  .guia .shell {
+    gap: 0.8rem;
+  }
+  .guia .saltar span {
+    display: none;
   }
   .palco .hero-inner {
     display: flex;
