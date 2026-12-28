@@ -1770,47 +1770,52 @@ html[lang^="en"] .film-info { flex-wrap: wrap; }
 }
 
 
-/* Team: equal cards with consistent portraits and a single column on mobile. */
+/* An editorial team layout: portraits lead, people and roles carry the hierarchy. */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
 }
 .team-grid .profile {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   align-items: start;
-  gap: clamp(1rem, 2.4vw, 1.8rem);
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  box-shadow: 0 12px 36px #102e4c08;
+  gap: clamp(1.15rem, 2.4vw, 1.8rem);
+  border-top: 2px solid #91afc0;
+  padding-top: clamp(1.35rem, 2.4vw, 2rem);
 }
 .team-grid .profile-portrait {
-  width: clamp(5rem, 10vw, 9.5rem);
+  width: 100%;
   margin: 0;
+  object-fit: cover;
+  aspect-ratio: 1;
+  border-radius: 0.55rem;
+  border: 0;
+  box-shadow: none;
 }
 .team-grid .profile h3 {
-  font-size: clamp(1.4rem, 2.35vw, 2rem);
-  margin-bottom: 0.35rem;
+  font-size: clamp(1.55rem, 2.4vw, 2.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
 }
 .team-grid .team-role {
   color: var(--accent);
   font-weight: 700;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.75rem;
 }
 .team-grid .profile .link {
   margin-top: 1rem;
 }
-@media (max-width: 900px) {
-  .team-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 950px) {
+  .team-grid { grid-template-columns: minmax(0, 1fr); gap: 2.65rem; }
+  .team-grid .profile { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); }
+  .team-grid .profile-portrait { max-width: 13rem; }
 }
-@media (max-width: 420px) {
+@media (max-width: 440px) {
   .team-grid .profile {
-    gap: 0.9rem;
-    padding: 1.15rem;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1rem;
+    grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
   }
-  .team-grid .profile-portrait { width: 4.5rem; }
+  .team-grid .profile h3 { font-size: 1.45rem; }
 }
