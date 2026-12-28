@@ -120,3 +120,32 @@ test('commercial director portrait is explicitly published without private image
   const {publicFiles} = await import('../scripts/public-files.mjs');
   assert.ok(publicFiles.includes(file));
 });
+
+test('the official Tech Visa purpose is prominent in both specialist pages', async () => {
+  for (const [file, government, talent, purpose, source] of [
+    ['especialista/index.html', 'Governo Português', 'atrair profissionais altamente qualificados', '«para o desenvolvimento do tecido empresarial português».', 'https://www.iapmei.pt/pt/saber-mais/empreendedorismo-e-inovacao/empreendedorismo/tech-visa/'],
+    ['en/specialist/index.html', 'Portuguese Government', 'attract highly qualified professionals', '“to the development of the Portuguese business sector”.', 'https://www.iapmei.pt/pt/paginas/tech-visa-en/'],
+  ]) {
+    const page = await read(file);
+    const highlight = page.match(/<aside class="tech-visa-highlight"[\s\S]*?<\/aside>/)?.[0];
+    assert.ok(highlight, file);
+    assert.ok(highlight.includes('<strong class="tech-visa-government">' + government + ' <span class="tech-visa-flag" aria-hidden="true">🇵🇹</span></strong>'));
+    assert.ok(highlight.includes('<strong>' + talent + '</strong>'));
+    assert.ok(highlight.includes('<strong class="tech-visa-quote">' + purpose + '</strong>'));
+    assert.ok(highlight.includes('href="' + source + '" target="_blank" rel="noopener noreferrer"'));
+    assert.match(highlight, /IAPMEI/);
+    const participation = file.startsWith('en/') ? 'I am part of this programme as a highly qualified professional.' : 'Faço parte deste programa como profissional altamente qualificado.';
+    assert.ok(highlight.includes('<p class="tech-visa-participation">' + participation + '</p>'));
+    assert.ok(highlight.indexOf('tech-visa-participation') > highlight.indexOf('tech-visa-quote'));
+    assert.doesNotMatch(highlight, /Obtive o meu visto|I obtained my Portuguese residence visa/);
+    const timeline = page.match(/<div class="timeline">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(timeline);
+    assert.ok(timeline.indexOf('<div class="career-note">') > timeline.lastIndexOf('</article>'));
+    assert.match(timeline, /<div class="career-note">\s*<p class="expert-note">/);
+    assert.doesNotMatch(page.slice(page.indexOf('<div class="section-head career-heading">'),page.indexOf('<div class="timeline">')), /expert-note/);
+    assert.match(page, /style\.css\?v=19/);
+  }
+  const css = await read('style.css');
+  assert.match(css, /\.tech-visa-highlight \{[\s\S]*?background: #0a172e/);
+  assert.match(css, /\.tech-visa-highlight \.tech-visa-quote \{[\s\S]*?font-size: clamp\(/);
+});
