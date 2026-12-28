@@ -32,10 +32,10 @@
     <link rel="icon" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" sizes="64x64" href="/assets/favicon-64.png" />
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=21" />
+    <link rel="stylesheet" href="/style.css?v=22" />
     <script src="/language.js?v=5"></script>
     <script defer src="/site.js?v=10"></script>
-    <script defer src="/historia.js?v=1"></script>
+    <script defer src="/historia.js?v=2"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -230,9 +230,11 @@
             <svg viewBox="0 0 640 380">
               <path d="M30 60H610M30 140H610M30 220H610M30 300H610" stroke="#223c62" stroke-width="1.5" />
               <path d="M30 270H610" stroke="#9fb4ff" stroke-width="2.5" stroke-dasharray="8 9" />
+              <text x="36" y="256">Objetivo</text>
+              <text class="custos" x="36" y="42">Custos</text>
               <path class="area" d="M36 62C140 66 170 112 240 150S390 176 450 232 540 284 590 286V350H36Z" fill="#51def8" />
               <path class="curva" pathLength="1" d="M36 62C140 66 170 112 240 150S390 176 450 232 540 284 590 286" fill="none" stroke="#51def8" stroke-width="7" stroke-linecap="round" />
-              <g class="fim"><circle cx="590" cy="286" r="22" fill="#51def8" /><path d="m580 286 7 7 13-14" fill="none" stroke="#020918" stroke-width="4" /></g>
+              <g class="fim"><circle cx="501" cy="270" r="22" fill="#51def8" /><path d="m491 270 7 7 13-14" fill="none" stroke="#020918" stroke-width="4" /></g>
             </svg>
           </div>
         </div>
@@ -295,7 +297,8 @@
           </div>
         </div>
         <nav class="guia" aria-label="Secções">
-          <ol class="shell">
+          <div class="shell">
+          <ol>
             <li><a href="#servicos" data-ir="1" aria-label="1 / 6"></a></li>
             <li><a href="#servicos" data-ir="2" aria-label="2 / 6"></a></li>
             <li><a href="#servicos" data-ir="3" aria-label="3 / 6"></a></li>
@@ -303,11 +306,14 @@
             <li><a href="#servicos" data-ir="5" aria-label="5 / 6"></a></li>
             <li><a href="#servicos" data-ir="6" aria-label="6 / 6"></a></li>
           </ol>
+          <button type="button" class="dica" hidden>Continue a descer<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg></button>
+          <a class="saltar" href="#ferramentas" aria-label="Saltar apresentação">Saltar<span> apresentação</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg></a>
+          </div>
         </nav>
         </div>
       </section>
 
-      <section class="section tools">
+      <section class="section tools" id="ferramentas">
         <div class="shell split">
           <div>
             <p class="eyebrow">Especialização que faz a diferença</p>

@@ -10,7 +10,7 @@
   const story = $(".viagem"), stage = $(".palco"), board = $(".quadro"), wires = $(".fios");
   const hero = $(".palco .hero"), art = $(".hero-art"), copy = $(".hero-copy"), explore = $(".explore"), slot = $(".lugar");
   const screen = $(".tela"), film = $("#filme"), filmInfo = $(".palco .film-info");
-  const scenes = $$(".cena"), echoes = $$(".carta.eco"), steps = $$(".guia a");
+  const scenes = $$(".cena"), echoes = $$(".carta.eco"), steps = $$(".guia li a");
   const piece = $(".peca"), chart = $(".grafico"), curve = $(".curva"), chartEnd = $(".fim"), chartArea = $(".area");
   const cards = Object.fromEntries($$(".carta[data-c]").map((card) => [card.dataset.c, card]));
 
@@ -55,12 +55,13 @@
   });
 
   let width = 1, height = 1, scale = 1, step = 1, bar = 0, narrow = false;
-  let target = 0, current = 0, visible = true, last = 0;
+  let target = 0, current = 0, visible = true, last = 0, position = 0;
   let inHero, large, retreat; // [x, y, largura, altura] do vídeo em cada momento
 
   function onScroll() {
     const box = story.getBoundingClientRect();
-    target = clamp((bar - box.top) / step, 0, LAST);
+    position = (bar - box.top) / step; // sem limites: diz também se já se passou da história
+    target = clamp(position, 0, LAST);
     visible = box.bottom > 0;
   }
 
@@ -78,7 +79,7 @@
     const heroHeight = heroWidth * 9 / 16 + strip;
     inHero = [place.left - origin.left + (place.width - heroWidth) / 2, place.top - origin.top + (place.height - heroHeight) / 2, heroWidth, heroHeight];
     // Deitado, a informação do filme fica ao lado dele e não por baixo.
-    const below = low.matches ? 30 : filmInfo.offsetHeight + (narrow ? 34 : 30);
+    const below = low.matches ? 30 : filmInfo.offsetHeight + (narrow ? 44 : 40);
     const free = origin.height - below - (low.matches ? 14 : narrow ? 30 : 36);
     const largeWidth = Math.min(origin.width * (narrow ? 1 : .94), (free - strip) * 16 / 9), largeHeight = largeWidth * 9 / 16 + strip;
     large = [(origin.width - largeWidth) / 2, Math.max(low.matches ? 8 : 18, (origin.height - below - largeHeight) / 2), largeWidth, largeHeight];
@@ -86,14 +87,67 @@
     onScroll();
   }
 
-  const go = (scene, behavior = still.matches ? "auto" : "smooth") =>
+  let goal = 0, movedAt = -Infinity; // a cena para onde se vai e quando se partiu
+  function go(scene, behavior = still.matches ? "auto" : "smooth") {
+    goal = scene;
+    movedAt = performance.now();
     scrollTo({ top: story.getBoundingClientRect().top + scrollY - bar + scene * step, behavior });
+  }
 
-  // Cada cena tem um patamar, para se poder ler sem nada a mexer. A primeira responde logo ao scroll.
+  // No computador, quem fica parado recebe um aviso para continuar.
+  const IDLE = 5000, HINTS = 2;
+  const touch = matchMedia("(pointer: coarse)");
+  const hint = $(".dica"), services = $(".film-info .services-link"), transcript = $(".transcript");
+  let rest = 0, hints = 0, hinting = false;
+
+  function nudge() {
+    const show = !touch.matches && rest >= IDLE && position < LAST - .1 && film.paused && !transcript.open && (hinting || hints < HINTS);
+    if (show && !hinting) hints += 1;
+    hinting = show;
+    // Onde já há um convite para continuar, destaca-se esse em vez de o tapar com outro.
+    const scene = Math.round(position), invites = [[explore, scene === 0], [services, scene === 1]];
+    let invited = false;
+    for (const [link, here] of invites) {
+      const active = show && here && link.offsetWidth > 0;
+      link.classList.toggle("chama", active);
+      invited ||= active;
+    }
+    hint.hidden = !show || invited || scene === 1; // ao lado do vídeo não há espaço livre
+  }
+
+  // Com o dedo, cada gesto passa uma só cena, por mais longo ou rápido que seja. Na abertura para cima,
+  // e na última cena para baixo, o gesto é do browser: ninguém fica preso.
+  const SWIPE = 18, PAUSE = 450;
+  let finger = null, taken = false, turned = false, held = false;
+  const scene = () => performance.now() - movedAt < 1200 ? goal : clamp(Math.round(position), 0, LAST);
+
+  function swipe(event) {
+    if (!finger) return;
+    const now = event.touches[0], x = finger.clientX - now.clientX, y = finger.clientY - now.clientY;
+    const next = scene() + Math.sign(y);
+    if (!taken) {
+      if (!x && !y) return;
+      if (event.touches.length > 1 || Math.abs(x) > Math.abs(y) * 1.5 || next < 0 || next > LAST) { finger = null; return; }
+      taken = true;
+    }
+    if (event.cancelable) event.preventDefault();
+    if (turned || Math.abs(y) < SWIPE) return;
+    turned = true;
+    if (performance.now() - movedAt > PAUSE && next >= 0 && next <= LAST) go(next);
+  }
+
+  // Quem chega de outra forma, por exemplo a subir do resto da página, assenta na cena mais próxima.
+  function settle() {
+    if (!touch.matches || held || rest < 150 || position < 0 || position > LAST) return;
+    if (Math.abs(position - scene()) > .02) { rest = 0; go(scene()); }
+  }
+
+  // Cada cena tem um patamar curto: chega para assentar, sem parecer que a página encravou.
+  // A primeira responde logo ao scroll.
   function stagePosition(raw) {
     if (still.matches) return Math.round(raw);
     const scene = Math.min(LAST - 1, Math.floor(raw)), t = raw - scene;
-    return scene + (scene === 0 ? smooth(t / .8) : smooth((t - .24) / .62));
+    return scene + (scene === 0 ? smooth(t / .88) : smooth((t - .1) / .8));
   }
   const curveAt = (from, to, control, t) => (1 - t) ** 2 * from + 2 * (1 - t) * t * control + t * t * to;
 
@@ -124,7 +178,7 @@
     filmInfo.style.visibility = info > .02 ? "visible" : "hidden";
 
     scenes.forEach((element, n) => {
-      const distance = s - (n + 2), opacity = clamp(1 - Math.abs(distance) * 2.1);
+      const distance = s - (n + 2), opacity = clamp(2.4 - Math.abs(distance) * 4.8); // legível quase até à troca
       element.style.opacity = opacity;
       element.style.visibility = opacity > .01 ? "visible" : "hidden";
       element.firstElementChild.style.transform = still.matches ? "" : `translateY(${(-distance * 90).toFixed(1)}px)`;
@@ -186,6 +240,9 @@
     const elapsed = Math.min(60, now - last);
     last = now;
     if (visible) {
+      rest += elapsed;
+      settle();
+      nudge();
       current = still.matches ? target : current + (target - current) * (1 - Math.exp(-elapsed / 110));
       if (Math.abs(target - current) < .0004) current = target;
       draw(now);
@@ -194,7 +251,19 @@
   }
 
   document.documentElement.dataset.historia = "1";
-  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("scroll", () => {
+    onScroll();
+    rest = 0;
+  }, { passive: true });
+  addEventListener("touchstart", () => { held = true; }, { passive: true });
+  for (const type of ["touchend", "touchcancel"]) addEventListener(type, (event) => { held = event.touches.length > 0; rest = 0; }, { passive: true });
+  story.addEventListener("touchstart", (event) => {
+    const free = event.touches.length > 1 || (visualViewport?.scale ?? 1) > 1.01 || position > LAST + .05 || event.target.closest(".transcript[open]");
+    finger = free ? null : event.touches[0];
+    taken = turned = false;
+  }, { passive: true });
+  story.addEventListener("touchmove", swipe, { passive: false });
+  hint.addEventListener("click", () => go(Math.min(LAST, Math.floor(position + .5) + 1)));
   const sizes = new ResizeObserver(measure);
   for (const element of [board, stage, slot, filmInfo]) sizes.observe(element);
   document.fonts?.ready.then(measure);
@@ -213,7 +282,14 @@
   }));
   follow(".explore", 1);
   follow(".services-link", 2);
-  follow(".guia a");
+  follow(".guia li a");
+  // Saltar é chegar logo, sem ver as cenas a passar. O destino e o foco ficam a cargo do browser.
+  $(".saltar").addEventListener("click", (event) => {
+    if (!plain(event)) return;
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    setTimeout(() => { root.style.scrollBehavior = ""; }, 100);
+  });
   scenes.forEach((element, n) => element.addEventListener("focusin", () => { if (Math.round(target) !== n + 2) go(n + 2, "instant"); }));
 
   // Pedir reunião leva sempre ao formulário, também a partir das outras páginas (/#contacto).

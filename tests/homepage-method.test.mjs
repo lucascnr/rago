@@ -17,6 +17,11 @@ test('both homepages lead from the story to the tools, the team and the contact 
     // 0 abertura, 1 vídeo, 2 introdução e um serviço por cena
     assert.equal(html.split('class="cena"').length - 1, 5);
     assert.equal(html.split('data-ir="').length - 1, 6);
+    const guide = html.match(/<nav class="guia"[\s\S]*?<\/nav>/)[0];
+    assert.match(guide, /<a class="saltar" href="#ferramentas"/, 'the story can always be skipped');
+    assert.match(html, /<section class="section tools" id="ferramentas">/);
+    assert.doesNotMatch(html, /class="pausa"/, 'scenes never advance on their own');
+    assert.match(guide, /<button type="button" class="dica" hidden>/);
   }
 });
 
