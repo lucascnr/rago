@@ -818,7 +818,8 @@ figcaption {
   padding-block: 2rem;
 }
 .role,
-.skill {
+.skill,
+.career-note {
   display: grid;
   grid-template-columns: 1fr 2.5fr;
   gap: 2rem;
@@ -859,6 +860,13 @@ figcaption {
 .expert-note {
   margin-top: 1rem;
   font-size: 0.95rem;
+}
+.career-note .expert-note {
+  grid-column: -2 / -1;
+  max-width: 72ch;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
 }
 .expert-status a {
   color: var(--accent);
@@ -1228,7 +1236,8 @@ textarea {
   .contact .split,
   .edu,
   .role,
-  .skill {
+  .skill,
+  .career-note {
     grid-template-columns: 1fr;
   }
   .section-head {
@@ -1867,6 +1876,11 @@ html[lang^="en"] .film-info { flex-wrap: wrap; }
   line-height: 1.3;
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+.tech-visa-highlight .tech-visa-participation {
+  color: var(--text);
+  font-weight: 650;
+  margin-top: 1.15rem;
 }
 .tech-visa-source {
   display: inline-flex;

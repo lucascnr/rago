@@ -134,8 +134,16 @@ test('the official Tech Visa purpose is prominent in both specialist pages', asy
     assert.ok(highlight.includes('<strong class="tech-visa-quote">' + purpose + '</strong>'));
     assert.ok(highlight.includes('href="' + source + '" target="_blank" rel="noopener noreferrer"'));
     assert.match(highlight, /IAPMEI/);
-    assert.match(page, /<p class="expert-note">/);
-    assert.match(page, /style\.css\?v=17/);
+    const participation = file.startsWith('en/') ? 'I am part of this programme as a highly qualified professional.' : 'Faço parte deste programa como profissional altamente qualificado.';
+    assert.ok(highlight.includes('<p class="tech-visa-participation">' + participation + '</p>'));
+    assert.ok(highlight.indexOf('tech-visa-participation') > highlight.indexOf('tech-visa-quote'));
+    assert.doesNotMatch(highlight, /Obtive o meu visto|I obtained my Portuguese residence visa/);
+    const timeline = page.match(/<div class="timeline">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(timeline);
+    assert.ok(timeline.indexOf('<div class="career-note">') > timeline.lastIndexOf('</article>'));
+    assert.match(timeline, /<div class="career-note">\s*<p class="expert-note">/);
+    assert.doesNotMatch(page.slice(page.indexOf('<div class="section-head career-heading">'),page.indexOf('<div class="timeline">')), /expert-note/);
+    assert.match(page, /style\.css\?v=18/);
   }
   const css = await read('style.css');
   assert.match(css, /\.tech-visa-highlight \{[\s\S]*?background: #0a172e/);
