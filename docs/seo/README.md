@@ -2,16 +2,15 @@
 
 **28 de dezembro de 2026 · [Issue #25](https://github.com/lucascnr/rago/issues/25)**
 
-Estado técnico do site e especificação das páginas propostas. A pesquisa, as prioridades, a medição e o plano editorial estão na documentação interna da RAGO. Nenhuma alteração ao site está publicada ou autorizada por estes documentos.
+Estado técnico do site. A pesquisa, a especificação das páginas, as prioridades, a medição e o plano editorial estão na documentação interna da RAGO. Nenhuma alteração ao site está publicada ou autorizada por este documento.
 
-- [Arquitetura, intenções, textos PT/EN e critérios para futuros PRs](paginas.md)
-- Tarefas a fazer antes de alterar o site: [indexação e referência inicial, #32](https://github.com/lucascnr/rago/issues/32), e [página de LinkedIn da empresa, #33](https://github.com/lucascnr/rago/issues/33)
+Tarefas a fazer antes de alterar o site: [indexação e referência inicial, #32](https://github.com/lucascnr/rago/issues/32), e [página de LinkedIn da empresa, #33](https://github.com/lucascnr/rago/issues/33)
 
 ## O que já funciona
 
 Comparei os corpos descomprimidos das respostas GET de produção com a [main em 4687d1a](https://github.com/lucascnr/rago/tree/4687d1adb94029dc7934de251db3a7ce0b1f80c9). Os seis HTML abaixo, [robots.txt](https://www.rago.pt/robots.txt) e [sitemap.xml](https://www.rago.pt/sitemap.xml) coincidiram byte a byte. A comparação cobre estes oito ficheiros. Exclui o estado de PRs em aberto, incluindo o [#14](https://github.com/lucascnr/rago/pull/14).
 
-**Alteração posterior à auditoria.** O [PR #31](https://github.com/lucascnr/rago/pull/31) entrou na main em 28/12/2026 e, às 23:56 UTC desse dia, ainda não estava em produção. Nas duas páginas iniciais, «Consultoria em IA e automação» passou de H2 para a linha curta acima do título. O H2 é agora «Há milhares de ferramentas de IA. Quais fazem sentido para o seu negócio?» e a ligação dessa cena diz «Vamos descobrir». O bloco de ferramentas ficou com «Uma escolha fundamentada.». Títulos, descrições, H1 e número de cabeçalhos mantêm-se. As propostas em [paginas.md](paginas.md) já partem desta versão.
+**Alteração posterior à auditoria.** O [PR #31](https://github.com/lucascnr/rago/pull/31) entrou na main em 28/12/2026 e, às 23:56 UTC desse dia, ainda não estava em produção. Nas duas páginas iniciais, «Consultoria em IA e automação» passou de H2 para a linha curta acima do título. O H2 é agora «Há milhares de ferramentas de IA. Quais fazem sentido para o seu negócio?» e a ligação dessa cena diz «Vamos descobrir». O bloco de ferramentas ficou com «Uma escolha fundamentada.». Títulos, descrições, H1 e número de cabeçalhos mantêm-se.
 
 | Entrada testada | Caminho observado |
 | --- | --- |
