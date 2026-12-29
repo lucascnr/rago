@@ -67,3 +67,46 @@ test('the story does not repeat the consulting line: it stays in the opening sce
     assert.ok(scenes.includes('<h3>' + discovery + '</h3>'), file);
   }
 });
+
+test('mobile hero meeting and privacy text has a high-contrast backing without changing desktop', async () => {
+  const css = await read('style.css');
+  const rule = css.match(/\/\* Keep the meeting details[\s\S]*?\.palco \.hero \.duration \{([^}]+)\}/);
+  assert.ok(rule);
+  assert.match(rule[1], /color: #f8fbff;/);
+  assert.match(rule[1], /background-color: #0a172e;/);
+  assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
+  assert.match(css, /\.palco \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
+  for (const file of ['index.html', 'en/index.html']) {
+    assert.match(await read(file), /\/style\.css\?v=27/);
+  }
+  const luminance = hex => {
+    const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
+      .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  assert.ok((luminance('f8fbff') + 0.05) / (luminance('0a172e') + 0.05) >= 7);
+});
+
+test('portrait hero notes share a full-width band while desktop retains its layout', async () => {
+  const css = await read('style.css');
+  assert.match(css, /\.palco \.hero-notes \{\s*display: contents;/);
+  const band = css.match(/\/\* Single edge-to-edge backing[\s\S]*?\.palco \.hero-notes \{([^}]+)\}/);
+  assert.ok(band);
+  assert.match(band[1], /width: 100vw;/);
+  assert.match(band[1], /margin-inline: calc\(\(100% - 100vw\) \/ 2\);/);
+  assert.match(band[1], /background-color: #0a172e;/);
+  for (const file of ['index.html', 'en/index.html']) {
+    assert.match(await read(file), /<div class="hero-notes">[\s\S]*?<p class="duration">[\s\S]*?<p class="duration protecao">[\s\S]*?<\/div>/);
+  }
+});
+
+test('short portrait viewports keep the free first meeting duration visible', async () => {
+  const css = await read('style.css');
+  const short = css.split('@media (max-width: 760px) and (max-height: 720px) {')[1].split('@media')[0];
+  assert.doesNotMatch(short, /\.duration:not\(\.protecao\)/);
+  assert.match(short, /\.palco \.hero \.duration \{\s*margin-top: 0\.55rem;/);
+  for (const [file, text] of [['index.html','Primeira reunião gratuita · 30–45 minutos'],['en/index.html','Free first meeting · 30–45 minutes']]) {
+    const hero = (await read(file)).split('<div class="lugar"')[0];
+    assert.ok(hero.includes(text), file);
+  }
+});
