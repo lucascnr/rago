@@ -37,3 +37,16 @@ test('the first diagnostic meeting is explicitly free on both homepages and spec
     assert.match(html, /name="description"\s+content="[^"]*(?:Primeira reunião gratuita|Free first meeting)/);
   }
 });
+
+test('data protection is stated in the opening scene and next to the form, linked to the policy', async () => {
+  for (const [file, text, policy] of [
+    ['index.html', 'Atentos ao RGPD: protegemos os seus dados e os dos seus clientes.', '/privacidade/'],
+    ['en/index.html', 'Mindful of GDPR: we protect your data and your clients’ data.', '/en/privacy/'],
+  ]) {
+    const html = await read(file);
+    const hero = html.match(/<div class="hero"[\s\S]*?<a class="explore"/)[0];
+    const form = html.match(/<form id="contact-form"[\s\S]*?<\/form>/)[0];
+    assert.ok(hero.includes('<a href="' + policy + '">' + text + '</a>'), file);
+    assert.ok(form.includes(text) && form.includes('href="' + policy + '"'), file);
+  }
+});

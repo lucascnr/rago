@@ -32,7 +32,7 @@
     <link rel="icon" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" sizes="64x64" href="/assets/favicon-64.png" />
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=23" />
+    <link rel="stylesheet" href="/style.css?v=24" />
     <script src="/language.js?v=6"></script>
     <script defer src="/site.js?v=10"></script>
     <script defer src="/historia.js?v=4"></script>
@@ -90,6 +90,7 @@
         <circle cx="12" cy="12" r="9.5" />
         <path d="M12 6.5V12l3.5 2" />
       </symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
     
       <symbol id="g-dados" viewBox="0 0 174 84"><g fill="#3a5290"><rect width="30" height="20" y="4" rx="4"/><rect x="72" width="30" height="20" y="4" rx="4"/><rect x="108" width="30" height="20" y="4" rx="4"/><rect x="144" width="30" height="20" y="4" rx="4"/><rect width="30" height="20" y="31" rx="4"/><rect x="36" width="30" height="20" y="31" rx="4"/><rect x="72" width="30" height="20" y="31" rx="4"/><rect x="144" width="30" height="20" y="31" rx="4"/><rect x="36" width="30" height="20" y="58" rx="4"/><rect x="108" width="30" height="20" y="58" rx="4"/><rect x="144" width="30" height="20" y="58" rx="4"/></g><g fill="#51def8"><rect x="36" width="30" height="20" y="4" rx="4"/><rect x="108" width="30" height="20" y="31" rx="4"/><rect width="30" height="20" y="58" rx="4"/><rect x="72" width="30" height="20" y="58" rx="4"/></g /></symbol>
@@ -150,6 +151,9 @@
             </div>
             <p class="duration">
               <svg aria-hidden="true"><use href="#clock" /></svg>Primeira reunião gratuita · 30–45 minutos
+            </p>
+            <p class="duration protecao">
+              <svg aria-hidden="true"><use href="#lock" /></svg><a href="/privacidade/">Atentos ao RGPD: protegemos os seus dados e os dos seus clientes.</a>
             </p>
           </div>
             <div class="lugar" aria-hidden="true"></div>
@@ -443,7 +447,7 @@
               <label for="email">E-mail <input id="email" name="email" type="email" required autocomplete="email" maxlength="150" placeholder="nome@empresa.pt" /></label>
               <label for="empresa">Empresa <span class="optional">(opcional)</span><input id="empresa" name="empresa" autocomplete="organization" maxlength="100" placeholder="Nome da empresa" /></label>
               <label for="processo">O que gostaria de melhorar? <span class="optional">(opcional)</span><textarea id="processo" name="processo" rows="3" maxlength="800" placeholder="Que desafios ou objetivos gostaria de discutir?"></textarea></label>
-              <p class="form-help">Usamos os dados para responder ao seu pedido. Não partilhe informações confidenciais. <a class="privacy-inline" href="/privacidade/">Política de privacidade</a>.</p>
+              <p class="form-help"><strong>Atentos ao RGPD: protegemos os seus dados e os dos seus clientes.</strong> Usamos os dados para responder ao seu pedido. Não partilhe informações confidenciais. <a class="privacy-inline" href="/privacidade/">Política de privacidade</a>.</p>
               <div id="diagnostic-turnstile"></div>
               <div class="form-actions">
                 <button type="submit" class="button" disabled>Enviar pedido <svg aria-hidden="true"><use href="#arrow" /></svg></button>

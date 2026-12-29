@@ -32,7 +32,7 @@
     <link rel="icon" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" sizes="64x64" href="/assets/favicon-64.png" />
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=23" />
+    <link rel="stylesheet" href="/style.css?v=24" />
     <script src="/language.js?v=6"></script>
     <script defer src="/site.js?v=10"></script>
     <script defer src="/historia.js?v=4"></script>
@@ -90,6 +90,7 @@
         <circle cx="12" cy="12" r="9.5" />
         <path d="M12 6.5V12l3.5 2" />
       </symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
     
       <symbol id="g-dados" viewBox="0 0 174 84"><g fill="#3a5290"><rect width="30" height="20" y="4" rx="4"/><rect x="72" width="30" height="20" y="4" rx="4"/><rect x="108" width="30" height="20" y="4" rx="4"/><rect x="144" width="30" height="20" y="4" rx="4"/><rect width="30" height="20" y="31" rx="4"/><rect x="36" width="30" height="20" y="31" rx="4"/><rect x="72" width="30" height="20" y="31" rx="4"/><rect x="144" width="30" height="20" y="31" rx="4"/><rect x="36" width="30" height="20" y="58" rx="4"/><rect x="108" width="30" height="20" y="58" rx="4"/><rect x="144" width="30" height="20" y="58" rx="4"/></g><g fill="#51def8"><rect x="36" width="30" height="20" y="4" rx="4"/><rect x="108" width="30" height="20" y="31" rx="4"/><rect width="30" height="20" y="58" rx="4"/><rect x="72" width="30" height="20" y="58" rx="4"/></g /></symbol>
@@ -150,6 +151,9 @@
             </div>
             <p class="duration">
               <svg aria-hidden="true"><use href="#clock" /></svg>Free first meeting · 30–45 minutes
+            </p>
+            <p class="duration protecao">
+              <svg aria-hidden="true"><use href="#lock" /></svg><a href="/en/privacy/">Mindful of GDPR: we protect your data and your clients’ data.</a>
             </p>
           </div>
             <div class="lugar" aria-hidden="true"></div>
@@ -437,7 +441,7 @@
               <label for="email">Email <input id="email" name="email" type="email" required autocomplete="email" maxlength="150" placeholder="name@company.com" /></label>
               <label for="empresa">Company <span class="optional">(optional)</span><input id="empresa" name="empresa" autocomplete="organization" maxlength="100" placeholder="Company name" /></label>
               <label for="processo">What would you like to improve? <span class="optional">(optional)</span><textarea id="processo" name="processo" rows="3" maxlength="800" placeholder="What challenges or goals would you like to discuss?"></textarea></label>
-              <p class="form-help">We use your details to respond to your request. Please don’t share confidential information. <a class="privacy-inline" href="/en/privacy/">Privacy policy</a>.</p>
+              <p class="form-help"><strong>Mindful of GDPR: we protect your data and your clients’ data.</strong> We use your details to respond to your request. Please don’t share confidential information. <a class="privacy-inline" href="/en/privacy/">Privacy policy</a>.</p>
               <div id="diagnostic-turnstile"></div>
               <div class="form-actions">
                 <button type="submit" class="button" disabled>Send request <svg aria-hidden="true"><use href="#arrow" /></svg></button>
