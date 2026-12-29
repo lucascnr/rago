@@ -74,20 +74,18 @@ test('obsolete calculator script and styles are removed', async () => {
   assert.match(css, /\.tinted\s*\{/);
 });
 
-test('portrait progress indicators flow vertically without changing the horizontal desktop guide', async () => {
+test('on portrait phones the guide keeps its horizontal steps and names the scene below', async () => {
   const css = await read('style.css');
   const story = await read('historia.js');
-  const mobile = css.split('/* Mobile portrait: the sequence runs down the right edge, as does the page. */')[1].split('/* Single edge-to-edge')[0];
-  assert.match(css, /grid-template-columns: repeat\(6, 1fr\)/);
-  assert.match(mobile, /grid-template-columns: 1fr/);
-  assert.match(mobile, /transform: scaleY\(var\(--f, 0\)\)/);
-  assert.match(mobile, /data-guide-scene="1"/);
-  assert.match(story, /stage\.dataset\.guideScene = String\(Math.round\(s\)\)/);
-  assert.match(story, /const rail = portrait.matches \? 32 : 0/);
-  for (const [file, hint] of [['index.html','Continue a descer'],['en/index.html','Keep scrolling']]) {
+  for (const [file, lead] of [['index.html', 'Desça para ver'], ['en/index.html', 'Scroll down for']]) {
     const html = await read(file);
-    assert.ok(html.includes('<span class="guia-direction">'+hint));
-    assert.match(html, /historia\.js\?v=5/);
-    assert.equal(html.split('data-ir="').length - 1, 6);
+    const [, names, first] = html.match(/<a class="proxima" href="#ferramentas" data-cenas="([^"]+)">[\s\S]*?<b>([^<]+)<\/b>/);
+    assert.equal(names.split('|').length, 7, 'one destination for the opening and each of the six scenes');
+    assert.equal(names.split('|')[0], first);
+    assert.ok(html.includes('<span>' + lead + ' <b>'));
+    assert.match(html, /historia\.js\?v=6/);
   }
+  assert.match(css, /grid-template-columns: repeat\(6, 1fr\)/);
+  assert.match(css, /\.proxima \{\s*display: none;/, 'only shown on portrait phones');
+  assert.match(story, /if \(peeked \|\| still\.matches\) return 0;/, 'no preview movement with reduced motion');
 });
