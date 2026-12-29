@@ -8,7 +8,7 @@ for (const [file, benefits, narrow, prompt] of [
 ]) {
   test(file + ': broad, benefit-led positioning in lead and metadata', async () => {
     const html = await read(file);
-    const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1];
+    const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
     const meta = html.match(/name="description"\s+content="([^"]+)"/)[1];
     const og = html.match(/property="og:description"\s+content="([^"]+)"/)[1];
     assert.match(lead, benefits);
@@ -77,7 +77,7 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
   assert.match(css, /\.palco \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
   for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /\/style\.css\?v=29/);
+    assert.match(await read(file), /\/style\.css\?v=30/);
   }
   const luminance = hex => {
     const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
@@ -87,26 +87,29 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.ok((luminance('f8fbff') + 0.05) / (luminance('0a172e') + 0.05) >= 7);
 });
 
-test('portrait hero notes share a full-width band while desktop retains its layout', async () => {
+test('the portrait phone opening keeps one message and one contact button', async () => {
   const css = await read('style.css');
-  assert.match(css, /\.palco \.hero-notes \{\s*display: contents;/);
-  const band = css.match(/\/\* Single edge-to-edge backing[\s\S]*?\.palco \.hero-notes \{([^}]+)\}/);
-  assert.ok(band);
-  assert.match(band[1], /width: 100vw;/);
-  assert.match(band[1], /margin-inline: calc\(\(100% - 100vw\) \/ 2\);/);
-  assert.match(band[1], /background-color: #0a172e;/);
-  for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /<div class="hero-notes">[\s\S]*?<p class="duration">[\s\S]*?<p class="duration protecao">[\s\S]*?<\/div>/);
+  const opening = css.split('/* Abertura no telemóvel ao alto')[1];
+  assert.match(opening, /:is\(\.eyebrow, \.extenso, \.watch, \.hero-notes\),\s*\.lugar \{\s*display: none;/);
+  assert.match(opening, /:not\(\[data-passou\]\) \.nav-actions > \.button \{\s*opacity: 0;\s*visibility: hidden;/);
+  assert.match(await read('historia.js'), /toggleAttribute\("data-passou", position > \.5\)/);
+  // O que sai da abertura continua junto do formulário.
+  for (const [file, short, meeting, privacy] of [
+    ['index.html', 'A RAGO ajuda empresas a reduzir custos e aumentar a produtividade.', 'Primeira reunião gratuita · 30–45 minutos', 'Atentos ao RGPD: protegemos os seus dados.'],
+    ['en/index.html', 'RAGO helps businesses reduce costs and increase productivity.', 'Free first meeting · 30–45 minutes', 'Mindful of GDPR: we protect your data.'],
+  ]) {
+    const html = await read(file);
+    const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1].replace(/<span class="extenso">[^<]*<\/span>/g, '').trim();
+    assert.equal(lead, short, file);
+    const contact = html.match(/<section class="section contact"[\s\S]*?<\/section>/)[0];
+    assert.ok(contact.includes(meeting) && contact.includes(privacy), file);
   }
 });
 
-test('short portrait viewports keep the free first meeting duration visible', async () => {
-  const css = await read('style.css');
-  const short = css.split('@media (max-width: 760px) and (max-height: 720px) {')[1].split('@media')[0];
-  assert.doesNotMatch(short, /\.duration:not\(\.protecao\)/);
-  assert.match(short, /\.palco \.hero \.duration \{\s*margin-top: 0\.55rem;/);
-  for (const [file, text] of [['index.html','Primeira reunião gratuita · 30–45 minutos'],['en/index.html','Free first meeting · 30–45 minutes']]) {
-    const hero = (await read(file)).split('<div class="lugar"')[0];
-    assert.ok(hero.includes(text), file);
-  }
+test('the living spiral is an enhancement over the still image', async () => {
+  const script = await read('espiral.js');
+  assert.match(script, /if \(still\.matches\) return;/);
+  assert.match(script, /if \(!gl\) return;/);
+  assert.match(script, /document\.hidden/);
+  for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=1"><\/script>/);
 });
