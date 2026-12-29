@@ -1946,6 +1946,12 @@ html[lang^="en"] .film-info {
   line-height: 1.55;
   color: #c6d6e9;
 }
+/* Quem só passa os olhos lê o essencial nos trechos a negrito */
+.palco .hero .lead strong,
+.cena .fala p strong {
+  font-weight: 700;
+  color: var(--text);
+}
 .cena .label {
   margin-bottom: 1.1rem;
   font-size: 0.85rem;
