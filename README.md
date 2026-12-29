@@ -38,23 +38,9 @@ A política completa permanece disponível nos URLs `/privacidade/` e `/en/priva
 
 O formulário envia o pedido por HTTPS no hostname oficial `www.rago.pt` para `/api/diagnostico`, tratado pelo Worker existente em modo avançado do Cloudflare Pages. A API valida os campos e o token Turnstile antes de usar a API da Resend para enviar o pedido para `contacto@rago.pt`. O remetente é um endereço verificado da RAGO; o e-mail do visitante é usado apenas no Reply-To. O visitante não precisa de abrir a sua aplicação de e-mail. O botão de cópia só aparece quando o envio direto falha ou está indisponível; o WhatsApp, o e-mail e as redes sociais estão sempre disponíveis abaixo do formulário. Não há reserva automática na agenda.
 
-### Configurar o envio direto
+A configuração de produção está na documentação interna. Sem ela, o endpoint fica indisponível de forma segura e não envia nada. Não coloque chaves no HTML, no JavaScript do navegador ou no Git.
 
-1. Crie uma conta gratuita em [Resend](https://resend.com/) e adicione um subdomínio de envio, por exemplo `notificacoes.rago.pt`. Na Amen, adicione **apenas** os registos de autenticação indicados pela Resend para esse subdomínio. Não substitua os nameservers, MX ou registos de correio existentes em `rago.pt`; mantenha a caixa de correio na Amen. Não é necessário ativar receção de e-mail na Resend.
-2. Depois de o domínio de envio estar verificado, crie na Resend uma chave com permissão apenas de envio, limitada a esse domínio.
-3. Crie um [widget Turnstile](https://developers.cloudflare.com/turnstile/get-started/) na Cloudflare, em modo Managed, permitindo apenas `www.rago.pt` para produção. O token é validado no servidor com ação `diagnostico` e hostname oficial.
-4. No projeto Pages, em Settings → Variables and Secrets, configure estas variáveis no ambiente pretendido:
-
-| Nome | Tipo | Valor |
-| --- | --- | --- |
-| `RESEND_API_KEY` | Secret | Chave de envio da Resend |
-| `RESEND_FROM` | Variável | `RAGO <diagnostico@notificacoes.rago.pt>` (domínio verificado) |
-| `TURNSTILE_SITE_KEY` | Variável | Site key do widget |
-| `TURNSTILE_SECRET_KEY` | Secret | Secret key do widget |
-
-Faça um novo deploy para aplicar as variáveis. A rota é incluída em `_routes.json`. Sem as quatro variáveis, o endpoint fica indisponível de forma segura e não efetua qualquer envio. Não coloque chaves no HTML, JavaScript do navegador, Git ou ficheiros servidos publicamente. Não envie mensagens de teste reais sem verificar o destinatário.
-
-Os ambientes locais e os URLs alternativos não enviam pedidos com credenciais de produção; use fornecedores simulados nos testes. Os testes automatizados com API simulada correm com `node --test tests/*.test.mjs`. Para um teste real de produção, confirme a configuração e a entrega na caixa da Amen após uma submissão fictícia no hostname oficial, após autorização de publicação. Um servidor HTTP estático local não executa o Worker; o formulário oferece então "Enviar por e-mail", que abre uma mensagem já preenchida. Antes de publicar o formulário, confirme a informação de privacidade disponibilizada aos visitantes, incluindo o tratamento de dados pelo alojamento, Turnstile e fornecedor de envio.
+Os ambientes locais e os URLs alternativos não enviam pedidos com credenciais de produção; use fornecedores simulados nos testes. Os testes automatizados com API simulada correm com `node --test tests/*.test.mjs`. Um servidor HTTP estático local não executa o Worker; o formulário oferece então "Enviar por e-mail", que abre uma mensagem já preenchida.
 
 Cada página inicial tem um só leitor. Mostra uma capa parada com um botão de play grande ao centro e nada toca até haver um clique; o filme completo começa então do início, com som, no mesmo sítio. Ao substituir um filme, gere também a capa (`assets/video-capa.jpg` e `assets/video-capa-en.jpg`) a partir de um fotograma com o centro livre, onde fica o play.
 
@@ -62,6 +48,4 @@ Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.
 
 ## Publicação
 
-A raiz do site corresponde a esta pasta. Para Direct Upload, `node scripts/public-files.mjs` emite a lista explícita de assets; envie `_worker.js`, `_routes.json` e `_headers` como ficheiros de configuração multipart separados. Inclua o `404.html` para desativar o fallback SPA em URLs inexistentes. Nunca envie testes, documentação interna ou segredos. Os URLs canónicos, os metadados de partilha, os dados estruturados e o mapa do site assumem `https://www.rago.pt/`. Se o endereço público mudar, atualize as páginas HTML, `robots.txt` e `sitemap.xml` em conjunto.
-
-As páginas públicas estão preparadas para indexação; a página 404 não deve ser indexada. Se publicar uma pré-visualização que deva permanecer privada, limite o acesso no alojamento. Na publicação definitiva, confirme os redirecionamentos para o domínio canónico, o acesso aos recursos e a disponibilidade de `/sitemap.xml`.
+A raiz do site corresponde a esta pasta. `node scripts/public-files.mjs` emite a lista explícita dos ficheiros públicos; um ficheiro público novo tem de entrar nessa lista. Os URLs canónicos, os metadados de partilha, os dados estruturados e o mapa do site assumem `https://www.rago.pt/`. O processo de publicação está na documentação interna.
