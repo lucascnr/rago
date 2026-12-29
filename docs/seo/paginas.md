@@ -1,6 +1,6 @@
 # O que cada página deve resolver
 
-[Plano](README.md) · [Consultas Q01–Q19](evidencias.md) · [Artigos S01–S10](editorial.md)
+[Auditoria técnica](README.md) · Os códigos Q01–Q19 (consultas) e S01–S10 (artigos) remetem para a documentação interna da RAGO.
 
 Os caminhos em código são destinos propostos, salvo indicação de que já existem. A redação serve para revisão. Preservar os textos e as credenciais aprovados até haver decisão explícita.
 
@@ -9,7 +9,7 @@ Os caminhos em código são destinos propostos, salvo indicação de que já exi
 | Necessidade e termos a testar | Intenção | Destino PT e EN | Justificação |
 | --- | --- | --- | --- |
 | RAGO, rago.pt, consultoria em inteligência artificial Portugal, consultoria IA empresas, consultoria IA Lisboa | Marca e comercial | **H** · `/` e `/en/` existentes | Q01–Q03, Q13, Q17–Q19. A entrada já apresenta a oferta nacional. Sem duplicar a página por cidade ou abrir uma segunda página generalista de consultoria. |
-| Lucas Carneiro, experiência do consultor de IA | Confiança antes do contacto | **E** · `/especialista/` e `/en/specialist/` existentes | Hipótese de marca apoiada no percurso de equipa observado na AGENs. Manter a biografia como fonte única de credenciais. |
+| Lucas Carneiro, experiência do consultor de IA | Confiança antes do contacto | **E** · `/especialista/` e `/en/specialist/` existentes | Hipótese de marca. Manter a biografia como fonte única de credenciais. |
 | Pedido de diagnóstico de IA, reunião gratuita | Transacional | **D** · `/#contacto` e `/en/#contacto` existentes | Q10. A pessoa deve entender o que esperar e fazer o pedido sem criar outra página ou formulário. |
 | Automação de processos empresariais, automatização de tarefas repetitivas, otimização com IA, redução de custos | Comercial | **A** · `/automacao-de-processos/` e `/en/process-automation/` | Q04, Q05, Q08, Q09. Juntar sinónimos e mostrar o trabalho antes e depois. |
 | Integrar IA nos sistemas da empresa, permissões e manutenção | Comercial técnica | **I** · primeiro em A, depois `/integracao-de-ia/` e `/en/ai-integration/` se justificado | Q07. Distinguir a circulação de dados da decisão de automatizar uma tarefa. |
@@ -77,7 +77,7 @@ Seguir um pedido fictício recebido por e-mail até à proposta de atualização
 | S01 · H1 | Quanto custa automatizar um relatório semanal? | How much does it cost to automate a weekly report? |
 | S01 · H2 e CTA | Quanto tempo se liberta? · Que custos ficam de fora? · E se o volume baixar? · Avaliar o meu processo | How much time is freed up? · Which costs are missing? · What if volume falls? · Assess my process |
 
-R apresenta pergunta, resumo, data e ligação para cada guia. Com um só guia, mostrá-lo uma vez e adiar agrupamentos. Em S01, explicar «Tempo poupado equivale a dinheiro poupado?» com o [exemplo de cálculo](editorial.md). Ligar a R, A e D. Nos restantes artigos, aplicar o mesmo modelo à pergunta e ao serviço da semana.
+R apresenta pergunta, resumo, data e ligação para cada guia. Com um só guia, mostrá-lo uma vez e adiar agrupamentos. Em S01, explicar «Tempo poupado equivale a dinheiro poupado?» com o exemplo de cálculo do plano editorial interno. Ligar a R, A e D. Nos restantes artigos, aplicar o mesmo modelo à pergunta e ao serviço da semana.
 
 ## Critérios para futuros PRs
 
