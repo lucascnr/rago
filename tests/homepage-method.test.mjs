@@ -83,9 +83,13 @@ test('on portrait phones the guide keeps its horizontal steps and names the scen
     assert.equal(names.split('|').length, 7, 'one destination for the opening and each of the six scenes');
     assert.equal(names.split('|')[0], first);
     assert.ok(html.includes('<span>' + lead + ' <b>'));
-    assert.match(html, /historia\.js\?v=7/);
+    assert.match(html, /historia\.js\?v=8/);
   }
   assert.match(css, /grid-template-columns: repeat\(6, 1fr\)/);
   assert.match(css, /\.proxima \{\s*display: none;/, 'only shown on portrait phones');
   assert.match(story, /if \(peeked \|\| still\.matches\) return 0;/, 'no preview movement with reduced motion');
+});
+
+test('starting the film from the opening does not pause it while it rises into view', async () => {
+  assert.match(await read('historia.js'), /if \(shown < \.05 && \(s > 1 \|\| performance\.now\(\) - movedAt > 1500\)\) film\.pause\(\);/);
 });

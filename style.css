@@ -254,8 +254,7 @@ figcaption {
   width: clamp(7.7rem, 10vw, 9.25rem);
 }
 .topbar {
-  background: rgb(2 9 24 / 94%);
-  backdrop-filter: blur(16px);
+  background: rgb(2 9 24 / 97%); /* sem desfoque: obrigava a recalcular a barra a cada fotograma da espiral */
   position: sticky;
   top: 0;
   z-index: 20;
@@ -3439,6 +3438,31 @@ html:not(.js) .tela {
   }
 }
 
+/* A espiral ocupa a abertura toda; espiral.js diz onde fica e dá-lhe luz e movimento. */
+.js .palco .hero-art {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: 100vw;
+  height: 100%;
+  margin: 0;
+  translate: -50% 0;
+  opacity: 1;
+}
+.js .palco .hero-art :is(img, canvas) {
+  position: absolute;
+  max-width: none;
+}
+.js .palco .hero-art canvas {
+  inset: 0 auto auto 0;
+  width: 100%;
+}
+.js .palco .hero-art img {
+  height: auto;
+}
+.js[data-espiral] .palco .hero-art img {
+  visibility: hidden;
+}
+
 /* Abertura no telemóvel ao alto: a espiral, o título, uma frase e um só botão.
    O resto da informação está mais abaixo, onde se decide. O movimento é de espiral.js. */
 @media (max-width: 760px) and (orientation: portrait) {
@@ -3472,24 +3496,12 @@ html:not(.js) .tela {
     translate: -50% 0;
     opacity: 1;
   }
-  .palco .hero-art :is(img, canvas) {
-    position: absolute;
-    max-width: none;
-  }
-  .palco .hero-art canvas {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
   html:not(.js) .palco .hero-inner {
     padding-top: 54vw;
   }
   .palco .hero-art img {
     height: auto;
     mask-image: linear-gradient(black 62%, transparent 92%);
-  }
-  [data-espiral] .hero-art img {
-    visibility: hidden;
   }
   /* O botão da barra repetia o da abertura: aparece quando esse já saiu. */
   .js:has(.viagem) .nav-actions > .button {
@@ -3521,9 +3533,9 @@ html:not(.js) .tela {
     transform: translateX(1.5rem);
   }
 }
-@media (max-width: 760px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   /* Se o WebGL não arrancar, a imagem entra sozinha. */
-  .palco .hero-art img {
+  .js .palco .hero-art img {
     animation: surgir 0.9s 0.7s both;
   }
   .palco .hero-copy > * {
@@ -3541,10 +3553,31 @@ html:not(.js) .tela {
   .palco .hero-copy .hero-actions {
     animation-delay: 0.9s;
   }
-  /* A luz chega ao olho da espiral e o botão acende. */
+  .palco .hero-copy :is(.hero-notes, .duration, .hero-notes > *) {
+    animation: chegar 0.8s 1.1s var(--ease) backwards;
+  }
+  /* A luz chega ao olho da espiral e o botão acende. O brilho é uma camada própria, que só muda
+     de opacidade: assim não obriga a repintar o botão. */
   .palco .hero-actions .button {
+    position: relative;
+    isolation: isolate;
+  }
+  .palco .hero-actions .button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -1px;
+    border-radius: inherit;
+    background: #d8f9ff;
+    box-shadow:
+      0 0 0 0.4rem #51def84d,
+      0 0 5rem 0.6rem #51def8cc;
+    opacity: 0;
+    pointer-events: none;
     animation: acender 1.3s 1.45s ease-out;
   }
+}
+@media (max-width: 760px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .guia {
     animation: subir 0.7s 1.7s var(--ease) backwards;
   }
@@ -3553,15 +3586,11 @@ html:not(.js) .tela {
   from {
     opacity: 0;
     transform: translateY(1.6rem);
-    filter: blur(10px);
   }
 }
 @keyframes acender {
   25% {
-    background-color: #d8f9ff;
-    box-shadow:
-      0 0 0 0.4rem #51def84d,
-      0 0 5rem 0.6rem #51def8cc;
+    opacity: 1;
   }
 }
 @keyframes subir {

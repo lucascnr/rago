@@ -77,7 +77,7 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
   assert.match(css, /\.palco \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
   for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /\/style\.css\?v=30/);
+    assert.match(await read(file), /\/style\.css\?v=31/);
   }
   const luminance = hex => {
     const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
@@ -108,8 +108,8 @@ test('the portrait phone opening keeps one message and one contact button', asyn
 
 test('the living spiral is an enhancement over the still image', async () => {
   const script = await read('espiral.js');
-  assert.match(script, /if \(still\.matches\) return;/);
+  assert.match(script, /if \(!still\.matches\) image\.decode\(\)/);
   assert.match(script, /if \(!gl\) return;/);
   assert.match(script, /document\.hidden/);
-  for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=1"><\/script>/);
+  for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=2"><\/script>/);
 });

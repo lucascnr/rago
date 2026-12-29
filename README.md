@@ -1,6 +1,6 @@
 # RAGO — website institucional
 
-Site estático bilingue, em português de Portugal e inglês. Todas as páginas partilham `style.css` e os recursos de `assets/`. `site.js` trata do vídeo, do formulário e da janela de privacidade; `historia.js` conduz a página inicial; `espiral.js` dá luz e movimento à espiral da abertura no telemóvel ao alto; `paginas.js` serve as páginas do especialista e de privacidade. As fontes Manrope e DM Sans são servidas localmente e as respetivas licenças estão na mesma pasta.
+Site estático bilingue, em português de Portugal e inglês. Todas as páginas partilham `style.css` e os recursos de `assets/`. `site.js` trata do vídeo, do formulário e da janela de privacidade; `historia.js` conduz a página inicial; `espiral.js` dá luz e movimento à espiral da abertura; `paginas.js` serve as páginas do especialista e de privacidade. As fontes Manrope e DM Sans são servidas localmente e as respetivas licenças estão na mesma pasta.
 
 ## Executar localmente
 
