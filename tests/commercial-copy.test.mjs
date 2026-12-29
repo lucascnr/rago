@@ -37,3 +37,33 @@ test('the first diagnostic meeting is explicitly free on both homepages and spec
     assert.match(html, /name="description"\s+content="[^"]*(?:Primeira reunião gratuita|Free first meeting)/);
   }
 });
+
+test('client data protection is stated in the opening and development scenes, and personal data next to the form', async () => {
+  for (const [file, opening, development, text, policy] of [
+    ['index.html', 'Atentos ao RGPD: protegemos os dados da sua empresa.', 'protegemos os dados da sua empresa, com atenção à segurança', 'Atentos ao RGPD: protegemos os seus dados.', '/privacidade/'],
+    ['en/index.html', 'Mindful of GDPR: we protect your company’s data.', 'protect your company’s data, with security', 'Mindful of GDPR: we protect your data.', '/en/privacy/'],
+  ]) {
+    const html = await read(file);
+    const hero = html.match(/<div class="hero"[\s\S]*?<a class="explore"/)[0];
+    const form = html.match(/<form id="contact-form"[\s\S]*?<\/form>/)[0];
+    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"'));
+    assert.ok(hero.includes('<a href="' + policy + '">' + opening + '</a>'), file);
+    assert.ok(scenes.includes(development), file);
+    assert.ok(form.includes(text) && form.includes('href="' + policy + '"'), file);
+  }
+});
+
+test('the story does not repeat the consulting line: it stays in the opening scene only', async () => {
+  for (const [file, term, label, discovery] of [
+    ['index.html', /consultoria/i, 'O que fazemos', 'Oportunidades e prioridades'],
+    ['en/index.html', /consulting/i, 'What we do', 'Opportunities and priorities'],
+  ]) {
+    const html = await read(file);
+    const hero = html.match(/<div class="hero"[\s\S]*?<a class="explore"/)[0];
+    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"'));
+    assert.match(hero, term, file);
+    assert.doesNotMatch(scenes, term, file);
+    assert.ok(scenes.includes('<p class="eyebrow">' + label + '</p>'), file);
+    assert.ok(scenes.includes('<h3>' + discovery + '</h3>'), file);
+  }
+});
