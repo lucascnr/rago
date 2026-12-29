@@ -73,3 +73,19 @@ test('obsolete calculator script and styles are removed', async () => {
   assert.doesNotMatch(css, /\.calculator\b|\.example\b|\.sliders\b|\.formula\b/);
   assert.match(css, /\.tinted\s*\{/);
 });
+
+test('on portrait phones the guide keeps its horizontal steps and names the scene below', async () => {
+  const css = await read('style.css');
+  const story = await read('historia.js');
+  for (const [file, lead] of [['index.html', 'Desça para ver'], ['en/index.html', 'Scroll down for']]) {
+    const html = await read(file);
+    const [, names, first] = html.match(/<a class="proxima" href="#ferramentas" data-cenas="([^"]+)">[\s\S]*?<b>([^<]+)<\/b>/);
+    assert.equal(names.split('|').length, 7, 'one destination for the opening and each of the six scenes');
+    assert.equal(names.split('|')[0], first);
+    assert.ok(html.includes('<span>' + lead + ' <b>'));
+    assert.match(html, /historia\.js\?v=6/);
+  }
+  assert.match(css, /grid-template-columns: repeat\(6, 1fr\)/);
+  assert.match(css, /\.proxima \{\s*display: none;/, 'only shown on portrait phones');
+  assert.match(story, /if \(peeked \|\| still\.matches\) return 0;/, 'no preview movement with reduced motion');
+});

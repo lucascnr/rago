@@ -6,6 +6,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const LAST = 6;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const upright = matchMedia("(max-width: 760px) and (orientation: portrait)"); // telemóvel ao alto, como em style.css
   const low = matchMedia("(orientation: landscape) and (max-height: 599px)"); // telemóvel deitado, como em style.css
   const story = $(".viagem"), stage = $(".palco"), board = $(".quadro"), wires = $(".fios");
   const hero = $(".palco .hero"), art = $(".hero-art"), copy = $(".hero-copy"), explore = $(".explore"), slot = $(".lugar");
@@ -75,11 +76,18 @@
     const origin = stage.getBoundingClientRect(), place = slot.getBoundingClientRect(), area = board.getBoundingClientRect();
     const strip = $(".faixa").offsetHeight || (narrow ? 56 : 66);
     // Em ecrãs pequenos o lugar pode ser mais baixo do que o vídeo pede: cabe o que couber, ao centro.
-    const heroWidth = narrow || low.matches ? Math.min(place.width, (place.height - strip) * 16 / 9) : place.width;
+    let heroWidth = narrow || low.matches ? Math.min(place.width, (place.height - strip) * 16 / 9) : place.width;
+    // Ao alto, o que não couber fica por trás do rodapé: o vídeo cortado mostra que há mais para baixo.
+    // Encolhe só o preciso para o botão de reproduzir se ver inteiro.
+    const foot = upright.matches ? $(".guia").offsetHeight : 0;
+    if (foot && heroWidth < place.width) {
+      const room = origin.height - foot - (place.top - origin.top);
+      heroWidth = Math.min(place.width, Math.max(heroWidth, 2 * (room - 48) * 16 / 9));
+    }
     const heroHeight = heroWidth * 9 / 16 + strip;
-    inHero = [place.left - origin.left + (place.width - heroWidth) / 2, place.top - origin.top + (place.height - heroHeight) / 2, heroWidth, heroHeight];
+    inHero = [place.left - origin.left + (place.width - heroWidth) / 2, place.top - origin.top + Math.max(foot ? 0 : -Infinity, (place.height - heroHeight) / 2), heroWidth, heroHeight];
     // Deitado, a informação do filme fica ao lado dele e não por baixo.
-    const below = low.matches ? 30 : filmInfo.offsetHeight + (narrow ? 44 : 40);
+    const below = low.matches ? 30 : filmInfo.offsetHeight + (foot ? foot + 9 : narrow ? 44 : 40);
     const free = origin.height - below - (low.matches ? 14 : narrow ? 30 : 36);
     const largeWidth = Math.min(origin.width * (narrow ? 1 : .94), (free - strip) * 16 / 9), largeHeight = largeWidth * 9 / 16 + strip;
     large = [(origin.width - largeWidth) / 2, Math.max(low.matches ? 8 : 18, (origin.height - below - largeHeight) / 2), largeWidth, largeHeight];
@@ -99,6 +107,28 @@
   const touch = matchMedia("(pointer: coarse)");
   const hint = $(".dica"), services = $(".film-info .services-link"), transcript = $(".transcript");
   let rest = 0, hints = 0, hinting = false;
+
+  // No telemóvel, o rodapé diz sempre o que está a seguir e a seta mexe-se a cada cena nova.
+  const following = $(".proxima"), names = following.dataset.cenas.split("|");
+  let announced = 0;
+  function announce(scene) {
+    if (scene === announced) return;
+    announced = scene;
+    $("b", following).textContent = names[scene];
+    for (const animation of $("svg", following).getAnimations()) { animation.cancel(); animation.play(); }
+  }
+
+  // Uma só vez, quem para na abertura vê a página subir um pouco e voltar: é um scroll a sério, em pequeno.
+  const PEEK_AFTER = 1600, PEEK_TIME = 1300, PEEK = .24;
+  let peeked = false, peekStart = 0;
+  function peek(now) {
+    if (peeked || still.matches) return 0;
+    if (held || position > .02 || !film.paused) { peeked = position > .02 || peekStart > 0; return 0; }
+    if (!peekStart) { if (!touch.matches || rest < PEEK_AFTER) return 0; peekStart = now; }
+    const t = (now - peekStart) / PEEK_TIME;
+    if (t >= 1) { peeked = true; return 0; }
+    return PEEK * Math.sin(Math.PI * smooth(t)) ** 2;
+  }
 
   function nudge() {
     const show = !touch.matches && rest >= IDLE && position < LAST - .1 && film.paused && !transcript.open && (hinting || hints < HINTS);
@@ -151,8 +181,8 @@
   }
   const curveAt = (from, to, control, t) => (1 - t) ** 2 * from + 2 * (1 - t) * t * control + t * t * to;
 
-  function draw(now) {
-    const s = stagePosition(current), scene = Math.min(LAST - 1, Math.floor(s)), f = s - scene, time = now / 1000;
+  function draw(now, extra = 0) {
+    const s = stagePosition(current + extra), scene = Math.min(LAST - 1, Math.floor(s)), f = s - scene, time = now / 1000;
     const weight = (n) => clamp(1 - Math.abs(s - n)), layout = narrow ? NARROW : WIDE, at = {};
 
     // Abertura: o texto sai e a espiral aproxima-se.
@@ -231,6 +261,7 @@
     chartEnd.style.opacity = clamp((progress - .9) * 10);
     chartArea.style.opacity = .13 * progress;
 
+    announce(clamp(Math.round(s), 0, LAST));
     steps.forEach((link, n) => {
       link.style.setProperty("--f", clamp(s - n).toFixed(3));
       if (Math.round(s) === n + 1) link.setAttribute("aria-current", "step"); else link.removeAttribute("aria-current");
@@ -246,7 +277,7 @@
       nudge();
       current = still.matches ? target : current + (target - current) * (1 - Math.exp(-elapsed / 110));
       if (Math.abs(target - current) < .0004) current = target;
-      draw(now);
+      draw(now, peek(now));
     } else film.pause();
     requestAnimationFrame(loop);
   }
@@ -284,6 +315,12 @@
   follow(".explore", 1);
   follow(".services-link", 2);
   follow(".guia li a");
+  // Da última cena segue-se para o resto da página, e aí basta a ligação.
+  following.addEventListener("click", (event) => {
+    if (!plain(event) || scene() >= LAST) return;
+    event.preventDefault();
+    go(scene() + 1);
+  });
   // Saltar é chegar logo, sem ver as cenas a passar. O destino e o foco ficam a cargo do browser.
   $(".saltar").addEventListener("click", (event) => {
     if (!plain(event)) return;
