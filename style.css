@@ -2278,6 +2278,9 @@ html:not(.js) .tela {
   font-weight: 700;
   box-shadow: 0 10px 44px #51def84d;
 }
+.palco .hero-notes {
+  display: contents;
+}
 .palco .hero .duration {
   font-size: 1rem;
   color: #d5e3f2;
@@ -3069,6 +3072,27 @@ html:not(.js) .tela {
   .percurso .career-note {
     margin-left: -2rem;
     padding-left: 2rem;
+  }
+}
+/* Single edge-to-edge backing for both notes on portrait phones. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .palco .hero-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    width: 100vw;
+    margin-inline: calc((100% - 100vw) / 2);
+    margin-top: 0.65rem;
+    padding: 0.28rem calc((100vw - 100%) / 2);
+    background-color: #0a172e;
+    border-block: 1px solid #26425e;
+  }
+  .palco .hero .hero-notes .duration,
+  .palco .hero .hero-notes .duration.protecao {
+    margin-top: 0;
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 /* O vídeo já está à vista: sem o atalho, cabe a frase de proteção de dados sem o encolher */
