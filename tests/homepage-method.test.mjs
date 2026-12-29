@@ -73,3 +73,21 @@ test('obsolete calculator script and styles are removed', async () => {
   assert.doesNotMatch(css, /\.calculator\b|\.example\b|\.sliders\b|\.formula\b/);
   assert.match(css, /\.tinted\s*\{/);
 });
+
+test('portrait progress indicators flow vertically without changing the horizontal desktop guide', async () => {
+  const css = await read('style.css');
+  const story = await read('historia.js');
+  const mobile = css.split('/* Mobile portrait: the sequence runs down the right edge, as does the page. */')[1].split('/* Single edge-to-edge')[0];
+  assert.match(css, /grid-template-columns: repeat\(6, 1fr\)/);
+  assert.match(mobile, /grid-template-columns: 1fr/);
+  assert.match(mobile, /transform: scaleY\(var\(--f, 0\)\)/);
+  assert.match(mobile, /data-guide-scene="1"/);
+  assert.match(story, /stage\.dataset\.guideScene = String\(Math.round\(s\)\)/);
+  assert.match(story, /const rail = portrait.matches \? 32 : 0/);
+  for (const [file, hint] of [['index.html','Continue a descer'],['en/index.html','Keep scrolling']]) {
+    const html = await read(file);
+    assert.ok(html.includes('<span class="guia-direction">'+hint));
+    assert.match(html, /historia\.js\?v=5/);
+    assert.equal(html.split('data-ir="').length - 1, 6);
+  }
+});

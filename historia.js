@@ -6,6 +6,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const LAST = 6;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const portrait = matchMedia("(max-width: 760px) and (orientation: portrait)");
   const low = matchMedia("(orientation: landscape) and (max-height: 599px)"); // telemóvel deitado, como em style.css
   const story = $(".viagem"), stage = $(".palco"), board = $(".quadro"), wires = $(".fios");
   const hero = $(".palco .hero"), art = $(".hero-art"), copy = $(".hero-copy"), explore = $(".explore"), slot = $(".lugar");
@@ -81,8 +82,9 @@
     // Deitado, a informação do filme fica ao lado dele e não por baixo.
     const below = low.matches ? 30 : filmInfo.offsetHeight + (narrow ? 44 : 40);
     const free = origin.height - below - (low.matches ? 14 : narrow ? 30 : 36);
-    const largeWidth = Math.min(origin.width * (narrow ? 1 : .94), (free - strip) * 16 / 9), largeHeight = largeWidth * 9 / 16 + strip;
-    large = [(origin.width - largeWidth) / 2, Math.max(low.matches ? 8 : 18, (origin.height - below - largeHeight) / 2), largeWidth, largeHeight];
+    const rail = portrait.matches ? 32 : 0; // espaço lateral para os passos verticais
+    const largeWidth = Math.min((origin.width - rail) * (narrow ? 1 : .94), (free - strip) * 16 / 9), largeHeight = largeWidth * 9 / 16 + strip;
+    large = [(origin.width - rail - largeWidth) / 2, Math.max(low.matches ? 8 : 18, (origin.height - below - largeHeight) / 2), largeWidth, largeHeight];
     retreat = [area.left - origin.left + width * .3, area.top - origin.top + height * .38, width * .4, width * .4 * 9 / 16 + strip];
     onScroll();
   }
@@ -231,6 +233,7 @@
     chartEnd.style.opacity = clamp((progress - .9) * 10);
     chartArea.style.opacity = .13 * progress;
 
+    stage.dataset.guideScene = String(Math.round(s));
     steps.forEach((link, n) => {
       link.style.setProperty("--f", clamp(s - n).toFixed(3));
       if (Math.round(s) === n + 1) link.setAttribute("aria-current", "step"); else link.removeAttribute("aria-current");

@@ -2097,6 +2097,9 @@ html[lang^="en"] .film-info {
   grid-template-columns: repeat(6, 1fr);
   gap: 0.5rem;
 }
+.guia-direction {
+  display: none;
+}
 .guia .saltar {
   display: flex;
   align-items: center;
@@ -3072,6 +3075,107 @@ html:not(.js) .tela {
   .percurso .career-note {
     margin-left: -2rem;
     padding-left: 2rem;
+  }
+}
+/* Mobile portrait: the sequence runs down the right edge, as does the page. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .guia {
+    inset: 0;
+  }
+  .guia .shell {
+    width: 100%;
+    height: 100%;
+    padding-inline: 5.5%;
+    justify-content: space-between;
+  }
+  .guia ol {
+    --rail-step: clamp(20px, 3.6svh, 28px);
+    position: absolute;
+    right: max(0.15rem, env(safe-area-inset-right, 0px));
+    bottom: 2.45rem;
+    width: 1.8rem;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0.18rem 0 0.4rem;
+    background: #0a172ee8;
+    border: 1px solid #26425e;
+    border-radius: 0.85rem;
+  }
+  .palco[data-guide-scene="1"] .guia ol,
+  .palco[data-guide-scene="2"] .guia ol,
+  .palco[data-guide-scene="3"] .guia ol,
+  .palco[data-guide-scene="4"] .guia ol,
+  .palco[data-guide-scene="5"] .guia ol,
+  .palco[data-guide-scene="6"] .guia ol {
+    top: 0.7rem;
+    bottom: auto;
+  }
+  .guia li a {
+    height: var(--rail-step);
+    border-radius: 0.4rem;
+  }
+  .guia li a::before,
+  .guia li a::after {
+    top: 3px;
+    bottom: 3px;
+    left: calc(50% - 2px);
+    right: auto;
+    width: 4px;
+    height: auto;
+    background: #657f9d;
+  }
+  .guia li a::after {
+    background: var(--cyan);
+    transform-origin: top;
+    transform: scaleY(var(--f, 0));
+  }
+  .guia li a[aria-current="step"]::before {
+    background: #d3f5ff;
+    box-shadow: 0 0 7px #51def8;
+  }
+  .guia ol::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: 0.15rem auto;
+    border-right: 2px solid var(--cyan);
+    border-bottom: 2px solid var(--cyan);
+    transform: rotate(45deg);
+  }
+  .guia-direction {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.2rem;
+    font-size: 0.85rem;
+    color: #d5e3f2;
+  }
+  .guia-direction svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--cyan);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .guia .dica {
+    display: none;
+  }
+  .lugar {
+    width: calc(100% - 0.9rem);
+    align-self: flex-start;
+  }
+  .quadro {
+    right: calc(5.5% + 1.4rem);
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 600px) {
+  .guia ol {
+    --rail-step: 15px;
+    padding-block: 0.1rem 0.15rem;
+    bottom: 2.2rem;
   }
 }
 /* Single edge-to-edge backing for both notes on portrait phones. */
