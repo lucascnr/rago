@@ -64,10 +64,15 @@
     position = (bar - box.top) / step; // sem limites: diz também se já se passou da história
     target = clamp(position, 0, LAST);
     visible = box.bottom > 0;
+    // Na abertura já há um botão de contacto; o da barra só aparece depois (style.css).
+    document.documentElement.toggleAttribute("data-passou", position > .5);
   }
 
   function measure() {
     narrow = innerWidth <= 760;
+    // Larguras de que a barra precisa quando o botão de contacto aparece.
+    for (const [name, selector] of [["--botao", ".nav-actions > .button"], ["--idioma", ".language-switch"]])
+      document.documentElement.style.setProperty(name, $(selector).offsetWidth + "px");
     bar = parseFloat(getComputedStyle(stage).top) || 0;
     width = board.clientWidth;
     height = board.clientHeight;
@@ -76,16 +81,12 @@
     const origin = stage.getBoundingClientRect(), place = slot.getBoundingClientRect(), area = board.getBoundingClientRect();
     const strip = $(".faixa").offsetHeight || (narrow ? 56 : 66);
     // Em ecrãs pequenos o lugar pode ser mais baixo do que o vídeo pede: cabe o que couber, ao centro.
-    let heroWidth = narrow || low.matches ? Math.min(place.width, (place.height - strip) * 16 / 9) : place.width;
-    // Ao alto, o que não couber fica por trás do rodapé: o vídeo cortado mostra que há mais para baixo.
-    // Encolhe só o preciso para o botão de reproduzir se ver inteiro.
-    const foot = upright.matches ? $(".guia").offsetHeight : 0;
-    if (foot && heroWidth < place.width) {
-      const room = origin.height - foot - (place.top - origin.top);
-      heroWidth = Math.min(place.width, Math.max(heroWidth, 2 * (room - 48) * 16 / 9));
-    }
+    const heroWidth = narrow || low.matches ? Math.min(place.width, (place.height - strip) * 16 / 9) : place.width;
     const heroHeight = heroWidth * 9 / 16 + strip;
-    inHero = [place.left - origin.left + (place.width - heroWidth) / 2, place.top - origin.top + Math.max(foot ? 0 : -Infinity, (place.height - heroHeight) / 2), heroWidth, heroHeight];
+    inHero = [place.left - origin.left + (place.width - heroWidth) / 2, place.top - origin.top + (place.height - heroHeight) / 2, heroWidth, heroHeight];
+    // Ao alto, a abertura é só da espiral: o vídeo espera por trás do rodapé e sobe com o scroll.
+    const foot = upright.matches ? $(".guia").offsetHeight : 0;
+    if (foot) inHero = [origin.width * .055, origin.height - foot + 8, origin.width * .89, origin.width * .89 * 9 / 16 + strip];
     // Deitado, a informação do filme fica ao lado dele e não por baixo.
     const below = low.matches ? 30 : filmInfo.offsetHeight + (foot ? foot + 9 : narrow ? 44 : 40);
     const free = origin.height - below - (low.matches ? 14 : narrow ? 30 : 36);
@@ -119,7 +120,7 @@
   }
 
   // Uma só vez, quem para na abertura vê a página subir um pouco e voltar: é um scroll a sério, em pequeno.
-  const PEEK_AFTER = 1600, PEEK_TIME = 1300, PEEK = .24;
+  const PEEK_AFTER = 3600, PEEK_TIME = 1300, PEEK = .24;
   let peeked = false, peekStart = 0;
   function peek(now) {
     if (peeked || still.matches) return 0;
@@ -188,7 +189,7 @@
     // Abertura: o texto sai e a espiral aproxima-se.
     const m = clamp(s);
     art.style.transform = still.matches ? "" : `scale(${(1 + .9 * m * m).toFixed(4)}) rotate(${(-9 * m).toFixed(2)}deg)`;
-    art.style.opacity = clamp(1 - clamp((s - .5) / .9)) * (narrow ? .8 : 1);
+    art.style.opacity = clamp(1 - clamp((s - .5) / .9)) * (narrow && !upright.matches ? .8 : 1);
     for (const element of [...copy.children, explore]) {
       element.style.opacity = clamp(1 - m * 2.6);
       if (element !== explore) element.style.transform = still.matches ? "" : `translateY(${(-90 * m).toFixed(1)}px)`;
@@ -199,7 +200,7 @@
     // O vídeo é um só: cresce da abertura até ao ecrã todo e recolhe para dar lugar aos cartões.
     const [from, to, t] = s <= 1 ? [inHero, large, m] : [large, retreat, clamp(s - 1)];
     ["left", "top", "width", "height"].forEach((side, i) => { screen.style[side] = mix(from[i], to[i], t).toFixed(1) + "px"; });
-    const shown = clamp(1 - (s - 1.45) / .4);
+    const shown = upright.matches && s < .01 ? 0 : clamp(1 - (s - 1.45) / .4);
     screen.style.opacity = shown;
     screen.style.visibility = shown > .01 ? "visible" : "hidden";
     if (shown < .05) film.pause();

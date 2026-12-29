@@ -4,7 +4,7 @@ import { access } from 'node:fs/promises';
 export const publicFiles = [
   'index.html', 'en/index.html', 'especialista/index.html', 'en/specialist/index.html',
   'privacidade/index.html', 'en/privacy/index.html', '404.html',
-  'style.css', 'site.js', 'historia.js', 'paginas.js', 'language.js', 'robots.txt', 'sitemap.xml',
+  'style.css', 'site.js', 'historia.js', 'espiral.js', 'paginas.js', 'language.js', 'robots.txt', 'sitemap.xml',
   'assets/dm-sans-LICENSE.txt', 'assets/dm-sans.woff2',
   'assets/manrope-LICENSE.txt', 'assets/manrope.woff2',
   'assets/espiral-960.webp', 'assets/espiral.webp',

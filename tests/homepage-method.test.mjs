@@ -83,7 +83,7 @@ test('on portrait phones the guide keeps its horizontal steps and names the scen
     assert.equal(names.split('|').length, 7, 'one destination for the opening and each of the six scenes');
     assert.equal(names.split('|')[0], first);
     assert.ok(html.includes('<span>' + lead + ' <b>'));
-    assert.match(html, /historia\.js\?v=6/);
+    assert.match(html, /historia\.js\?v=7/);
   }
   assert.match(css, /grid-template-columns: repeat\(6, 1fr\)/);
   assert.match(css, /\.proxima \{\s*display: none;/, 'only shown on portrait phones');

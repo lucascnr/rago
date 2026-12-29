@@ -43,7 +43,7 @@ test('both homepages identify one RAGO website, publisher and service, and addre
     assert.equal(service.areaServed.name, 'Portugal');
     assert.match(html, /<title>RAGO [^<]+Portugal<\/title>/);
     // O mercado é Portugal; o texto dirige-se a empresas de qualquer setor e dimensão.
-    const lead = html.match(/<p class="lead">([^<]*)</)[1];
+    const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
     assert.match(lead, /RAGO[^<]+(?:empresas de todos os setores e dimensões|businesses of every size and sector)/);
     for (const text of [lead, html.match(/name="description"\s+content="([^"]+)"/)[1], org.description]) assert.doesNotMatch(text, /Portugal/);
   }
