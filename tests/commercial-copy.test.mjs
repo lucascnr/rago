@@ -67,3 +67,22 @@ test('the story does not repeat the consulting line: it stays in the opening sce
     assert.ok(scenes.includes('<h3>' + discovery + '</h3>'), file);
   }
 });
+
+test('mobile hero meeting and privacy text has a high-contrast backing without changing desktop', async () => {
+  const css = await read('style.css');
+  const rule = css.match(/\/\* Keep the meeting details[\s\S]*?\.palco \.hero \.duration \{([^}]+)\}/);
+  assert.ok(rule);
+  assert.match(rule[1], /color: #f8fbff;/);
+  assert.match(rule[1], /background-color: #0a172e;/);
+  assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
+  assert.match(css, /\.palco \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
+  for (const file of ['index.html', 'en/index.html']) {
+    assert.match(await read(file), /\/style\.css\?v=25/);
+  }
+  const luminance = hex => {
+    const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
+      .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  assert.ok((luminance('f8fbff') + 0.05) / (luminance('0a172e') + 0.05) >= 7);
+});

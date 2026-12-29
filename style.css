@@ -3014,9 +3014,19 @@ html:not(.js) .tela {
     padding: 0.9rem 1.35rem;
     font-size: 1.08rem;
   }
+  /* Keep the meeting details and privacy link readable over the bright spiral.
+     The backing adds no layout height to the small sticky hero. */
   .palco .hero .duration {
     font-size: 0.93rem;
     margin-top: 0.8rem;
+    color: #f8fbff;
+    font-weight: 550;
+    background-color: #0a172e;
+    border-radius: 0.25rem;
+    box-shadow: 0 0 0 0.28rem #0a172e;
+  }
+  .palco .hero .duration.protecao a {
+    text-decoration-color: #b7c8de;
   }
   .expert-title {
     grid-template-columns: minmax(0, 1fr);
