@@ -3079,12 +3079,15 @@ html:not(.js) .tela {
 }
 @media (max-width: 760px) and (max-height: 720px) {
   .palco .hero .eyebrow,
-  .palco .hero .duration:not(.protecao),
   .palco .hero .watch {
     display: none;
   }
+  /* Preserve the free-meeting duration even on short portrait screens. */
+  .palco .hero .duration {
+    margin-top: 0.55rem;
+  }
   .palco .hero .duration.protecao {
-    margin-top: 0.8rem;
+    margin-top: 0.4rem;
   }
   .palco .hero .lead {
     font-size: 0.95rem;
@@ -3187,6 +3190,10 @@ html:not(.js) .tela {
   }
   .palco .hero .hero-actions {
     margin-top: 0.9rem;
+  }
+  .lugar {
+    min-height: 7rem;
+    margin-top: 0.7rem;
   }
   .tela {
     --faixa: 2.9rem;

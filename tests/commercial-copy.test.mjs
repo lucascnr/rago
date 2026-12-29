@@ -77,7 +77,7 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
   assert.match(css, /\.palco \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
   for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /\/style\.css\?v=25/);
+    assert.match(await read(file), /\/style\.css\?v=26/);
   }
   const luminance = hex => {
     const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
@@ -85,4 +85,15 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
     return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
   };
   assert.ok((luminance('f8fbff') + 0.05) / (luminance('0a172e') + 0.05) >= 7);
+});
+
+test('short portrait viewports keep the free first meeting duration visible', async () => {
+  const css = await read('style.css');
+  const short = css.split('@media (max-width: 760px) and (max-height: 720px) {')[1].split('@media')[0];
+  assert.doesNotMatch(short, /\.duration:not\(\.protecao\)/);
+  assert.match(short, /\.palco \.hero \.duration \{\s*margin-top: 0\.55rem;/);
+  for (const [file, text] of [['index.html','Primeira reunião gratuita · 30–45 minutos'],['en/index.html','Free first meeting · 30–45 minutes']]) {
+    const hero = (await read(file)).split('<div class="lugar"')[0];
+    assert.ok(hero.includes(text), file);
+  }
 });
