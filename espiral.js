@@ -7,7 +7,7 @@
   const root = document.documentElement;
   const stage = document.querySelector(".palco"), hero = stage.querySelector(".hero");
   const art = hero.querySelector(".hero-art"), image = art.querySelector("img");
-  const copy = hero.querySelector(".hero-copy"), title = copy.querySelector("h1"), lead = copy.querySelector(".lead");
+  const copy = hero.querySelector(".hero-copy"), title = copy.querySelector("h1"), lead = copy.querySelector(".lead"), watch = copy.querySelector(".watch");
   // Na imagem original: tamanho, olho da espiral e limites do corpo.
   const SIZE = [1672, 941], EYE = [935, 545], BODY = { left: 515, right: 1505, top: 18, bottom: 825 };
 
@@ -84,7 +84,7 @@
       side = [-2, -1];
     } else {
       // Ao lado do texto. A cauda sai pela direita e a luz desvanece antes de chegar às letras.
-      const shell = copy.offsetParent, text = (width - shell.offsetWidth) / 2 + copy.offsetLeft + Math.max(lead.offsetLeft + lead.offsetWidth, title.offsetWidth * .7);
+      const box = hero.getBoundingClientRect(), text = Math.max(lead.getBoundingClientRect().right, watch.getBoundingClientRect().right) - box.left + (width - box.width) / 2;
       unit = Math.min(height * .9 / tall, width * .62 / wide, 1.35);
       if (height < 540) unit = height * 1.2 / tall;
       const left = (EYE[0] - BODY.left) * unit;
