@@ -21,9 +21,12 @@ test('both homepages offer the short accessible form and manual alternatives', a
     assert.match(form, /role="status"/);
     assert.match(form, /id="diagnostic-turnstile"/);
     assert.match(form, /type="submit" class="button" disabled/);
+    assert.match(form, /<button type="button" class="button outline email-request" hidden>/);
+    assert.doesNotMatch(form, /Resend|Turnstile\./, 'providers are explained in the privacy policy');
     const alternatives = html.slice(html.indexOf('</form>'));
     assert.match(alternatives, /mailto:contacto@rago\.pt/);
     assert.match(alternatives, /copy-email/);
+    assert.match(alternatives, /<a class="button whatsapp" href="https:\/\/wa\.me\/351962492949" target="_blank" rel="noopener noreferrer"/);
     assert.match(alternatives, /instagram\.com\/rago\.pt/);
     assert.match(alternatives, /linkedin\.com\/company\/mimo-media/);
   }

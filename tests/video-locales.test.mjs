@@ -6,19 +6,25 @@ import worker from '../_worker.js';
 const root = new URL('../', import.meta.url);
 const routes = JSON.parse(await readFile(new URL('_routes.json', root), 'utf8'));
 const urls = [
-  ['index.html', '/assets/rago-video.mp4', '/assets/video-poster.jpg', 'pt-PT'],
-  ['en/index.html', '/assets/rago-video-en.mp4', '/assets/video-poster-en.jpg', 'en-GB'],
+  ['index.html', '/assets/rago-video.mp4', '/assets/video-poster.jpg', 'pt-PT', '/assets/video-capa.jpg'],
+  ['en/index.html', '/assets/rago-video-en.mp4', '/assets/video-poster-en.jpg', 'en-GB', '/assets/video-capa-en.jpg'],
 ];
 
 test('the selected language loads its own MP4, poster and fallback links', async () => {
-  for (const [file, video, poster, lang] of urls) {
+  for (const [file, video, poster, lang, cover] of urls) {
     const html = await readFile(new URL(file, root), 'utf8');
     assert.ok(html.includes('<html lang="' + lang + '">'));
     assert.ok(html.includes('<source src="' + video + '" type="video/mp4"'));
     assert.equal(html.split('href="' + video + '"').length - 1, 2);
-    assert.ok(html.includes('poster="' + poster + '"'));
+    assert.equal(html.split('<video').length - 1, 1, 'the film appears only once');
+    assert.ok(html.includes('poster="' + cover + '"'));
+    const player = html.match(/<video[\s\S]*?>/)[0];
+    assert.doesNotMatch(player, /autoplay|muted|loop/, 'nothing plays, silently or not, before the visitor asks');
+    assert.match(player, /preload="none"/);
+    assert.match(html, /<button type="button" class="tocar"[\s\S]*?class="disco"[\s\S]*?<\/button>/);
     assert.ok(html.includes('content="https://www.rago.pt' + poster + '"'));
     assert.ok(routes.include.includes(video));
+    assert.ok((await stat(new URL(cover.slice(1), root))).size > 0);
     assert.ok((await stat(new URL(poster.slice(1), root))).size > 0);
     if (lang === 'en-GB') assert.ok(!html.includes('Portuguese audio') && !html.includes('Original film in Portuguese'));
   }

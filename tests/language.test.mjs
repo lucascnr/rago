@@ -8,29 +8,33 @@ function navigate(path, languages, initial, storageAllowed = true) {
   let preference = initial, redirected, clean;
   const links = [{dataset:{language:'pt'}},{dataset:{language:'en'}}];
   const internal = {href:'https://www.rago.pt/especialista/'};
-  const hint = {hidden:true};
-  const doc = {querySelector(selector) { return selector === ".language-hint" ? hint : null; },addEventListener(event, fn) { if (event === 'DOMContentLoaded') fn(); },querySelectorAll(selector) { return selector === '[data-language]' ? links : [internal]; }};
+  const doc = {addEventListener(event, fn) { if (event === 'DOMContentLoaded') fn(); },querySelectorAll(selector) { return selector === '[data-language]' ? links : [internal]; }};
   const context = vm.createContext({URL,location:{href:url.href,pathname:url.pathname,origin:url.origin,replace(value){redirected=value;}},navigator:{languages},localStorage:{getItem(){if(!storageAllowed) throw Error();return preference;},setItem(_,value){if(!storageAllowed)throw Error(); preference=value;}},history:{replaceState(_,x,value){clean=value;}},document:doc,window:{addEventListener(){}}});
   vm.runInContext(script,context);
-  return {redirected, preference, clean, links, internal, hint};
+  return {redirected, preference, clean, links, internal};
 }
 test('Portuguese browser remains on Portuguese site', () => assert.equal(navigate('/', ['pt-BR']).redirected,undefined));
-test('a fresh English browser sees a link without losing the Portuguese URL', () => {
+test('a fresh English browser keeps the Portuguese URL and working switch', () => {
   const x = navigate('/?utm_source=ig#contacto',['en-US']);
   assert.equal(x.redirected,undefined);
-  assert.equal(x.hint.hidden,false);
   assert.equal(x.links[1].href,'https://www.rago.pt/en/?utm_source=ig&lang=en#contacto');
   assert.equal(navigate('/especialista/', ['en-US']).redirected,undefined);
 });
-test('suggestion uses first supported language without overriding a choice', () => {
-  assert.equal(navigate('/', ['fr-FR','pt-PT','en']).hint.hidden,true);
-  assert.equal(navigate('/', ['fr-FR','en-GB','pt']).hint.hidden,false);
-  assert.equal(navigate('/', ['en-US'],'pt').hint.hidden,true);
+test('browser language preferences do not change the default page or choice', () => {
+  for (const languages of [['fr-FR','pt-PT','en'],['fr-FR','en-GB','pt'],['en-US'],['de-DE'],[]]) {
+    const x = navigate('/', languages);
+    assert.equal(x.redirected,undefined);
+    assert.equal(x.preference,undefined);
+    assert.equal(x.links[1].href,'https://www.rago.pt/en/?lang=en');
+  }
 });
-test('unsupported or missing languages never trigger an automatic redirect', () => {
-  assert.equal(navigate('/', ['de-DE']).redirected,undefined);
-  assert.equal(navigate('/', []).redirected,undefined);
-  assert.equal(navigate('/', []).hint.hidden,true);
+test('no redundant language banner remains on any localized page', async () => {
+  for (const file of ['index.html','especialista/index.html','privacidade/index.html','en/index.html','en/specialist/index.html','en/privacy/index.html']) {
+    const html = await readFile(new URL('../'+file,import.meta.url),'utf8');
+    assert.doesNotMatch(html,/language-hint|View this page in English/);
+    assert.match(html,/data-language="(?:pt|en)"/);
+  }
+  assert.doesNotMatch(script,/language-hint|browserPreference/);
 });
 test('saved Portuguese preference overrides English browser', () => assert.equal(navigate('/', ['en-US'],'pt').redirected,undefined));
 test('saved English preference overrides Portuguese browser', () => assert.equal(navigate('/especialista/', ['pt-PT'],'en').redirected,'https://www.rago.pt/en/specialist/'));

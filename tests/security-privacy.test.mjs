@@ -29,6 +29,10 @@ test('privacy pages are available in both locales, contact the controller and ar
     assert.ok(html.includes('https://www.rago.pt'+route));
     assert.ok(html.includes('https://www.rago.pt'+other));
     assert.ok(html.includes('https://www.cnpd.pt/cidadaos/participacoes/'));
+    assert.match(html, /WhatsApp/, 'every contact channel is covered by the policy');
+    const titles = [...html.matchAll(/<h2 id="(ponto-\d)">([^<]+)</g)];
+    assert.equal(titles.length, 7);
+    for (const [, id, title] of titles) assert.ok(html.includes('<li><a href="#' + id + '">' + title + '</a></li>'));
   }
   for(const [file,route] of [['index.html','/privacidade/'],['especialista/index.html','/privacidade/'],['en/index.html','/en/privacy/'],['en/specialist/index.html','/en/privacy/']]){
     const html = await readFile(new URL('../' + file, import.meta.url), 'utf8');
