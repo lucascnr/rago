@@ -38,15 +38,17 @@ test('the first diagnostic meeting is explicitly free on both homepages and spec
   }
 });
 
-test('data protection is stated in the opening scene and next to the form, linked to the policy', async () => {
-  for (const [file, text, policy] of [
-    ['index.html', 'Atentos ao RGPD: protegemos os seus dados.', '/privacidade/'],
-    ['en/index.html', 'Mindful of GDPR: we protect your data.', '/en/privacy/'],
+test('client data protection is stated in the opening and development scenes, and personal data next to the form', async () => {
+  for (const [file, opening, development, text, policy] of [
+    ['index.html', 'Atentos ao RGPD: protegemos os dados da sua empresa.', 'protegemos os dados da sua empresa, com atenção à segurança', 'Atentos ao RGPD: protegemos os seus dados.', '/privacidade/'],
+    ['en/index.html', 'Mindful of GDPR: we protect your company’s data.', 'protect your company’s data, with security', 'Mindful of GDPR: we protect your data.', '/en/privacy/'],
   ]) {
     const html = await read(file);
     const hero = html.match(/<div class="hero"[\s\S]*?<a class="explore"/)[0];
     const form = html.match(/<form id="contact-form"[\s\S]*?<\/form>/)[0];
-    assert.ok(hero.includes('<a href="' + policy + '">' + text + '</a>'), file);
+    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"'));
+    assert.ok(hero.includes('<a href="' + policy + '">' + opening + '</a>'), file);
+    assert.ok(scenes.includes(development), file);
     assert.ok(form.includes(text) && form.includes('href="' + policy + '"'), file);
   }
 });
