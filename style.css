@@ -3062,7 +3062,7 @@ html:not(.js) .tela {
   }
 }
 /* O vídeo já está à vista: sem o atalho, cabe a frase de proteção de dados sem o encolher */
-@media (max-width: 760px) and (max-height: 800px) {
+@media (max-width: 760px) and (max-height: 760px) {
   .palco .hero .watch {
     display: none;
   }
