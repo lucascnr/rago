@@ -28,6 +28,6 @@ test('both homepages offer the short accessible form and manual alternatives', a
     assert.match(alternatives, /copy-email/);
     assert.match(alternatives, /<a class="button whatsapp" href="https:\/\/wa\.me\/351962492949" target="_blank" rel="noopener noreferrer"/);
     assert.match(alternatives, /instagram\.com\/rago\.pt/);
-    assert.match(alternatives, /linkedin\.com\/company\/mimo-media/);
+    assert.match(alternatives, /linkedin\.com\/company\/rago-pt/);
   }
 });
