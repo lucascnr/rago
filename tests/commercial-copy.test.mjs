@@ -111,7 +111,7 @@ test('the living spiral is an enhancement over the still image', async () => {
   assert.match(script, /if \(!still\.matches\) image\.decode\(\)/);
   assert.match(script, /if \(!gl\) return;/);
   assert.match(script, /document\.hidden/);
-  for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=2"><\/script>/);
+  for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=3"><\/script>/);
 });
 
 test('every presentation text has its key phrases in bold, and never the whole text', async () => {
@@ -127,4 +127,10 @@ test('every presentation text has its key phrases in bold, and never the whole t
       assert.ok(bold > 0 && bold < length(text) / 2, file + ': ' + text.trim());
     }
   }
+});
+
+test('the mouse only lights the spiral and never bends it', async () => {
+  const mouse = (await read('espiral.js')).split('// Rato: só luz')[1].split('\n  }\n')[0];
+  assert.doesNotMatch(mouse, /speed|twist|finger/);
+  assert.match(mouse, /wave\(0\)/);
 });

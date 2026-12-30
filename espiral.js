@@ -1,4 +1,4 @@
-// Abertura: a luz percorre a espiral até ao centro, e o dedo ou o rato fazem-na rodar e brilhar.
+// Abertura: a luz percorre a espiral até ao centro. O rato só a ilumina; o dedo também a faz rodar.
 // A arte é a mesma imagem da página; aqui só ganha luz e movimento. Sem WebGL 2, ou com
 // movimento reduzido, fica a imagem parada no mesmo sítio.
 (() => {
@@ -18,17 +18,17 @@
   precision highp float;
   uniform sampler2D art;
   uniform vec2 view, eye, touch, foot, side;
-  uniform vec3 lamp;
-  uniform float unit, time, front, twist, flash, wave, force;
+  uniform vec4 lamp; // posição, força e lugar no braço
+  uniform float unit, time, front, twist, flash, wave, force, bend;
   out vec4 color;
   const vec2 SIZE = vec2(1672., 941.), EYE = vec2(935., 545.);
   const vec3 CYAN = vec3(.32, .87, .97);
   float bump(float x) { x = max(0., 1. - x * x * .25); x *= x; return x * x; }
-  // Aceso, frente da entrada e impulso que volta a passar, num ponto do braço.
-  vec3 shine(float along) {
+  // Aceso, frente da entrada, impulso que volta a passar e rasto do rato, num ponto do braço.
+  vec4 shine(float along) {
     along = max(along, -5.);
     float lit = smoothstep(front - .4, front + 1.8, along);
-    return vec3(lit, bump((along - front - .4) * 1.11), bump((mod(along + time * 2.4, 22.) - 11.) * .62) * lit * smoothstep(-5., -1., along));
+    return vec4(lit, bump((along - front - .4) * 1.11), bump((mod(along + time * 2.4, 22.) - 11.) * .62) * lit * smoothstep(-5., -1., along), bump((along - lamp.w) * 1.2));
   }
   void main() {
     color = vec4(0.);
@@ -39,7 +39,7 @@
       vec2 q = (at - touch) / unit;
       float far = length(q) + .001;
       ring = bump((far - wave * 900.) / 90.) * force;
-      p -= q / far * ring * 26.;
+      p -= q / far * ring * bend;
     }
     // O centro roda mais do que a orla, como uma mola.
     float turn = twist * exp(-dot(p, p) / 160000.), c = cos(turn), s = sin(turn);
@@ -54,15 +54,19 @@
     float turns = (7.6 * log(r / 60.) - angle) / 6.28318 + .5, lap = floor(turns), part = turns - lap;
     float low = angle + 6.28318 * (part < .5 ? lap - 1. : lap);
     float blend = part < .5 ? .5 + .5 * smoothstep(0., .3, part) : .5 * smoothstep(.7, 1., part);
-    vec3 beam = mix(shine(low), shine(low + 6.28318), blend);
+    vec4 beam = mix(shine(low), shine(low + 6.28318), blend);
     vec3 glass = max(texture(art, uv).rgb - vec3(.0, .022, .07), 0.) * vec3(.92, 1.04, 1.1);
     vec3 haze = max(textureLod(art, uv, 4.5).rgb - vec3(.0, .03, .09), 0.);
     float strand = min(dot(glass, vec3(.6)) + .12, 1.);
-    vec3 light = glass * beam.x;
+    // Sob o rato, a luz junta-se nos fios que lá passam e o resto baixa um pouco.
+    float reach = length(at - lamp.xy) / unit;
+    float held = lamp.z * beam.x * (bump(reach / 130.) * .75 + bump(reach / 330.) * beam.w);
+    vec3 light = glass * beam.x * (1. - .3 * lamp.z);
     light += (glass * 1.3 + CYAN * haze * .5 * strand) * beam.z;
     light += (glass * 2.6 + haze * 1.5) * beam.y;
     light += (glass * 1.6 + haze * .8) * ring;
-    light += (glass * 1.5 + haze * .35) * bump(length(at - lamp.xy) / unit / 170.) * lamp.z * beam.x;
+    // Só o vidro ganha brilho: no fundo escuro, os blocos de compressão da imagem ficariam à vista.
+    light += (glass * 1.8 * smoothstep(.08, .4, dot(glass, vec3(.33))) + haze * .45) * held;
     if (flash > 0.) light += (CYAN * bump(r / 95.) + haze * 1.1 * bump(r / 520.)) * flash;
     light *= shown;
     light = min(light, .8) + .2 * (1. - exp(-max(light - .8, 0.) * 2.5));
@@ -128,7 +132,7 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE);
     gl.enable(gl.SCISSOR_TEST);
-    const uniform = Object.fromEntries(["view", "eye", "touch", "foot", "side", "lamp", "unit", "time", "front", "twist", "flash", "wave", "force"].map((name) => [name, gl.getUniformLocation(program, name)]));
+    const uniform = Object.fromEntries(["view", "eye", "touch", "foot", "side", "lamp", "unit", "time", "front", "twist", "flash", "wave", "force", "bend"].map((name) => [name, gl.getUniformLocation(program, name)]));
     let lost = false;
     canvas.addEventListener("webglcontextlost", () => { lost = true; canvas.remove(); delete root.dataset.espiral; });
 
@@ -162,7 +166,12 @@
     // Entrada: a luz leva 1,5 s da cauda ao olho, enquanto a mola se desenrola.
     const ENTER = 1500, FAR = 25;
     let begin = 0, last = 0, twist = -2.6, speed = 0, tap = -Infinity, spot = [0, 0], finger = null, seen = true;
-    let lamp = [0, 0], glow = 0, near = 0;
+    let lamp = [0, 0], aim = lamp, glow = 0, near = 0, bend = 0;
+    // O mesmo lugar no braço que o programa gráfico calcula, para o ponto do rato.
+    function along([x, y]) {
+      const across = (x - eye[0]) / unit, down = (y - eye[1]) / unit, angle = Math.atan2(down, across);
+      return angle + 2 * Math.PI * Math.floor((7.6 * Math.log((Math.hypot(across, down) + .001) / 60) - angle) / (2 * Math.PI) + .5);
+    }
     function render(now) {
       const t = (now - begin) / ENTER, entered = Math.min(1, t), since = (now - tap) / 1000;
       gl.uniform2f(uniform.view, canvas.width, canvas.height);
@@ -170,12 +179,13 @@
       gl.uniform2f(uniform.touch, spot[0] * density, spot[1] * density);
       gl.uniform2f(uniform.foot, foot[0] * density, foot[1] * density);
       gl.uniform2f(uniform.side, side[0] * density, side[1] * density);
-      gl.uniform3f(uniform.lamp, lamp[0] * density, lamp[1] * density, glow);
+      gl.uniform4f(uniform.lamp, lamp[0] * density, lamp[1] * density, glow, along(lamp));
       gl.uniform1f(uniform.unit, unit * density);
       gl.uniform1f(uniform.time, Math.max(0, now - begin - ENTER) / 1000);
       gl.uniform1f(uniform.front, FAR - (FAR + 7) * (1 - (1 - entered) ** 1.7));
       gl.uniform1f(uniform.twist, twist);
       gl.uniform1f(uniform.flash, t < .8 || t > 3.5 ? 0 : Math.min(1, (t - .8) / .15) * Math.exp(-Math.max(0, t - .95) * 2.6) * 1.1);
+      gl.uniform1f(uniform.bend, bend);
       gl.uniform1f(uniform.wave, Math.min(9, since));
       gl.uniform1f(uniform.force, since < 1.6 ? Math.exp(-since * 2.4) * (1 - since / 1.6) : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -190,6 +200,8 @@
       last = now;
       speed += (-twist * 14 - speed * 4.4) * elapsed;
       twist += speed * elapsed;
+      const ease = 1 - Math.exp(-elapsed * 11); // a luz vem um pouco atrás do rato
+      lamp = [lamp[0] + (aim[0] - lamp[0]) * ease, lamp[1] + (aim[1] - lamp[1]) * ease];
       glow += (near - glow) * (1 - Math.exp(-elapsed * 7));
       render(now);
     }
@@ -205,25 +217,30 @@
     new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; }).observe(stage);
     requestAnimationFrame(frame);
 
-    // Quem mexe puxa a espiral. Só escuta: o scroll e as ligações continuam a ser do resto da página.
+    // Só escuta: o scroll e as ligações continuam a ser do resto da página.
     const locate = (point) => { const box = hero.getBoundingClientRect(); return [point.clientX - box.left + (art.offsetWidth - box.width) / 2, point.clientY - box.top]; };
-    const press = (point) => { finger = lamp = spot = locate(point); tap = performance.now(); };
-    function pull(point, strength) {
-      const now = locate(point);
-      if (finger) {
-        const x = finger[0] - eye[0], y = finger[1] - eye[1], reach = Math.max(60, Math.hypot(x, y));
-        speed = Math.max(-9, Math.min(9, speed - (x * (now[1] - finger[1]) - y * (now[0] - finger[0])) / reach * strength));
-      }
-      finger = lamp = now;
-    }
-    const release = () => { finger = null; near = 0; };
-    hero.addEventListener("touchstart", (event) => { press(event.touches[0]); near = 1; }, { passive: true });
-    hero.addEventListener("touchmove", (event) => { if (finger) pull(event.touches[0], .09); }, { passive: true });
-    for (const type of ["touchend", "touchcancel"]) hero.addEventListener(type, release, { passive: true });
+    const wave = (spread) => { spot = aim; tap = performance.now(); bend = spread; };
+    const shine = (point) => { aim = locate(point); if (glow < .02) lamp = aim; };
+
+    // Dedo: ilumina e puxa a espiral.
+    hero.addEventListener("touchstart", (event) => { shine(event.touches[0]); finger = aim; near = 1; wave(26); }, { passive: true });
+    hero.addEventListener("touchmove", (event) => {
+      if (!finger) return;
+      shine(event.touches[0]);
+      const x = finger[0] - eye[0], y = finger[1] - eye[1], arm = Math.max(60, Math.hypot(x, y));
+      speed = Math.max(-9, Math.min(9, speed - (x * (aim[1] - finger[1]) - y * (aim[0] - finger[0])) / arm * .09));
+      finger = aim;
+    }, { passive: true });
+    for (const type of ["touchend", "touchcancel"]) hero.addEventListener(type, () => { finger = null; near = 0; }, { passive: true });
+
+    // Rato: só luz, sem deformar. Passa por ali a caminho de outra coisa, e a forma tem de ficar quieta.
     const mouse = (action) => (event) => { if (event.pointerType === "mouse") action(event); };
-    stage.addEventListener("pointermove", mouse((event) => { pull(event, .035); near = 1; }), { passive: true });
-    stage.addEventListener("pointerdown", mouse(press), { passive: true });
-    stage.addEventListener("pointerleave", mouse(release), { passive: true });
+    stage.addEventListener("pointermove", mouse((event) => {
+      shine(event);
+      near = Math.max(0, Math.min(1, 3 - Math.hypot(aim[0] - eye[0], aim[1] - eye[1]) / unit / 230));
+    }), { passive: true });
+    stage.addEventListener("pointerdown", mouse((event) => { shine(event); if (near > 0) wave(0); }), { passive: true });
+    stage.addEventListener("pointerleave", mouse(() => { near = 0; }), { passive: true });
   }
 
   place();
