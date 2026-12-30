@@ -32,11 +32,11 @@
     <link rel="icon" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" sizes="64x64" href="/assets/favicon-64.png" />
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=32" />
-    <script src="/language.js?v=6"></script>
+    <link rel="stylesheet" href="/style.css?v=33" />
+    <script src="/language.js?v=7"></script>
     <script defer src="/site.js?v=10"></script>
-    <script defer src="/historia.js?v=8"></script>
-    <script defer src="/espiral.js?v=3"></script>
+    <script defer src="/inicio.js?v=1"></script>
+    <script defer src="/espiral.js?v=4"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -98,6 +98,11 @@
       <symbol id="g-emails" viewBox="0 0 174 84"><g fill="none" stroke="#51def8" stroke-width="2.5" stroke-linejoin="round"><rect x="2" y="8" width="66" height="46" rx="6"/><path d="m4 12 31 24 31-24"/></g><g fill="#3a5290"><rect x="84" y="12" width="88" height="8" rx="4"/><rect x="84" y="28" width="72" height="8" rx="4"/><rect x="84" y="44" width="80" height="8" rx="4"/><rect x="2" y="68" width="170" height="8" rx="4"/></g /></symbol>
       <symbol id="g-docs" viewBox="0 0 174 84"><path d="M4 6h34l18 18v54H4Z M38 6v18h18" fill="none" stroke="#9fb4ff" stroke-width="2.5" stroke-linejoin="round"/><g fill="#3a5290"><rect x="76" y="10" width="96" height="8" rx="4"/><rect x="76" y="28" width="78" height="8" rx="4"/><rect x="76" y="46" width="92" height="8" rx="4"/><rect x="76" y="64" width="52" height="8" rx="4"/></g /></symbol>
       <symbol id="g-rel" viewBox="0 0 174 84"><g fill="#3d74e8"><rect x="2" y="52" width="22" height="30" rx="3"/><rect x="32" y="36" width="22" height="46" rx="3"/><rect x="62" y="46" width="22" height="36" rx="3"/><rect x="92" y="22" width="22" height="60" rx="3"/><rect x="122" y="32" width="22" height="50" rx="3"/></g><rect x="152" y="6" width="22" height="76" rx="3" fill="#51def8"/></symbol>
+      <linearGradient id="carta" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#1f3568" /><stop offset="1" stop-color="#132246" /></linearGradient>
+      <symbol id="c-dados" viewBox="0 0 210 150"><rect x="1" y="1" width="208" height="148" rx="15" fill="url(#carta)" stroke="#36528d" stroke-width="1.5" /><text class="nome" x="18" y="33">Data</text><use href="#g-dados" x="18" y="48" width="174" height="84" /></symbol>
+      <symbol id="c-emails" viewBox="0 0 210 150"><rect x="1" y="1" width="208" height="148" rx="15" fill="url(#carta)" stroke="#36528d" stroke-width="1.5" /><text class="nome" x="18" y="33">Emails</text><use href="#g-emails" x="18" y="48" width="174" height="84" /></symbol>
+      <symbol id="c-docs" viewBox="0 0 210 150"><rect x="1" y="1" width="208" height="148" rx="15" fill="url(#carta)" stroke="#36528d" stroke-width="1.5" /><text class="nome" x="18" y="33">Documents</text><use href="#g-docs" x="18" y="48" width="174" height="84" /></symbol>
+      <symbol id="c-rel" viewBox="0 0 210 150"><rect x="1" y="1" width="208" height="148" rx="15" fill="url(#carta)" stroke="#36528d" stroke-width="1.5" /><text class="nome" x="18" y="33">Reports</text><use href="#g-rel" x="18" y="48" width="174" height="84" /></symbol>
     </svg>
     <header class="topbar">
       <nav class="shell nav" aria-label="Main navigation">
@@ -117,10 +122,8 @@
     </header>
 
     <main id="conteudo">
-      <!-- O scroll conduz este palco (historia.js). Sem JavaScript, os blocos aparecem em sequência. -->
-      <section class="viagem">
-        <span class="ancora" id="servicos"></span>
-        <div class="palco">
+      <!-- A normal page: the opening, the film and one block per service. inicio.js only adds motion. -->
+      <section class="abertura">
         <div class="hero" role="group" aria-labelledby="headline">
           <div class="shell hero-inner">
             <div class="hero-art" aria-hidden="true">
@@ -159,12 +162,10 @@
               </p>
             </div>
           </div>
-            <div class="lugar" aria-hidden="true"></div>
-            <a class="explore" href="#video" aria-label="Explore RAGO’s introduction"
-            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7" /></svg>Explore</a
-          >
           </div>
         </div>
+      </section>
+      <section class="apresentacao">
         <div class="tela" id="video">
           <video
             id="filme"
@@ -215,33 +216,10 @@
           <a href="/assets/rago-video-en.mp4">open the film directly</a>.
         </p>
         </div>
-        <div class="quadro" aria-hidden="true">
-          <svg class="fios"></svg>
-          <div class="carta eco"><b>Emails</b><svg><use href="#g-emails" /></svg></div>
-          <div class="carta eco"><b>Data</b><svg><use href="#g-dados" /></svg></div>
-          <div class="carta eco"><b>Reports</b><svg><use href="#g-rel" /></svg></div>
-          <div class="carta eco"><b>Documents</b><svg><use href="#g-docs" /></svg></div>
-          <div class="carta" data-c="dados"><b>Data</b><svg><use href="#g-dados" /></svg><div class="tempo"><i></i></div></div>
-          <div class="carta" data-c="emails"><b>Emails</b><svg><use href="#g-emails" /></svg><div class="tempo"><i></i></div></div>
-          <div class="carta" data-c="docs"><b>Documents</b><svg><use href="#g-docs" /></svg><div class="tempo"><i></i></div></div>
-          <div class="carta" data-c="rel"><b>Reports</b><svg><use href="#g-rel" /></svg><div class="tempo"><i></i></div></div>
-          <div class="peca">
-            <svg viewBox="0 0 120 120"><path d="m34 62 18 18 36-42" fill="none" stroke="#020918" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="grafico">
-            <svg viewBox="0 0 640 380">
-              <path d="M30 60H610M30 140H610M30 220H610M30 300H610" stroke="#223c62" stroke-width="1.5" />
-              <path d="M30 270H610" stroke="#9fb4ff" stroke-width="2.5" stroke-dasharray="8 9" />
-              <text x="36" y="256">Target</text>
-              <text class="custos" x="36" y="42">Costs</text>
-              <path class="area" d="M36 62C140 66 170 112 240 150S390 176 450 232 540 284 590 286V350H36Z" fill="#51def8" />
-              <path class="curva" pathLength="1" d="M36 62C140 66 170 112 240 150S390 176 450 232 540 284 590 286" fill="none" stroke="#51def8" stroke-width="7" stroke-linecap="round" />
-              <g class="fim"><circle cx="501" cy="270" r="22" fill="#51def8" /><path d="m491 270 7 7 13-14" fill="none" stroke="#020918" stroke-width="4" /></g>
-            </svg>
-          </div>
-        </div>
-        <div class="cena">
-          <div class="shell">
+      </section>
+      <section class="servicos" id="servicos">
+        <div class="shell">
+          <div class="servico">
             <div class="fala">
               <p class="eyebrow">What we do</p>
             <h2 class="pergunta">There are thousands of AI tools. <span>Which ones make sense for your business?</span></h2>
@@ -252,10 +230,14 @@
               >Let’s find out <svg aria-hidden="true"><use href="#arrow" /></svg
             ></a>
             </div>
+            <svg class="ilustra" viewBox="0 0 640 400" aria-hidden="true">
+              <g class="tenue"><path class="fio" d="M150 115Q310 20 470 100" /><path class="fio pulso" pathLength="100" d="M150 115Q310 20 470 100" /><path class="fio" d="M150 115Q230 260 500 290" /><path class="fio pulso" pathLength="100" d="M150 115Q230 260 500 290" /><path class="fio" d="M175 295Q340 390 500 290" /><path class="fio pulso" pathLength="100" d="M175 295Q340 390 500 290" /><path class="fio" d="M470 100Q600 190 500 290" /><path class="fio pulso" pathLength="100" d="M470 100Q600 190 500 290" /></g>
+              <g transform="translate(150 112) rotate(-8)"><use class="peca p1" href="#c-dados" x="-105" y="-75" width="210" height="150" /></g>
+              <g transform="translate(470 98) rotate(7)"><use class="peca p2" href="#c-emails" x="-105" y="-75" width="210" height="150" /></g>
+              <g transform="translate(498 292) rotate(-6)"><use class="peca p3" href="#c-docs" x="-105" y="-75" width="210" height="150" /></g>
+              <g transform="translate(178 298) rotate(5)"><use class="peca p4" href="#c-rel" x="-105" y="-75" width="210" height="150" /></g></svg>
           </div>
-        </div>
-        <div class="cena">
-          <div class="shell">
+          <div class="servico">
             <div class="fala">
               <p class="label">Discovery</p>
               <h3>Opportunities and priorities</h3>
@@ -263,10 +245,13 @@
                 We identify <strong>where time and resources are being spent</strong>, assess the scope for improvement and set investment priorities.
               </p>
             </div>
+            <svg class="ilustra" viewBox="0 0 640 400" aria-hidden="true">
+              <g transform="translate(175 88)"><use class="peca p1" href="#c-dados" x="-105" y="-75" width="210" height="150" /></g><rect class="calha" x="70" y="176" width="210" height="10" rx="5" /><rect class="nivel" x="70" y="176" width="117.6" height="10" rx="5" />
+              <g transform="translate(465 88)"><use class="peca p2" href="#c-emails" x="-105" y="-75" width="210" height="150" /></g><rect class="calha" x="360" y="176" width="210" height="10" rx="5" /><rect class="nivel" x="360" y="176" width="151.2" height="10" rx="5" />
+              <g transform="translate(175 288)"><use class="peca p3" href="#c-rel" x="-105" y="-75" width="210" height="150" /></g><rect class="calha" x="70" y="376" width="210" height="10" rx="5" /><rect class="nivel cheio" x="70" y="376" width="210" height="10" rx="5" />
+              <g transform="translate(465 288)"><use class="peca p4" href="#c-docs" x="-105" y="-75" width="210" height="150" /></g><rect class="calha" x="360" y="376" width="210" height="10" rx="5" /><rect class="nivel" x="360" y="376" width="71.4" height="10" rx="5" /></svg>
           </div>
-        </div>
-        <div class="cena">
-          <div class="shell">
+          <div class="servico">
             <div class="fala">
               <p class="label">Automation</p>
               <h3>Processes and integrations</h3>
@@ -274,10 +259,14 @@
                 We integrate tools and automate processes to <strong>reduce manual work, errors and the time</strong> needed to complete tasks.
               </p>
             </div>
+            <svg class="ilustra" viewBox="0 0 640 400" aria-hidden="true">
+              <path class="fio" d="M100 92Q170 200 326 200" /><path class="fio pulso" pathLength="100" d="M100 92Q170 200 326 200" /><path class="fio" d="M100 308Q170 200 326 200" /><path class="fio pulso" pathLength="100" d="M100 308Q170 200 326 200" /><path class="fio" d="M326 200H548" /><path class="fio pulso" pathLength="100" d="M326 200H548" />
+              <g transform="translate(100 92)"><use class="peca p1" href="#c-emails" x="-90.3" y="-64.5" width="180.6" height="129" /></g>
+              <g transform="translate(100 308)"><use class="peca p2" href="#c-docs" x="-90.3" y="-64.5" width="180.6" height="129" /></g>
+              <g transform="translate(326 200)"><use class="peca p3" href="#c-dados" x="-90.3" y="-64.5" width="180.6" height="129" /></g>
+              <g transform="translate(548 200)"><use class="peca p4" href="#c-rel" x="-90.3" y="-64.5" width="180.6" height="129" /></g></svg>
           </div>
-        </div>
-        <div class="cena">
-          <div class="shell">
+          <div class="servico">
             <div class="fala">
               <p class="label">Development</p>
               <h3>Tailored AI solutions</h3>
@@ -285,10 +274,15 @@
                 We develop tailored solutions when existing tools are not enough. We <strong>integrate AI into your business systems</strong> and <strong>protect your company’s data</strong>, with security and maintenance in mind.
               </p>
             </div>
+            <svg class="ilustra" viewBox="0 0 640 400" aria-hidden="true">
+              <path class="fio" d="M95 78L320 200" /><path class="fio pulso" pathLength="100" d="M95 78L320 200" /><path class="fio" d="M545 78L320 200" /><path class="fio pulso" pathLength="100" d="M545 78L320 200" /><path class="fio" d="M95 322L320 200" /><path class="fio pulso" pathLength="100" d="M95 322L320 200" /><path class="fio" d="M545 322L320 200" /><path class="fio pulso" pathLength="100" d="M545 322L320 200" />
+              <g transform="translate(95 78)"><use class="peca p1" href="#c-dados" x="-90.3" y="-64.5" width="180.6" height="129" /></g>
+              <g transform="translate(545 78)"><use class="peca p2" href="#c-emails" x="-90.3" y="-64.5" width="180.6" height="129" /></g>
+              <g transform="translate(95 322)"><use class="peca p3" href="#c-rel" x="-90.3" y="-64.5" width="180.6" height="129" /></g>
+              <g transform="translate(545 322)"><use class="peca p4" href="#c-docs" x="-90.3" y="-64.5" width="180.6" height="129" /></g>
+              <g class="centro"><rect x="238" y="118" width="164" height="164" rx="34" /><path d="m282 202 26 26 52-60" /></g></svg>
           </div>
-        </div>
-        <div class="cena">
-          <div class="shell">
+          <div class="servico">
             <div class="fala">
               <p class="label">Optimisation</p>
               <h3>Validation and continuous improvement</h3>
@@ -296,23 +290,15 @@
                 We assess results against agreed objectives, measuring <strong>time, quality and costs</strong> while retaining <strong>human oversight</strong> whenever needed.
               </p>
             </div>
+            <svg class="ilustra" viewBox="0 0 640 400" aria-hidden="true">
+              <rect class="moldura" x="1" y="1" width="638" height="398" rx="24" />
+              <path class="grelha" d="M34 78H606M34 156H606M34 234H606M34 312H606" />
+              <path class="alvo" d="M34 284H606" />
+              <text x="40" y="270">Target</text><text class="custos" x="40" y="58">Costs</text>
+              <path class="area" d="M40 80C144 84 174 130 244 168S394 194 454 248 544 298 600 300V366H40Z" />
+              <path class="curva" pathLength="1" d="M40 80C144 84 174 130 244 168S394 194 454 248 544 298 600 300" />
+              <g class="fim"><circle cx="507" cy="284" r="22" /><path d="m497 284 7 7 13-14" /></g></svg>
           </div>
-        </div>
-        <nav class="guia" aria-label="Sections">
-          <div class="shell">
-          <ol>
-            <li><a href="#servicos" data-ir="1" aria-label="1 / 6"></a></li>
-            <li><a href="#servicos" data-ir="2" aria-label="2 / 6"></a></li>
-            <li><a href="#servicos" data-ir="3" aria-label="3 / 6"></a></li>
-            <li><a href="#servicos" data-ir="4" aria-label="4 / 6"></a></li>
-            <li><a href="#servicos" data-ir="5" aria-label="5 / 6"></a></li>
-            <li><a href="#servicos" data-ir="6" aria-label="6 / 6"></a></li>
-          </ol>
-          <button type="button" class="dica" hidden>Keep scrolling<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg></button>
-          <a class="proxima" href="#ferramentas" data-cenas="the video|what we do|discovery|automation|development|optimisation|how we choose"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg><span>Scroll down for <b>the video</b></span></a>
-          <a class="saltar" href="#ferramentas" aria-label="Skip introduction">Skip<span> introduction</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg></a>
-          </div>
-        </nav>
         </div>
       </section>
 

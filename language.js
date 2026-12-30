@@ -1,8 +1,8 @@
-/* Mark JavaScript before the first paint. If the homepage story does not start,
-   its content goes back to the plain, sequential layout. */
+/* Mark JavaScript before the first paint. If the homepage script does not start,
+   everything that waits for it to appear is shown at once. */
 document.documentElement?.classList.add("js");
 window.addEventListener("load", () => {
-  if (document.querySelector(".viagem") && !document.documentElement.dataset.historia) document.documentElement.classList.remove("js");
+  if (document.querySelector(".abertura") && !document.documentElement.dataset.inicio) document.documentElement.classList.remove("js");
 });
 
 /* Language changes follow an explicit or saved visitor choice. */
@@ -16,8 +16,7 @@ window.addEventListener("load", () => {
     const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const bar = document.querySelector(".topbar")?.getBoundingClientRect().height || 0;
     // Use corresponding section starts, so translated text of different lengths
-    // does not move the reader into the wrong section. The sticky story is one
-    // section: its relative progress corresponds to the same animated scene.
+    // does not move the reader into the wrong section.
     const starts = Array.from(document.querySelectorAll(scrollMarkers), element =>
       Math.max(0, element.getBoundingClientRect().top + window.scrollY - bar));
     return { max, starts };

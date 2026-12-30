@@ -254,7 +254,7 @@ figcaption {
   width: clamp(7.7rem, 10vw, 9.25rem);
 }
 .topbar {
-  background: rgb(2 9 24 / 97%); /* sem desfoque: obrigava a recalcular a barra a cada fotograma da espiral */
+  background: var(--night); /* opaca e sem desfoque: obrigava a recalcular a barra a cada fotograma da espiral */
   position: sticky;
   top: 0;
   z-index: 20;
@@ -364,26 +364,6 @@ figcaption {
 }
 .duration svg {
   stroke-width: 1.6;
-}
-.explore {
-  position: absolute;
-  bottom: 1.4rem;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  font-size: 0.86rem;
-  color: #c0d0e3;
-}
-.explore svg {
-  color: var(--cyan);
-  width: 1.2rem;
-  height: 1.2rem;
-}
-.explore:hover {
-  color: white;
 }
 
 /* Filme */
@@ -912,9 +892,6 @@ textarea {
     font-size: 0.84rem;
     margin-top: 1.1rem;
     gap: 0.45rem;
-  }
-  .explore {
-    display: none;
   }
   .film-info {
     gap: 0 1rem;
@@ -1699,64 +1676,42 @@ html[lang^="en"] .film-info {
   font-size: 1rem;
 }
 
-/* ===== Palco fixo: o scroll conduz ===== */
-.viagem {
-  --passo: 55svh;
+/* ===== Página inicial ===== */
+/* A abertura ocupa quase o ecrã todo. O que falta é o topo do vídeo, à espreita: mostra
+   que a página continua sem precisar de setas nem de avisos. */
+.abertura {
+  --espreita: 6rem;
+  display: grid;
+  min-height: min(100svh - var(--bar) - var(--espreita), 62rem);
+  background: radial-gradient(ellipse at 72% 55%, #0d2a4d, transparent 62%);
+}
+.abertura .hero {
   position: relative;
-  height: calc(6 * var(--passo) + 100svh);
-  background: var(--night);
+  display: grid;
 }
-.ancora {
-  position: absolute;
-  top: calc(2 * var(--passo));
-  left: 0;
-  width: 1px;
-  height: 1px;
-  scroll-margin-top: calc(-1 * var(--bar));
-}
-.palco {
-  position: sticky;
-  top: var(--bar);
-  height: calc(100svh - var(--bar));
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 72% 55%, #0d2a4d, transparent 62%), var(--night);
-}
-.palco .hero {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: visible;
-}
-.palco .hero-inner {
-  height: 100%;
+.abertura .hero-inner {
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   gap: clamp(1.5rem, 3vw, 3rem);
   align-items: center;
-  padding-block: 1rem 3.5rem;
+  padding-block: 1.5rem 2.5rem;
 }
-.palco .hero-copy {
+.abertura .hero-copy {
   width: auto;
   position: relative;
   z-index: 1;
 }
-.palco .hero-copy h1 {
+.abertura .hero-copy h1 {
   font-size: clamp(2.7rem, 4.75vw, 4.7rem);
 }
-.palco .hero-copy .lead {
+.abertura .hero-copy .lead {
   max-width: 23.5em;
 }
-.palco .hero-copy > * {
+.abertura .hero-copy > * {
   animation: none;
 }
-.lugar {
-  aspect-ratio: 16/10.6;
-  width: 100%;
-}
-.palco .hero-art {
+.abertura .hero-art {
   left: auto;
   right: -15rem;
   top: 48%;
@@ -1766,33 +1721,35 @@ html[lang^="en"] .film-info {
   transform-origin: 56% 50%;
   will-change: transform, opacity;
 }
-.palco .hero-art img {
+.abertura .hero-art img {
   animation: none;
   mask-image:
     linear-gradient(to right, transparent 22%, black 42%),
     linear-gradient(to bottom, transparent, black 10% 88%, transparent);
   mask-composite: intersect;
 }
-.palco .explore {
-  bottom: 0.9rem;
-}
 
-/* O vídeo é um só. Cresce, e depois é dele que saem os cartões */
+/* Vídeo: cabe inteiro no ecrã, com a faixa do título por baixo da imagem */
+.apresentacao {
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+}
 .tela {
   --faixa: 4.1rem;
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  top: 0;
+  position: relative;
+  width: min(89%, 76rem, (100svh - var(--bar) - 9rem) * 1.7778);
+  margin-inline: auto;
+  padding-bottom: var(--faixa);
   overflow: hidden;
   border-radius: 1.3rem;
   background: #080f23;
   border: 1px solid #3f5f86;
   box-shadow: 0 24px 80px #010613cc;
-  will-change: left, top, width, height;
 }
-.js .tela {
-  visibility: hidden;
+/* Guarda a altura da imagem: a caixa é a mesma com a capa e com o filme a tocar */
+.tela::before {
+  content: "";
+  display: block;
+  aspect-ratio: 16/9;
 }
 .tela video {
   position: absolute;
@@ -1875,328 +1832,239 @@ html[lang^="en"] .film-info {
   letter-spacing: 0;
   font-size: 1.05rem;
 }
-.palco .film-info {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  translate: -50% 0;
-  bottom: 2.2rem;
-  padding: 0;
-  align-items: center;
-  opacity: 0;
-  visibility: hidden;
-}
-.palco .transcript {
-  position: relative;
-}
-.palco .transcript[open]::details-content {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  box-sizing: border-box; /* a regra geral não chega a este pseudo-elemento */
-  width: min(88vw, 43rem);
-  max-height: 55svh;
-  overflow: auto;
-  padding: 0 1.4rem 1.3rem;
-  border: 1px solid #365173;
-  border-radius: 1rem;
-  background: #0a172e;
-}
-.palco .video-error {
-  margin: 0;
+
+.apresentacao .film-info {
+  width: min(89%, 76rem);
 }
 
-/* Serviços, dentro do palco */
-.cena {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
+/* Serviços: um bloco por serviço, texto de um lado e ilustração do outro */
+.servicos {
+  padding-block: clamp(1rem, 3vw, 3rem) clamp(3.5rem, 7vw, 7rem);
+  overflow: clip;
+  isolation: isolate;
 }
-.cena > .shell {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding-bottom: 2.5rem;
-}
-.cena .fala {
-  width: 39%;
-  pointer-events: auto;
-}
-.cena h2 {
-  font-size: clamp(2.35rem, 3.9vw, 3.9rem);
-  animation: none !important;
-}
-/* A pergunta é mais comprida do que os outros títulos */
-.cena .pergunta {
-  font-size: clamp(1.9rem, 2.9vw, 3rem);
-  line-height: 1.14;
-}
-.cena h3 {
-  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.05em;
-}
-.cena :is(h2, h3) + p {
-  margin-top: 1.3rem;
-  max-width: 30em;
-  font-size: clamp(1.08rem, 1.35vw, 1.25rem);
-  line-height: 1.55;
-  color: #c6d6e9;
-}
-/* Quem só passa os olhos lê o essencial nos trechos a negrito */
-.palco .hero .lead strong,
-.cena .fala p strong {
-  font-weight: 700;
-  color: var(--text);
-}
-.cena .label {
-  margin-bottom: 1.1rem;
-  font-size: 0.85rem;
-}
-.cena .link {
-  margin-top: 1.4rem;
-}
-.quadro {
-  position: absolute;
-  z-index: 1;
-  left: 47%;
-  right: max(5%, calc(50% - 41.5rem));
-  top: 2rem;
-  bottom: 3.6rem;
-}
-.quadro > .fios {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.carta {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 210px;
-  height: 150px;
-  margin: -75px 0 0 -105px;
-  padding: 14px 18px;
-  border-radius: 15px;
-  background: linear-gradient(155deg, #1f3568, #132246);
-  border: 1.5px solid
-    color-mix(in srgb, #51def8 calc(var(--luz, 0) * 100%), #304a82);
-  box-shadow: 0 18px 44px #01071580;
-  will-change: transform, opacity;
-  color: #f4f9ff;
-}
-.carta b {
-  display: block;
-  font: 650 18px/1.2 var(--title);
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-}
-.carta svg {
-  display: block;
-  width: 100%;
-  height: 84px;
-}
-.carta.eco {
-  opacity: 0;
-  box-shadow: none;
-}
-.carta .tempo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 16px);
-  height: 10px;
-  border-radius: 10px;
-  background: #1b3155;
-  opacity: 0;
-}
-.carta .tempo i {
-  display: block;
-  height: 100%;
-  border-radius: 10px;
-  background: #3d74e8;
-  transform-origin: left;
-}
-.carta[data-c="dados"] .tempo i {
-  width: 56%;
-}
-.carta[data-c="emails"] .tempo i {
-  width: 72%;
-}
-.carta[data-c="docs"] .tempo i {
-  width: 34%;
-}
-.carta[data-c="rel"] .tempo i {
-  background: var(--cyan);
-}
-.peca {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 190px;
-  height: 190px;
-  margin: -95px 0 0 -95px;
-  border-radius: 38px;
-  background: var(--cyan);
-  box-shadow: 0 0 90px #51def880;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.peca svg {
-  display: block;
-  width: 62%;
-  margin: 19%;
-}
-.grafico {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  padding: 1.2rem 1.4rem;
-  border: 1.5px solid #51def8;
-  border-radius: 1.4rem;
-  background: linear-gradient(155deg, #16305c, #0c1b38);
-  box-shadow: 0 18px 70px #1698c840;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.grafico svg {
-  display: block;
-  width: 100%;
-}
-.grafico text {
-  font-size: 27px;
-  font-weight: 600;
-  fill: #c9d6ff;
-}
-.grafico .custos {
-  fill: var(--cyan);
-}
-.curva {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.guia {
-  position: absolute;
-  z-index: 6;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-}
-.guia .shell {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 1.2rem;
-}
-.guia ol {
-  flex: 1;
-  list-style: none;
+.servico {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.5rem;
-}
-.proxima {
-  display: none;
-}
-.guia .saltar {
-  display: flex;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 7vw, 7rem);
   align-items: center;
-  min-height: 2.2rem;
-  font-size: 0.86rem;
-  white-space: pre;
-  color: #c0d0e3;
-  pointer-events: auto;
-}
-.guia .saltar:hover {
-  color: white;
-}
-.guia .saltar svg {
-  margin-left: 0.45rem;
-  width: 1rem;
-  height: 1rem;
-  color: var(--cyan);
-}
-/* Computador: aviso para quem ficou parado */
-.dica,
-.explore.chama {
-  padding: 0.5rem 1.1rem;
-  border: 1px solid #51def8a6;
-  border-radius: 2rem;
-  background: #0a1a33;
-  color: white;
-}
-.dica {
-  position: absolute;
-  right: 0;
-  bottom: 2.6rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  font: inherit;
-  font-size: 0.95rem;
-  cursor: pointer;
-  pointer-events: auto;
-  animation: surgir 0.4s both;
-}
-.dica svg {
-  width: 1.2rem;
-  height: 1.2rem;
-  color: var(--cyan);
-}
-.services-link.chama {
+  padding-block: clamp(2.5rem, 5.5vw, 5.5rem);
   position: relative;
 }
-.services-link.chama::before {
+/* Luz por trás da ilustração, a toda a largura para não se ver onde acaba */
+.servico::before {
   content: "";
   position: absolute;
-  inset: 0.1rem -1rem;
-  border: 1px solid #51def8a6;
-  border-radius: 2rem;
-  pointer-events: none;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: radial-gradient(38% 50% at 70% 50%, #0f335c, transparent);
 }
-.dica svg,
-.explore.chama svg {
-  animation: descer 1.4s ease-in-out infinite;
+/* A pergunta é mais comprida do que os outros títulos */
+.servico h2 {
+  font-size: clamp(2rem, 3.2vw, 3.3rem);
+  line-height: 1.14;
+}
+.servico h3 {
+  font-size: clamp(1.8rem, 2.9vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+.servico :is(h2, h3) + p {
+  margin-top: 1.2rem;
+  max-width: 32em;
+  font-size: clamp(1.08rem, 1.3vw, 1.22rem);
+  line-height: 1.58;
+  color: #c6d6e9;
+}
+.servico .label {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+.servico .link {
+  margin-top: 1.4rem;
+}
+
+/* Ilustrações. Montam-se uma vez, quando entram no ecrã (inicio.js), e só os impulsos
+   de luz continuam, enquanto estão à vista. Sem script, aparecem já montadas. */
+.ilustra {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ilustra text {
+  font: 600 25px var(--title);
+  fill: #c9d6ff;
+}
+.nome {
+  font: 650 19px var(--title);
+  letter-spacing: -0.02em;
+  fill: #f4f9ff;
+}
+.peca {
+  filter: drop-shadow(0 14px 18px #01071566);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fio {
+  fill: none;
+  stroke: #2f78b0;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tenue .fio {
+  stroke: #3f5fa8;
+  stroke-width: 2;
+}
+.fio.pulso {
+  stroke: var(--cyan);
+  stroke-width: 7;
+  stroke-dasharray: 0 101;
+}
+.calha {
+  fill: #1b3155;
+}
+.nivel {
+  fill: #3d74e8;
+  transform-box: fill-box;
+  transform-origin: left;
+}
+.nivel.cheio {
+  fill: var(--cyan);
+}
+.centro {
+  filter: drop-shadow(0 0 34px #51def880);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.centro rect {
+  fill: var(--cyan);
+}
+.centro path {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.moldura {
+  fill: url(#carta);
+  stroke: #51def8;
+  stroke-width: 1.5;
+}
+.grelha {
+  stroke: #2a4570;
+  stroke-width: 1.5;
+}
+.alvo {
+  stroke: #9fb4ff;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 9;
+}
+.ilustra .custos {
+  fill: var(--cyan);
+}
+.area {
+  fill: var(--cyan);
+  opacity: 0.13;
+}
+.curva {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.fim circle {
+  fill: var(--cyan);
+}
+.fim path {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peca,
+  .centro,
+  .nivel,
+  .curva,
+  .area,
+  .fim,
+  .fio {
+    transition:
+      transform 1s var(--ease),
+      opacity 0.6s,
+      stroke-dashoffset 1.6s 0.2s ease-in-out;
+  }
+  .p2 {
+    transition-delay: 0.1s;
+  }
+  .p3 {
+    transition-delay: 0.2s;
+  }
+  .p4 {
+    transition-delay: 0.3s;
+  }
+  .nivel {
+    transition: transform 1.1s 0.6s var(--ease);
+  }
+  .centro {
+    transition-delay: 0.35s;
+  }
+  .area,
+  .fim {
+    transition-delay: 1.5s;
+  }
+  .js .ilustra:not(.vista) :is(.peca, .centro, .fim, .area, .fio) {
+    opacity: 0;
+  }
+  .js .ilustra:not(.vista) .p1 {
+    transform: translate(-50px, 60px) rotate(-16deg) scale(0.8);
+  }
+  .js .ilustra:not(.vista) .p2 {
+    transform: translate(60px, 40px) rotate(14deg) scale(0.8);
+  }
+  .js .ilustra:not(.vista) .p3 {
+    transform: translate(-30px, 80px) rotate(12deg) scale(0.8);
+  }
+  .js .ilustra:not(.vista) .p4 {
+    transform: translate(50px, 70px) rotate(-12deg) scale(0.8);
+  }
+  .js .ilustra:not(.vista) .centro {
+    transform: rotate(-50deg) scale(0.4);
+  }
+  .js .ilustra:not(.vista) .nivel {
+    transform: scaleX(0);
+  }
+  .js .ilustra:not(.vista) .curva {
+    stroke-dashoffset: 1;
+  }
+  .viva .fio.pulso {
+    animation: correr 2.8s 0.9s linear infinite;
+  }
+  .viva .pulso:nth-of-type(4n) {
+    animation-delay: 1.7s;
+  }
+}
+@keyframes correr {
+  from {
+    stroke-dasharray: 5 101;
+    stroke-dashoffset: 5;
+  }
+  to {
+    stroke-dasharray: 5 101;
+    stroke-dashoffset: -101;
+  }
+}
+/* Quem só passa os olhos lê o essencial nos trechos a negrito */
+.servico .fala p strong,
+.abertura .hero .lead strong {
+  font-weight: 700;
+  color: var(--text);
 }
 @keyframes surgir {
   from {
     opacity: 0;
   }
-}
-@keyframes descer {
-  50% {
-    transform: translateY(0.3rem);
-  }
-}
-.guia li a {
-  display: block;
-  height: 1.6rem;
-  position: relative;
-  pointer-events: auto;
-}
-.guia li a::before,
-.guia li a::after {
-  content: "";
-  position: absolute;
-  bottom: 0.55rem;
-  left: 0;
-  right: 0;
-  height: 3px;
-  border-radius: 3px;
-  background: #243d5f;
-}
-.guia li a::after {
-  background: var(--cyan);
-  transform-origin: left;
-  transform: scaleX(var(--f, 0));
 }
 
 /* Equipa: o layout original, com fotografias pequenas */
@@ -2242,34 +2110,6 @@ html[lang^="en"] .film-info {
 }
 
 /* Sem JavaScript, tudo fica como página normal */
-html:not(.js) .viagem {
-  height: auto;
-}
-html:not(.js) .palco {
-  position: static;
-  height: auto;
-  overflow: clip;
-}
-html:not(.js) :is(.palco .hero, .cena, .palco .film-info) {
-  position: relative;
-  inset: auto;
-  left: auto;
-  translate: none;
-  opacity: 1;
-  visibility: visible;
-}
-html:not(.js) .cena > .shell {
-  padding-block: 3rem;
-}
-html:not(.js) :is(.quadro, .guia, .lugar) {
-  display: none;
-}
-html:not(.js) .tela {
-  position: relative;
-  width: 88%;
-  aspect-ratio: 16/9;
-  margin: auto;
-}
 
 /* O contacto é a ação principal em todo o percurso */
 .nav-actions > .button {
@@ -2279,21 +2119,21 @@ html:not(.js) .tela {
   font-weight: 700;
   white-space: nowrap;
 }
-.palco .hero-actions .button {
+.abertura .hero-actions .button {
   min-height: 4.1rem;
   padding: 1.1rem 2rem;
   font-size: 1.2rem;
   font-weight: 700;
   box-shadow: 0 10px 44px #51def84d;
 }
-.palco .hero-notes {
+.abertura .hero-notes {
   display: contents;
 }
-.palco .hero .duration {
+.abertura .hero .duration {
   font-size: 1rem;
   color: #d5e3f2;
 }
-.palco .hero .duration.protecao {
+.abertura .hero .duration.protecao {
   align-items: flex-start;
   margin-top: 0.4rem;
 }
@@ -2308,7 +2148,7 @@ html:not(.js) .tela {
 .protecao a:hover {
   text-decoration-color: currentColor;
 }
-.palco .film-info .button {
+.film-info .button {
   min-height: 2.9rem;
   padding: 0.6rem 1.3rem;
 }
@@ -2877,18 +2717,6 @@ html:not(.js) .tela {
     align-self: center;
   }
 }
-@media (min-width: 1500px) {
-  .palco .hero-art img {
-    mask-image:
-      linear-gradient(to right, transparent 22%, black 42% 84%, transparent),
-      linear-gradient(to bottom, transparent, black 10% 88%, transparent);
-  }
-  .palco .hero-art {
-    width: 92rem;
-    right: -20rem;
-  }
-}
-
 @media (max-width: 900px) {
   .duas,
   .duas.iguais,
@@ -2917,16 +2745,7 @@ html:not(.js) .tela {
   }
 }
 @media (max-width: 760px) {
-  .viagem {
-    --passo: 51svh;
-  }
-  .guia .shell {
-    gap: 0.8rem;
-  }
-  .guia .saltar span {
-    display: none;
-  }
-  .palco .hero-inner {
+  .abertura .hero-inner {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -2934,21 +2753,13 @@ html:not(.js) .tela {
     gap: 0;
     padding: 0.6rem 0 2.2rem;
   }
-  .palco .hero-copy {
+  .abertura .hero-copy {
     flex: none;
   }
-  .palco .hero-copy h1 {
+  .abertura .hero-copy h1 {
     font-size: clamp(2.2rem, 11.3vw, 3.4rem);
   }
-  .lugar {
-    aspect-ratio: auto;
-    height: calc(89vw * 0.5625 + 3.5rem);
-    width: 100%;
-    min-height: 8.5rem;
-    margin: 1.3rem 0 0;
-    flex: 0 1 auto;
-  }
-  .palco .hero-art {
+  .abertura .hero-art {
     position: absolute;
     right: -32vw;
     top: 86%;
@@ -2957,12 +2768,12 @@ html:not(.js) .tela {
     margin: 0;
     opacity: 0.8;
   }
-  .palco .hero .lead {
+  .abertura .hero .lead {
     margin-top: 0.8rem;
     font-size: 1.04rem;
     line-height: 1.45;
   }
-  .palco .hero .hero-actions {
+  .abertura .hero .hero-actions {
     margin-top: 1.1rem;
   }
   .tela {
@@ -2978,56 +2789,14 @@ html:not(.js) .tela {
   .tela {
     border-radius: 1rem;
   }
-  .palco .film-info {
-    gap: 0 1rem;
-  }
-  .cena > .shell {
-    align-items: flex-end;
-    padding-bottom: 2.6rem;
-  }
-  .cena .fala {
-    width: 100%;
-    min-height: 16.5rem;
-  }
-  .cena h2,
-  .cena h3 {
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
-  }
-  .cena .pergunta {
-    font-size: clamp(1.25rem, 6.2vw, 1.8rem);
-  }
-  .cena :is(h2, h3) + p {
-    font-size: 1.03rem;
-    line-height: 1.48;
-    margin-top: 0.8rem;
-  }
-  .cena .eyebrow,
-  .cena .label {
-    margin-bottom: 0.7rem;
-  }
-  .cena .link {
-    margin-top: 0.5rem;
-  }
-  .quadro {
-    left: 5.5%;
-    right: 5.5%;
-    top: 0.8rem;
-    bottom: calc(20rem + var(--sobe, 0rem));
-  }
-  .peca {
-    width: 120px;
-    height: 120px;
-    margin: -60px 0 0 -60px;
-    border-radius: 26px;
-  }
-  .palco .hero-actions .button {
+  .abertura .hero-actions .button {
     min-height: 3.6rem;
     padding: 0.9rem 1.35rem;
     font-size: 1.08rem;
   }
   /* Keep the meeting details and privacy link readable over the bright spiral.
      The backing adds no layout height to the small sticky hero. */
-  .palco .hero .duration {
+  .abertura .hero .duration {
     font-size: 0.93rem;
     margin-top: 0.8rem;
     color: #f8fbff;
@@ -3036,7 +2805,7 @@ html:not(.js) .tela {
     border-radius: 0.25rem;
     box-shadow: 0 0 0 0.28rem #0a172e;
   }
-  .palco .hero .duration.protecao a {
+  .abertura .hero .duration.protecao a {
     text-decoration-color: #b7c8de;
   }
   .expert-title {
@@ -3085,148 +2854,31 @@ html:not(.js) .tela {
 /* Telemóvel ao alto: as barras ficam na orla de um painel que espreita por baixo.
    Diz o que vem a seguir e, por ser a única seta, para que lado se vai. */
 @media (max-width: 760px) and (orientation: portrait) {
-  .palco {
-    --rodape: 4.1rem;
-    --sobe: 1.9rem; /* o que o rodapé tira às cenas */
-  }
-  .guia {
-    height: var(--rodape);
-    background: #10264a;
-    border-top: 1px solid #3f5f86;
-    border-radius: 1.3rem 1.3rem 0 0;
-    box-shadow: 0 -4px 16px #01061380;
-    pointer-events: auto;
-  }
-  .guia .shell {
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 0.8rem;
-  }
-  .guia ol {
-    flex: 1 0 100%;
-    gap: 0.35rem;
-  }
-  .guia li a {
-    height: 1.25rem;
-  }
-  .guia li a::before,
-  .guia li a::after {
-    bottom: 0.35rem;
-    background: #3f5f86;
-  }
-  .guia li a::after {
-    background: var(--cyan);
-  }
-  .guia .proxima {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 2.75rem;
-    font-size: 0.95rem;
-    color: #d5e3f2;
-    white-space: nowrap;
-  }
-  .proxima b {
-    font-weight: 700;
-    color: white;
-  }
-  .proxima svg {
-    flex: none;
-    width: 1.35rem;
-    height: 1.35rem;
-    color: var(--cyan);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    animation: descer 1.1s ease-in-out 4;
-  }
-  .guia .saltar {
-    min-height: 2.75rem;
-  }
-  .guia .saltar svg,
-  .guia .dica {
-    display: none;
-  }
-  .palco .hero-inner {
+  .abertura .hero-inner {
     padding-bottom: var(--rodape);
-  }
-  .palco .film-info {
-    bottom: var(--rodape);
-  }
-  .cena > .shell {
-    padding-bottom: calc(var(--rodape) + 0.4rem);
-  }
-}
-@media (max-width: 760px) and (max-height: 600px) and (orientation: portrait) {
-  .palco {
-    --rodape: 3.2rem;
-    --sobe: 1rem;
-  }
-  .guia li a {
-    height: 1rem;
-  }
-  .guia .proxima,
-  .guia .saltar {
-    min-height: 2.15rem;
-  }
-}
-@media (max-width: 374px) and (orientation: portrait) {
-  .guia .shell {
-    column-gap: 0.4rem;
-  }
-  .guia .proxima,
-  .guia .saltar {
-    font-size: 0.8rem;
-  }
-  .guia .proxima {
-    gap: 0.4rem;
   }
 }
 /* O vídeo já está à vista: sem o atalho, cabe a frase de proteção de dados sem o encolher */
 @media (max-width: 760px) and (max-height: 760px) {
-  .palco .hero .watch {
+  .abertura .hero .watch {
     display: none;
   }
 }
 @media (max-width: 760px) and (max-height: 720px) {
-  .palco .hero .eyebrow,
-  .palco .hero .watch {
+  .abertura .hero .eyebrow,
+  .abertura .hero .watch {
     display: none;
   }
   /* Preserve the free-meeting duration even on short portrait screens. */
-  .palco .hero .duration {
+  .abertura .hero .duration {
     margin-top: 0.55rem;
   }
-  .palco .hero .duration.protecao {
+  .abertura .hero .duration.protecao {
     margin-top: 0.4rem;
   }
-  .palco .hero .lead {
+  .abertura .hero .lead {
     font-size: 0.95rem;
     line-height: 1.38;
-  }
-  .lugar {
-    margin: 1rem 0 0;
-  }
-  .quadro {
-    top: 0.3rem;
-    bottom: calc(18.6rem + var(--sobe, 0rem));
-  }
-  .grafico {
-    width: min(100%, (100svh - var(--bar) - 21rem - var(--sobe, 0rem)) * 1.68);
-    margin-inline: auto;
-  }
-  .cena .fala {
-    min-height: 15.6rem;
-  }
-  .cena h2,
-  .cena h3 {
-    font-size: 1.7rem;
-  }
-  .cena :is(h2, h3) + p {
-    font-size: 0.96rem;
   }
 }
 @media (max-width: 560px) {
@@ -3296,40 +2948,36 @@ html:not(.js) .tela {
 
 /* Ecrãs baixos. As alturas contam já com a barra do navegador */
 @media (max-width: 760px) and (max-height: 600px) {
-  .palco .hero .duration.protecao {
+  .abertura .hero .duration.protecao {
     display: none;
   }
-  .palco .hero-copy h1 {
+  .abertura .hero-copy h1 {
     font-size: clamp(1.9rem, 10vw, 3rem);
   }
-  .palco .hero .hero-actions {
+  .abertura .hero .hero-actions {
     margin-top: 0.9rem;
-  }
-  .lugar {
-    min-height: 7rem;
-    margin-top: 0.7rem;
   }
   .tela {
     --faixa: 2.9rem;
   }
 }
 @media (min-width: 761px) and (min-height: 600px) and (max-height: 680px) {
-  .palco .hero .lead {
+  .abertura .hero .lead {
     margin-top: 1rem;
   }
-  .palco .hero .hero-actions {
+  .abertura .hero .hero-actions {
     margin-top: 1.2rem;
   }
-  .palco .hero .duration {
+  .abertura .hero .duration {
     margin-top: 0.8rem;
   }
 }
-/* Telemóvel deitado: duas colunas em qualquer largura. A condição repete-se em historia.js */
+/* Telemóvel deitado: duas colunas em qualquer largura. */
 @media (orientation: landscape) and (max-height: 599px) {
   :root {
     --bar: clamp(3.5rem, 14svh, 4.6rem);
   }
-  .palco .hero-inner {
+  .abertura .hero-inner {
     display: grid;
     grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
     gap: clamp(1rem, 3vw, 2.5rem);
@@ -3337,35 +2985,27 @@ html:not(.js) .tela {
     justify-content: normal;
     padding: 0.5rem 0 1.9rem;
   }
-  .palco .hero-copy h1 {
+  .abertura .hero-copy h1 {
     font-size: clamp(1.7rem, 9.5svh, 3.6rem);
   }
-  .palco .hero .lead {
+  .abertura .hero .lead {
     max-width: 31em;
     margin-top: clamp(0.4rem, 2svh, 1.2rem);
     font-size: clamp(0.86rem, 3.4svh, 1.2rem);
     line-height: 1.4;
   }
-  .palco .hero .hero-actions {
+  .abertura .hero .hero-actions {
     margin-top: clamp(0.6rem, 3svh, 1.6rem);
   }
-  .palco .hero-actions .button {
+  .abertura .hero-actions .button {
     min-height: 2.9rem;
     padding: 0.6rem 1.3rem;
     font-size: 1rem;
   }
-  .palco .hero .duration {
+  .abertura .hero .duration {
     margin-top: 0.8rem;
   }
-  .palco .explore {
-    display: none;
-  }
-  .lugar {
-    aspect-ratio: auto;
-    height: calc(100svh - var(--bar) - 3rem);
-    margin: 0;
-  }
-  .palco .hero-art {
+  .abertura .hero-art {
     right: -15rem;
     top: 48%;
     width: min(100vw, 104rem);
@@ -3376,76 +3016,21 @@ html:not(.js) .tela {
   .faixa .film-title {
     font-size: 0.95rem;
   }
-  .palco .film-info :is(.film-language-note, .services-link, .next) {
-    display: none;
-  }
-  .palco .transcript summary {
-    max-width: 8rem;
-  }
-  .cena > .shell {
-    align-items: center;
-    padding-block: 0.5rem 1.9rem;
-  }
-  .cena .fala {
-    width: 47%;
-    min-height: 0;
-  }
-  .cena h2,
-  .cena h3 {
-    font-size: clamp(1.45rem, 8svh, 3rem);
-  }
-  .cena .pergunta {
-    font-size: clamp(1.15rem, 6svh, 2.2rem);
-  }
-  .cena :is(h2, h3) + p {
-    margin-top: clamp(0.4rem, 2svh, 1rem);
-    font-size: clamp(0.86rem, 3.4svh, 1.15rem);
-    line-height: 1.4;
-  }
-  .cena .eyebrow,
-  .cena .label {
-    margin-bottom: 0.5rem;
-  }
-  .cena .link {
-    margin-top: 0.3rem;
-  }
-  .quadro {
-    left: 54%;
-    top: 0.8rem;
-    bottom: 2.4rem;
-  }
-  .peca {
-    width: 100px;
-    height: 100px;
-    margin: -50px 0 0 -50px;
-    border-radius: 22px;
-  }
-  .grafico {
-    width: min(100%, (100svh - var(--bar) - 6rem) * 1.68);
-    margin-inline: auto;
-    padding: 0.6rem 0.8rem;
-  }
 }
 @media (orientation: landscape) and (max-height: 480px) {
-  .palco .hero :is(.eyebrow, .duration, .watch) {
+  .abertura .hero :is(.eyebrow, .duration, .watch) {
     display: none;
   }
 }
 /* O pedido de reunião continua sempre no cabeçalho */
-@media (orientation: landscape) and (max-height: 340px) {
-  .cena :is(.eyebrow, .link) {
-    display: none;
-  }
-}
 @media (orientation: landscape) and (max-height: 340px) and (max-width: 640px) {
-  .palco .hero .lead,
-  .cena .label {
+  .abertura .hero .lead {
     display: none;
   }
 }
 
 /* A espiral ocupa a abertura toda; espiral.js diz onde fica e dá-lhe luz e movimento. */
-.js .palco .hero-art {
+.js .abertura .hero-art {
   position: absolute;
   inset: 0 auto auto 50%;
   width: 100vw;
@@ -3454,46 +3039,93 @@ html:not(.js) .tela {
   translate: -50% 0;
   opacity: 1;
 }
-.js .palco .hero-art :is(img, canvas) {
+.js .abertura .hero-art :is(img, canvas) {
   position: absolute;
   max-width: none;
 }
-.js .palco .hero-art canvas {
+.js .abertura .hero-art canvas {
   inset: 0 auto auto 0;
   width: 100%;
 }
-.js .palco .hero-art img {
+.js .abertura .hero-art img {
   height: auto;
 }
-.js[data-espiral] .palco .hero-art img {
+.js[data-espiral] .abertura .hero-art img {
   visibility: hidden;
+}
+
+@media (max-width: 760px) {
+  .abertura {
+    --espreita: 4.8rem;
+  }
+  .servico {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    padding-block: 2.3rem;
+  }
+  .servico::before {
+    background: radial-gradient(75% 36% at 50% 63%, #0f335c, transparent);
+  }
+  .servico h2 {
+    font-size: clamp(1.7rem, 7.6vw, 2.3rem);
+  }
+  .servico h3 {
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+  }
+  .servico :is(h2, h3) + p {
+    margin-top: 0.8rem;
+    font-size: 1.05rem;
+    line-height: 1.52;
+  }
+  .nome {
+    font-size: 23px;
+  }
+  .ilustra text {
+    font-size: 30px;
+  }
+}
+@media (orientation: landscape) and (max-height: 599px) {
+  .abertura {
+    --espreita: 1.6rem;
+  }
+  .servico {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 5vw, 3rem);
+    padding-block: 1.8rem;
+  }
+  .servico::before {
+    background: radial-gradient(38% 50% at 70% 50%, #0f335c, transparent);
+  }
+  .servico h2,
+  .servico h3 {
+    font-size: 1.6rem;
+  }
 }
 
 /* Abertura no telemóvel ao alto: a espiral, o título, uma frase e um só botão.
    O resto da informação está mais abaixo, onde se decide. O movimento é de espiral.js. */
 @media (max-width: 760px) and (orientation: portrait) {
-  .palco .hero-inner {
+  .abertura .hero-inner {
     justify-content: flex-end;
-    padding-block: 0 calc(var(--rodape) + 1.5rem);
+    padding-block: 0 1.7rem;
   }
-  .palco .hero :is(.eyebrow, .extenso, .watch, .hero-notes),
-  .lugar {
+  .abertura .hero :is(.eyebrow, .extenso, .watch, .hero-notes) {
     display: none;
   }
-  .palco .hero-copy h1 {
+  .abertura .hero-copy h1 {
     font-size: clamp(2.3rem, min(13.4vw, 8.6svh), 5rem);
     line-height: 1.02;
   }
-  .palco .hero .lead {
+  .abertura .hero .lead {
     max-width: 24em;
     margin-top: 0.9rem;
     font-size: 1.1rem;
     line-height: 1.42;
   }
-  .palco .hero .hero-actions {
+  .abertura .hero .hero-actions {
     margin-top: 1.35rem;
   }
-  .palco .hero-art {
+  .abertura .hero-art {
     position: absolute;
     inset: 0 auto auto 50%;
     width: 100vw;
@@ -3502,15 +3134,15 @@ html:not(.js) .tela {
     translate: -50% 0;
     opacity: 1;
   }
-  html:not(.js) .palco .hero-inner {
+  html:not(.js) .abertura .hero-inner {
     padding-top: 54vw;
   }
-  .palco .hero-art img {
+  .abertura .hero-art img {
     height: auto;
     mask-image: linear-gradient(black 62%, transparent 92%);
   }
   /* O botão da barra repetia o da abertura: aparece quando esse já saiu. */
-  .js:has(.viagem) .nav-actions > .button {
+  .js:has(.abertura) .nav-actions > .button {
     position: absolute;
     right: 0;
     transition:
@@ -3518,22 +3150,22 @@ html:not(.js) .tela {
       visibility 0.3s,
       transform 0.45s var(--ease);
   }
-  .js:has(.viagem) .nav-actions {
+  .js:has(.abertura) .nav-actions {
     position: relative;
   }
-  .js:has(.viagem) .language-switch {
+  .js:has(.abertura) .language-switch {
     transition: transform 0.45s var(--ease);
   }
-  .js:has(.viagem)[data-passou] .language-switch {
+  .js:has(.abertura)[data-passou] .language-switch {
     transform: translateX(calc(-1 * var(--botao, 10rem) - 0.8rem));
   }
-  .js:has(.viagem) .brand img {
+  .js:has(.abertura) .brand img {
     transition: width 0.45s var(--ease);
   }
-  .js:has(.viagem)[data-passou] .brand img {
+  .js:has(.abertura)[data-passou] .brand img {
     width: min(7rem, 89vw - var(--botao, 10rem) - var(--idioma, 5rem) - 1.6rem);
   }
-  .js:has(.viagem):not([data-passou]) .nav-actions > .button {
+  .js:has(.abertura):not([data-passou]) .nav-actions > .button {
     opacity: 0;
     visibility: hidden;
     transform: translateX(1.5rem);
@@ -3541,34 +3173,34 @@ html:not(.js) .tela {
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Se o WebGL não arrancar, a imagem entra sozinha. */
-  .js .palco .hero-art img {
+  .js .abertura .hero-art img {
     animation: surgir 0.9s 0.7s both;
   }
-  .palco .hero-copy > * {
+  .abertura .hero-copy > * {
     animation: chegar 0.8s var(--ease) backwards;
   }
-  .palco .hero-copy h1 {
+  .abertura .hero-copy h1 {
     animation-delay: 0.1s;
   }
-  .palco .hero-copy h1 span {
+  .abertura .hero-copy h1 span {
     animation: chegar 0.9s 0.35s var(--ease) backwards;
   }
-  .palco .hero-copy .lead {
+  .abertura .hero-copy .lead {
     animation-delay: 0.7s;
   }
-  .palco .hero-copy .hero-actions {
+  .abertura .hero-copy .hero-actions {
     animation-delay: 0.9s;
   }
-  .palco .hero-copy :is(.hero-notes, .duration, .hero-notes > *) {
+  .abertura .hero-copy :is(.hero-notes, .duration, .hero-notes > *) {
     animation: chegar 0.8s 1.1s var(--ease) backwards;
   }
   /* A luz chega ao olho da espiral e o botão acende. O brilho é uma camada própria, que só muda
      de opacidade: assim não obriga a repintar o botão. */
-  .palco .hero-actions .button {
+  .abertura .hero-actions .button {
     position: relative;
     isolation: isolate;
   }
-  .palco .hero-actions .button::before {
+  .abertura .hero-actions .button::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -3583,9 +3215,10 @@ html:not(.js) .tela {
     animation: acender 1.3s 1.45s ease-out;
   }
 }
-@media (max-width: 760px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
-  .guia {
-    animation: subir 0.7s 1.7s var(--ease) backwards;
+@media (prefers-reduced-motion: no-preference) {
+  /* O vídeo é o último a chegar e fica à espreita. */
+  .js .apresentacao .tela {
+    animation: chegar 0.8s 1.5s var(--ease) backwards;
   }
 }
 @keyframes chegar {
@@ -3597,10 +3230,5 @@ html:not(.js) .tela {
 @keyframes acender {
   25% {
     opacity: 1;
-  }
-}
-@keyframes subir {
-  from {
-    transform: translateY(100%);
   }
 }

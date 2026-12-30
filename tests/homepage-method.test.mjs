@@ -8,21 +8,20 @@ const homes = [
   ['en/index.html', 'We discuss each stage with the client. We only move forward when there is clear value and a plan.', 'Meet the RAGO team'],
 ];
 
-test('both homepages lead from the story to the tools, the team and the contact form', async () => {
+test('both homepages are plain sections that scroll normally, from the opening to the form', async () => {
   for (const [file] of homes) {
     const html = await read(file);
-    const order = ['class="viagem"', 'id="servicos"', 'class="section tools"', 'id="equipa"', 'id="contacto"', 'id="contact-form"'].map(part => html.indexOf(part));
+    const order = ['class="abertura"', 'id="video"', 'id="servicos"', 'class="section tools"', 'id="equipa"', 'id="contacto"', 'id="contact-form"'].map(part => html.indexOf(part));
     assert.ok(order.every(position => position >= 0), file);
     assert.deepEqual(order, [...order].sort((a, b) => a - b), file);
-    // 0 abertura, 1 vídeo, 2 introdução e um serviço por cena
-    assert.equal(html.split('class="cena"').length - 1, 5);
-    assert.equal(html.split('data-ir="').length - 1, 6);
-    const guide = html.match(/<nav class="guia"[\s\S]*?<\/nav>/)[0];
-    assert.match(guide, /<a class="saltar" href="#ferramentas"/, 'the story can always be skipped');
-    assert.match(html, /<section class="section tools" id="ferramentas">/);
-    assert.doesNotMatch(html, /class="pausa"/, 'scenes never advance on their own');
-    assert.match(guide, /<button type="button" class="dica" hidden>/);
+    // introdução e quatro serviços, cada um com o seu texto e a sua ilustração
+    assert.equal(html.split('class="servico"').length - 1, 5);
+    assert.equal(html.split('class="ilustra"').length - 1, 5);
+    assert.doesNotMatch(html, /class="(?:viagem|palco|guia|saltar|proxima|dica|explore)"/, file + ': no pinned stage, steps or prompts');
   }
+  const script = await read('inicio.js');
+  assert.doesNotMatch(script, /touchmove|passive: false/, 'the scroll belongs to the browser');
+  assert.doesNotMatch(await read('style.css'), /\.abertura \{[^}]*position: sticky/);
 });
 
 test('the approach is not repeated: only its commitment remains, next to the form', async () => {
@@ -47,16 +46,16 @@ test('contact is the only call to action in the navigation of every page', async
   }
 });
 
-test('the story falls back to plain content when its script does not run', async () => {
+test('everything is visible when the homepage script does not run or motion is reduced', async () => {
   const css = await read('style.css');
   const language = await read('language.js');
-  const story = await read('historia.js');
-  assert.match(css, /html:not\(\.js\) \.viagem/);
-  assert.match(css, /html:not\(\.js\) \.palco/);
+  const hidden = css.indexOf('.js .ilustra:not(.vista)');
+  assert.ok(hidden > 0);
+  assert.ok(css.lastIndexOf('@media (prefers-reduced-motion: no-preference)', hidden) > css.lastIndexOf('\n}\n@', hidden));
+  assert.doesNotMatch(css.replaceAll('.js .ilustra:not(.vista)', ''), /\.ilustra:not\(\.vista\)/, 'nothing is hidden without the js class');
   assert.match(language, /classList\.add\("js"\)/);
-  assert.match(language, /dataset\.historia\) document\.documentElement\.classList\.remove\("js"\)/);
-  assert.match(story, /dataset\.historia = "1"/);
-  assert.match(story, /prefers-reduced-motion: reduce/);
+  assert.match(language, /dataset\.inicio\) document\.documentElement\.classList\.remove\("js"\)/);
+  assert.match(await read('inicio.js'), /dataset\.inicio = "1"/);
 });
 
 test('pages keep to external styles and scripts, as the content security policy expects', async () => {
@@ -74,22 +73,8 @@ test('obsolete calculator script and styles are removed', async () => {
   assert.match(css, /\.tinted\s*\{/);
 });
 
-test('on portrait phones the guide keeps its horizontal steps and names the scene below', async () => {
-  const css = await read('style.css');
-  const story = await read('historia.js');
-  for (const [file, lead] of [['index.html', 'Desça para ver'], ['en/index.html', 'Scroll down for']]) {
-    const html = await read(file);
-    const [, names, first] = html.match(/<a class="proxima" href="#ferramentas" data-cenas="([^"]+)">[\s\S]*?<b>([^<]+)<\/b>/);
-    assert.equal(names.split('|').length, 7, 'one destination for the opening and each of the six scenes');
-    assert.equal(names.split('|')[0], first);
-    assert.ok(html.includes('<span>' + lead + ' <b>'));
-    assert.match(html, /historia\.js\?v=8/);
-  }
-  assert.match(css, /grid-template-columns: repeat\(6, 1fr\)/);
-  assert.match(css, /\.proxima \{\s*display: none;/, 'only shown on portrait phones');
-  assert.match(story, /if \(peeked \|\| still\.matches\) return 0;/, 'no preview movement with reduced motion');
-});
-
-test('starting the film from the opening does not pause it while it rises into view', async () => {
-  assert.match(await read('historia.js'), /if \(shown < \.05 && \(s > 1 \|\| performance\.now\(\) - movedAt > 1500\)\) film\.pause\(\);/);
+test('the film is centred when it starts and stops once it has left the screen', async () => {
+  const script = await read('inicio.js');
+  assert.match(script, /"filme:inicio"/);
+  assert.match(script, /!entries\.at\(-1\)\.isIntersecting && performance\.now\(\) - started > 1500/);
 });
