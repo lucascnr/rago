@@ -2547,45 +2547,88 @@ html[lang^="en"] .film-info {
   justify-self: start;
 }
 
-/* Competências e formação lado a lado */
-.saber h2 {
-  font-size: clamp(1.9rem, 2.7vw, 2.7rem);
+/* Como trabalho: três passos e, recolhidas, as tecnologias */
+.descomplicar h2 {
+  font-size: clamp(2.1rem, 3.3vw, 3.3rem);
 }
-.saber .expert-tools {
+.passos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+.passos li {
+  position: relative;
+  padding: 0 0 1.7rem 4rem;
+  counter-increment: passo;
+}
+.passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #0a172e;
+  color: var(--cyan);
+  font-weight: 700;
+}
+.passos h3 {
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+}
+.passos p {
+  margin-top: 0.3rem;
+}
+.passos-fim {
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.18rem;
+  font-weight: 600;
+}
+.descomplicar .expert-tools {
   margin-top: 1.4rem;
   padding: 1.1rem 1.4rem;
   border: 1px solid #c8d8e3;
   border-radius: 1.1rem;
   background: #fff;
 }
-.saber .expert-tools summary {
+.descomplicar .expert-tools summary {
   list-style: none;
 }
-.saber .expert-tools[open] summary {
+.descomplicar .expert-tools[open] summary {
   margin-bottom: 0.4rem;
 }
-.saber .skill {
+.descomplicar .skill {
   display: block;
   padding: 1.1rem 0;
 }
-.saber .skill h3 {
+.descomplicar .skill h3 {
   font-size: 1.1rem;
 }
-.saber .chips {
+.descomplicar .chips {
   gap: 0.45rem;
   margin-top: 0.7rem;
 }
-.saber .chip {
+.descomplicar .chip {
   padding: 0.3rem 0.8rem;
   border-radius: 3rem;
   background: #e6f4f9;
   color: #0b4a61;
   font-size: 0.93rem;
 }
+
+/* Formação e línguas */
+.saber h2 {
+  font-size: clamp(1.9rem, 2.7vw, 2.7rem);
+}
 .saber .edu {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-  margin-top: 1.35rem;
+  margin-top: 0;
 }
 .saber .edu article {
   padding-block: 1.15rem;
