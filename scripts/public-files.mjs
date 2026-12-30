@@ -11,6 +11,7 @@ export const publicFiles = [
   'assets/favicon-16.png', 'assets/favicon-32.png', 'assets/favicon-64.png',
   'assets/lucas-carneiro.webp', 'assets/ricardo-barcelo.webp', 'assets/logo-light-450.webp', 'assets/logo-light.png', 'assets/logo.png',
   'assets/rago-video.mp4', 'assets/rago-video-en.mp4', 'assets/video-poster.jpg', 'assets/video-poster-en.jpg',
+  'assets/partilha.jpg', 'assets/partilha-en.jpg',
   'assets/video-capa.jpg', 'assets/video-capa-en.jpg',
 ];
 for (const path of publicFiles) await access(new URL('../' + path, import.meta.url));
