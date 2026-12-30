@@ -32,11 +32,12 @@
     <link rel="icon" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" sizes="64x64" href="/assets/favicon-64.png" />
     <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=33" />
+    <link rel="stylesheet" href="/style.css?v=34" />
     <script src="/language.js?v=7"></script>
     <script defer src="/site.js?v=10"></script>
     <script defer src="/inicio.js?v=1"></script>
     <script defer src="/espiral.js?v=4"></script>
+    <script defer src="/conta.js?v=1"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -215,6 +216,26 @@
           Playback could not start. Use the player controls or
           <a href="/assets/rago-video-en.mp4">open the film directly</a>.
         </p>
+        </div>
+      </section>
+      <section class="conta" aria-labelledby="conta-titulo">
+        <div class="shell conta-grelha">
+          <div class="conta-resultado">
+            <h2 id="conta-titulo">How many days does your team lose <span>to copy and paste?</span></h2>
+            <p class="conta-numero"><span class="conta-dias">0</span> working days a year</p>
+            <p class="conta-detalhe"></p>
+          </div>
+          <div class="conta-jogo">
+            <div class="conta-ano" aria-hidden="true"></div>
+            <label class="conta-rotulo" for="conta-horas"><span>Hours a week, whole team</span><strong class="conta-horas"></strong></label>
+            <input id="conta-horas" type="range" min="1" max="40" step="1" value="6" autocomplete="off" />
+            <p class="conta-limites" aria-hidden="true"><span>1 h</span><span>40 h</span></p>
+          </div>
+          <div class="conta-fim">
+            <label class="conta-preco">What does an hour cost? <small>(optional)</small><span><input inputmode="decimal" autocomplete="off" maxlength="6" /> €</span></label>
+            <a class="button" href="#contacto">I want that time back <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+            <p class="conta-nota">Worked out from your own numbers: 46 weeks a year, 8-hour days. In the meeting we look at what can really be automated.</p>
+          </div>
         </div>
       </section>
       <section class="servicos" id="servicos">

@@ -78,3 +78,20 @@ test('the film is centred when it starts and stops once it has left the screen',
   assert.match(script, /"filme:inicio"/);
   assert.match(script, /!entries\.at\(-1\)\.isIntersecting && performance\.now\(\) - started > 1500/);
 });
+
+test('the lost time question only uses the visitor’s own numbers and explains its assumptions', async () => {
+  const script = await read('conta.js');
+  assert.match(script, /WEEKS = 46, DAY = 8/);
+  assert.doesNotMatch(script, /fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/, 'nothing leaves the page');
+  for (const [file, weeks, limit] of [['index.html', '46 semanas por ano, dias de 8 horas', 'Na reunião vemos o que pode mesmo ser automatizado.'], ['en/index.html', '46 weeks a year, 8-hour days', 'In the meeting we look at what can really be automated.']]) {
+    const html = await read(file);
+    const block = html.match(/<section class="conta"[\s\S]*?<\/section>/)[0];
+    assert.ok(block.includes(weeks) && block.includes(limit), file);
+    assert.match(block, /<label class="conta-rotulo" for="conta-horas">/);
+    assert.match(block, /<input inputmode="decimal" autocomplete="off" maxlength="6" \/>/, 'no hourly cost is suggested');
+    assert.match(block, /class="button" href="#contacto"/);
+    assert.ok(html.indexOf('id="video"') < html.indexOf('class="conta"') && html.indexOf('class="conta"') < html.indexOf('id="servicos"'));
+    assert.match(html, /<script defer src="\/conta\.js\?v=1"><\/script>/);
+  }
+  assert.match(await read('style.css'), /html:not\(\.js\) \.conta \{\s*display: none;/);
+});
