@@ -77,7 +77,7 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
   assert.match(css, /\.abertura \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
   for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /\/style\.css\?v=35/);
+    assert.match(await read(file), /\/style\.css\?v=36/);
   }
   const luminance = hex => {
     const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
