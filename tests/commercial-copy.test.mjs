@@ -46,7 +46,7 @@ test('client data protection is stated in the opening and development scenes, an
     const html = await read(file);
     const hero = html.match(/<div class="hero"[\s\S]*?<a class="explore"/)[0];
     const form = html.match(/<form id="contact-form"[\s\S]*?<\/form>/)[0];
-    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"'));
+    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"')).replace(/<\/?strong>/g, '');
     assert.ok(hero.includes('<a href="' + policy + '">' + opening + '</a>'), file);
     assert.ok(scenes.includes(development), file);
     assert.ok(form.includes(text) && form.includes('href="' + policy + '"'), file);
@@ -60,7 +60,7 @@ test('the story does not repeat the consulting line: it stays in the opening sce
   ]) {
     const html = await read(file);
     const hero = html.match(/<div class="hero"[\s\S]*?<a class="explore"/)[0];
-    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"'));
+    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"')).replace(/<\/?strong>/g, '');
     assert.match(hero, term, file);
     assert.doesNotMatch(scenes, term, file);
     assert.ok(scenes.includes('<p class="eyebrow">' + label + '</p>'), file);
@@ -77,7 +77,7 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
   assert.match(css, /\.palco \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
   for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /\/style\.css\?v=31/);
+    assert.match(await read(file), /\/style\.css\?v=32/);
   }
   const luminance = hex => {
     const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
@@ -99,7 +99,7 @@ test('the portrait phone opening keeps one message and one contact button', asyn
     ['en/index.html', 'RAGO helps businesses reduce costs and increase productivity.', 'Free first meeting · 30–45 minutes', 'Mindful of GDPR: we protect your data.'],
   ]) {
     const html = await read(file);
-    const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1].replace(/<span class="extenso">[^<]*<\/span>/g, '').trim();
+    const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1].replace(/<span class="extenso">[^<]*<\/span>|<\/?strong>/g, '').trim();
     assert.equal(lead, short, file);
     const contact = html.match(/<section class="section contact"[\s\S]*?<\/section>/)[0];
     assert.ok(contact.includes(meeting) && contact.includes(privacy), file);
@@ -112,4 +112,19 @@ test('the living spiral is an enhancement over the still image', async () => {
   assert.match(script, /if \(!gl\) return;/);
   assert.match(script, /document\.hidden/);
   for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=2"><\/script>/);
+});
+
+test('every presentation text has its key phrases in bold, and never the whole text', async () => {
+  for (const file of ['index.html', 'en/index.html']) {
+    const html = await read(file);
+    const opening = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1];
+    const scenes = html.slice(html.indexOf('class="cena"'), html.indexOf('<nav class="guia"'));
+    const texts = [opening, ...[...scenes.matchAll(/<\/h[23]>\s*<p>([\s\S]*?)<\/p>/g)].map((match) => match[1])];
+    assert.equal(texts.length, 6, file);
+    const length = (text) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().length;
+    for (const text of texts) {
+      const bold = (text.match(/<strong>[\s\S]*?<\/strong>/g) || []).reduce((sum, part) => sum + length(part), 0);
+      assert.ok(bold > 0 && bold < length(text) / 2, file + ': ' + text.trim());
+    }
+  }
 });
