@@ -143,7 +143,7 @@ test('the official Tech Visa purpose is prominent in both specialist pages', asy
     assert.ok(timeline.indexOf('<div class="career-note">') > timeline.lastIndexOf('</article>'));
     assert.match(timeline, /<div class="career-note">\s*<p class="expert-note">/);
     assert.doesNotMatch(page.slice(page.indexOf('class="section light percurso"'),page.indexOf('<div class="timeline">')), /expert-note/);
-    assert.match(page, /style\.css\?v=35/);
+    assert.match(page, /style\.css\?v=36/);
   }
   const css = await read('style.css');
   assert.match(css, /\.tech-visa-highlight \{[\s\S]*?background: #0a172e/);
@@ -151,9 +151,9 @@ test('the official Tech Visa purpose is prominent in both specialist pages', asy
 });
 
 test('both specialist pages explain the way of working before the career history', async () => {
-  for (const [file, heading, steps, technologies] of [
-    ['especialista/index.html', 'Descomplicar o trabalho da sua empresa', ['Analisar', 'Escolher', 'Simplificar'], 'Ver tecnologias'],
-    ['en/specialist/index.html', 'Making work simpler for your business', ['Analyse', 'Choose', 'Simplify'], 'View technologies'],
+  for (const [file, heading, steps] of [
+    ['especialista/index.html', 'Descomplicar o trabalho da sua empresa', ['Analisar', 'Escolher', 'Simplificar']],
+    ['en/specialist/index.html', 'Making work simpler for your business', ['Analyse', 'Choose', 'Simplify']],
   ]) {
     const page = await read(file);
     const section = page.match(/<section class="section light tinted descomplicar">[\s\S]*?<\/section>/)?.[0];
@@ -162,9 +162,18 @@ test('both specialist pages explain the way of working before the career history
     const list = section.match(/<ol class="passos">[\s\S]*?<\/ol>/)[0];
     assert.deepEqual([...list.matchAll(/<h3>([^<]+)<\/h3>/g)].map((match) => match[1]), steps, file);
     assert.ok(page.indexOf('descomplicar">') < page.indexOf('percurso">'), file);
-    // As tecnologias continuam na página, recolhidas e uma só vez.
-    assert.match(section, new RegExp('<details class="expert-tools">\\s*<summary class="link">' + technologies + '</summary>'));
-    assert.equal(page.match(/class="expert-tools"/g).length, 1, file);
-    assert.equal(section.match(/class="chip"/g).length, 19, file);
+    // Fala do trabalho do cliente, sem lista de tecnologias.
+    assert.doesNotMatch(page, /expert-tools|class="chip"|GraphQL|RabbitMQ/, file);
+    // O essencial fica a negrito, nunca o texto todo.
+    const texts = [
+      page.match(/<p class="lead">([\s\S]*?)<\/p>/)[1],
+      section.match(/<\/h2>\s*<p>([\s\S]*?)<\/p>/)[1],
+    ];
+    const length = (text) => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().length;
+    for (const text of texts) {
+      const bold = (text.match(/<strong>[\s\S]*?<\/strong>/g) || []).reduce((sum, part) => sum + length(part), 0);
+      assert.ok(bold > 0 && bold < length(text) / 2, file + ': ' + text.trim());
+    }
+    assert.equal(list.match(/<strong>/g).length, steps.length, file);
   }
 });
