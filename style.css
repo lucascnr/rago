@@ -3051,6 +3051,7 @@ html[lang^="en"] .film-info {
   height: auto;
 }
 .js[data-espiral] .abertura .hero-art img {
+  animation: none;
   visibility: hidden;
 }
 
@@ -3213,6 +3214,13 @@ html[lang^="en"] .film-info {
     opacity: 0;
     pointer-events: none;
     animation: acender 1.3s 1.45s ease-out;
+  }
+  /* Com a espiral viva, é ela que diz quando a luz chegou. */
+  .js[data-espiral]:not([data-acesa]) .abertura .hero-actions .button::before {
+    animation: none;
+  }
+  .js[data-acesa] .abertura .hero-actions .button::before {
+    animation: acender 1.3s ease-out;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
