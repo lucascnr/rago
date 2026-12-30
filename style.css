@@ -2413,6 +2413,9 @@ html[lang^="en"] .film-info {
   font-size: clamp(2.1rem, 3.3vw, 3.3rem);
 }
 .percurso .timeline {
+  /* A linha e as bolinhas partilham o mesmo eixo; medidas pares em px, para não haver arredondamentos */
+  --bola: 22px;
+  --traco: 2px;
   position: relative;
   padding-left: 2.6rem;
 }
@@ -2420,10 +2423,10 @@ html[lang^="en"] .film-info {
 .percurso .timeline::after {
   content: "";
   position: absolute;
-  left: 0.5rem;
+  left: calc((var(--bola) - var(--traco)) / 2);
   top: 0.7rem;
   bottom: 0;
-  width: 2px;
+  width: var(--traco);
   border-radius: 2px;
   background: #d3e2ec;
 }
@@ -2447,8 +2450,9 @@ html[lang^="en"] .film-info {
   z-index: 1;
   left: -2.6rem;
   top: 0.32rem;
-  width: 1.1rem;
-  height: 1.1rem;
+  box-sizing: border-box;
+  width: var(--bola);
+  height: var(--bola);
   border-radius: 50%;
   border: 2px solid #0f97bb;
   background: #fff;
