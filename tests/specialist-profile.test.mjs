@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const profile = 'https://www.linkedin.com/in/lucas-c-souza-455447134';
-const company = 'https://www.linkedin.com/company/mimo-media/';
+const company = 'https://www.linkedin.com/company/rago-pt/';
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
 
 for (const [home, specialist, experience, label] of [
