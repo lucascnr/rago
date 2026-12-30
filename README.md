@@ -42,6 +42,8 @@ Os ambientes locais e os URLs alternativos não enviam pedidos com credenciais d
 
 Cada página inicial tem um só leitor. Mostra uma capa parada com um botão de play grande ao centro e nada toca até haver um clique; o filme completo começa então do início, com som, no mesmo sítio. Ao substituir um filme, gere também a capa (`assets/video-capa.jpg` e `assets/video-capa-en.jpg`) a partir de um fotograma com o centro livre, onde fica o play.
 
+Ao partilhar o site (WhatsApp, LinkedIn), aparece `assets/partilha.jpg` ou `assets/partilha-en.jpg`, de 1200 × 630 px. As aplicações guardam a imagem antiga em cache; ao substituí-la, use um nome de ficheiro novo.
+
 Os vídeos institucionais mantêm as legendas incorporadas. O Worker e `_routes.json` encaminham os pedidos Range dos dois MP4; se substituir algum dos ficheiros, atualize também o tamanho de fallback em `_worker.js`. A página inclui uma versão em texto. A reprodução começa por iniciativa do visitante. Sem JavaScript, o leitor conserva os controlos nativos e o endereço de email e os links de contacto nas redes sociais continuam a funcionar.
 
 ## Publicação
