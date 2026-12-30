@@ -5,7 +5,7 @@
   const upright = matchMedia("(max-width: 760px) and (orientation: portrait)"); // telemóvel ao alto, como em style.css
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
-  const stage = document.querySelector(".palco"), hero = stage.querySelector(".hero");
+  const stage = document.querySelector(".abertura"), hero = stage.querySelector(".hero");
   const art = hero.querySelector(".hero-art"), image = art.querySelector("img");
   const copy = hero.querySelector(".hero-copy"), title = copy.querySelector("h1"), lead = copy.querySelector(".lead"), watch = copy.querySelector(".watch");
   // Na imagem original: tamanho, olho da espiral e limites do corpo.
@@ -193,7 +193,7 @@
     function frame(now) {
       if (lost) return;
       requestAnimationFrame(frame);
-      if (!seen || document.hidden || hero.style.visibility === "hidden") { last = 0; return; }
+      if (!seen || document.hidden) { last = 0; return; }
       begin ||= now;
       const delta = last ? now - last : 16, elapsed = Math.min(40, delta) / 1000;
       if (last) watch(delta);
