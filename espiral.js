@@ -102,11 +102,12 @@
     image.style.top = eye[1] - EYE[1] * unit + "px";
   }
 
-  const pause = () => new Promise((next) => setTimeout(next, 16));
+  const pause = (time) => new Promise((next) => setTimeout(next, time));
+  const tick = () => new Promise(requestAnimationFrame);
   async function start() {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false });
-    if (!gl) return;
+    if (!gl) return false;
     // A imagem é descodificada e o programa compilado fora da linha principal, para não atrasar a entrada.
     const parallel = gl.getExtension("KHR_parallel_shader_compile"), program = gl.createProgram();
     for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
@@ -117,8 +118,8 @@
     }
     gl.linkProgram(program);
     const bitmap = await createImageBitmap(image);
-    for (let tries = 0; parallel && tries < 120 && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR); tries += 1) await pause();
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    for (let tries = 0; parallel && tries < 120 && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR); tries += 1) await pause(16);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
     gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -136,8 +137,9 @@
     let lost = false;
     canvas.addEventListener("webglcontextlost", () => { lost = true; canvas.remove(); delete root.dataset.espiral; });
 
-    // Resolução: nunca mais do que a imagem tem para dar. Baixa sozinha se o aparelho não acompanhar.
-    let density = 1, quality = 1;
+    // Resolução: nunca mais do que a imagem tem para dar. Escolhe-se antes da entrada e já não muda:
+    // trocar o tamanho do canvas a meio do movimento nota-se como um soluço.
+    let density = 1, quality = 1, from = 25;
     function fit() {
       place();
       const deep = Math.min(art.offsetHeight, Math.ceil(foot[1])), wide = art.offsetWidth;
@@ -146,34 +148,66 @@
       canvas.style.height = deep + "px";
       if (canvas.width !== across || canvas.height !== down) { canvas.width = across; canvas.height = down; }
       gl.viewport(0, 0, across, down);
-      const from = Math.max(0, Math.floor(side[0] * density));
-      gl.scissor(from, 0, across - from, down);
+      const left = Math.max(0, Math.floor(side[0] * density));
+      gl.scissor(left, 0, across - left, down);
+      // A luz parte logo a seguir ao ponto mais afastado que se vê, para a entrada não gastar tempo fora do ecrã.
+      const reach = (axis, size) => Math.max(Math.min(eye[axis] / unit, EYE[axis]), Math.min((size - eye[axis]) / unit, SIZE[axis] - EYE[axis]));
+      from = 7.6 * Math.log(Math.hypot(reach(0, wide), reach(1, deep)) / 60) + 4.4;
     }
 
-    const SAMPLE = 12, SLOW = 21; // fotogramas por medição; ms a partir dos quais já se nota
-    let frames = 0, spent = 0, before = 0, settled = false;
-    function watch(delta) {
-      if (settled || delta > 250) return;
-      spent += delta;
-      if (++frames < SAMPLE) return;
-      const average = spent / frames;
-      frames = spent = 0;
-      if (before && average > before * .9) { quality /= .75; settled = true; fit(); } // não era da resolução
-      else if (average > SLOW && quality > .6) { before = average; quality *= .75; fit(); }
-      else before = 0;
+    // Espera que a placa gráfica acabe o que lhe foi pedido e diz quanto demorou.
+    async function drain() {
+      const asked = performance.now(), fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      while (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED && performance.now() - asked < 1500) await pause(2);
+      gl.deleteSync(fence);
+      return performance.now() - asked;
+    }
+    // Ensaio às escuras: o primeiro desenho acaba de compilar o programa, os seguintes medem o aparelho.
+    // Mede-se a placa e não o intervalo entre imagens, que em poupança de bateria é de 33 ms sem culpa dela.
+    async function rehearse() {
+      const DRAWS = 4, ENOUGH = 11; // ms por desenho com que ainda cabe tudo a 60 por segundo
+      render(ENTER / 2);
+      await drain();
+      gl.enable(gl.BLEND); // sem isto, a placa só faria o último dos desenhos sobrepostos
+      for (let draw = 0; draw < DRAWS; draw += 1) render(ENTER / 2);
+      const cost = await drain() / DRAWS;
+      gl.disable(gl.BLEND);
+      if (cost > ENOUGH) { quality = Math.max(.55, Math.sqrt(ENOUGH / cost)); fit(); }
+    }
+    // A página ainda está a carregar: espera por imagens a ritmo certo, no máximo meio segundo.
+    async function settle() {
+      const waited = performance.now(), gaps = [];
+      let before = await tick();
+      while (performance.now() - waited < 500) {
+        const now = await tick();
+        gaps.push(now - before);
+        before = now;
+        if (gaps.length > 4) gaps.shift();
+        if (gaps.length === 4 && Math.max(...gaps) - Math.min(...gaps) < 6) break;
+      }
+      return Math.min(34, gaps.reduce((sum, gap) => sum + gap, 0) / gaps.length || 16.7);
     }
 
-    // Entrada: a luz leva 1,5 s da cauda ao olho, enquanto a mola se desenrola.
-    const ENTER = 1500, FAR = 25;
-    let begin = 0, last = 0, twist = -2.6, speed = 0, tap = -Infinity, spot = [0, 0], finger = null, seen = true;
-    let lamp = [0, 0], aim = lamp, glow = 0, near = 0, bend = 0;
+    // Entrada: a luz leva 1,8 s da cauda ao olho, enquanto a mola se desenrola.
+    const ENTER = 1800;
+    // Lugar da luz no braço. O que avança a ritmo quase certo é a distância no ecrã, e não o ângulo:
+    // nas voltas de fora, um passo igual em ângulo dava saltos de mais de 100 px entre imagens.
+    const EVEN = .7, out = (along) => (60 * Math.exp(along / 7.6)) ** EVEN;
+    function front(entered) {
+      const start = out(from), end = out(-7);
+      return 7.6 * Math.log((start + (end - start) * (1 - (1 - entered) ** 1.3)) ** (1 / EVEN) / 60);
+    }
+    // Relógio próprio: se uma imagem se atrasar, o movimento abranda um nada em vez de saltar.
+    let clock = 0, step = 16.7, last = 0, twist = -2.6, speed = 0, tap = -Infinity, spot = [0, 0], finger = null, seen = true;
+    let lamp = [0, 0], aim = lamp, glow = 0, near = 0, bend = 0, lit = false;
     // O mesmo lugar no braço que o programa gráfico calcula, para o ponto do rato.
     function along([x, y]) {
       const across = (x - eye[0]) / unit, down = (y - eye[1]) / unit, angle = Math.atan2(down, across);
       return angle + 2 * Math.PI * Math.floor((7.6 * Math.log((Math.hypot(across, down) + .001) / 60) - angle) / (2 * Math.PI) + .5);
     }
     function render(now) {
-      const t = (now - begin) / ENTER, entered = Math.min(1, t), since = (now - tap) / 1000;
+      const since = (now - tap) / 1000, arrived = (now - ENTER) / 1000 + .12; // s desde que a luz chega ao olho
       gl.uniform2f(uniform.view, canvas.width, canvas.height);
       gl.uniform2f(uniform.eye, eye[0] * density, eye[1] * density);
       gl.uniform2f(uniform.touch, spot[0] * density, spot[1] * density);
@@ -181,10 +215,10 @@
       gl.uniform2f(uniform.side, side[0] * density, side[1] * density);
       gl.uniform4f(uniform.lamp, lamp[0] * density, lamp[1] * density, glow, along(lamp));
       gl.uniform1f(uniform.unit, unit * density);
-      gl.uniform1f(uniform.time, Math.max(0, now - begin - ENTER) / 1000);
-      gl.uniform1f(uniform.front, FAR - (FAR + 7) * (1 - (1 - entered) ** 1.7));
+      gl.uniform1f(uniform.time, Math.max(0, now - ENTER) / 1000);
+      gl.uniform1f(uniform.front, front(Math.min(1, now / ENTER)));
       gl.uniform1f(uniform.twist, twist);
-      gl.uniform1f(uniform.flash, t < .8 || t > 3.5 ? 0 : Math.min(1, (t - .8) / .15) * Math.exp(-Math.max(0, t - .95) * 2.6) * 1.1);
+      gl.uniform1f(uniform.flash, arrived < 0 || arrived > 4 ? 0 : Math.min(1, arrived / .22) * Math.exp(-Math.max(0, arrived - .22) * 1.73) * 1.1);
       gl.uniform1f(uniform.bend, bend);
       gl.uniform1f(uniform.wave, Math.min(9, since));
       gl.uniform1f(uniform.force, since < 1.6 ? Math.exp(-since * 2.4) * (1 - since / 1.6) : 0);
@@ -194,32 +228,33 @@
       if (lost) return;
       requestAnimationFrame(frame);
       if (!seen || document.hidden) { last = 0; return; }
-      begin ||= now;
-      const delta = last ? now - last : 16, elapsed = Math.min(40, delta) / 1000;
-      if (last) watch(delta);
+      if (last) step += (Math.min(34, now - last) - step) * .2;
       last = now;
+      clock += step;
+      const elapsed = step / 1000;
       speed += (-twist * 14 - speed * 4.4) * elapsed;
       twist += speed * elapsed;
       const ease = 1 - Math.exp(-elapsed * 11); // a luz vem um pouco atrás do rato
       lamp = [lamp[0] + (aim[0] - lamp[0]) * ease, lamp[1] + (aim[1] - lamp[1]) * ease];
       glow += (near - glow) * (1 - Math.exp(-elapsed * 7));
-      render(now);
+      render(clock);
+      if (!lit && clock > ENTER - 120) { lit = true; root.dataset.acesa = ""; } // o botão acende com a chegada da luz (style.css)
     }
 
+    await document.fonts?.ready; // o título dá a medida da espiral
     fit();
-    begin = performance.now();
-    render(begin); // o primeiro desenho é o mais lento: faz-se às escuras, antes de o relógio contar
-    begin = 0;
+    await rehearse();
+    render(0); // ainda sem luz: o canvas entra na página vazio e a entrada só começa com tudo pronto
     art.append(canvas);
-    root.dataset.espiral = "viva";
-    new ResizeObserver(() => { fit(); if (last) render(last); }).observe(hero);
-    document.fonts?.ready.then(fit);
+    step = await settle();
+    if (lost) return false;
+    new ResizeObserver(() => { fit(); render(clock); }).observe(hero);
     new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; }).observe(stage);
     requestAnimationFrame(frame);
 
     // Só escuta: o scroll e as ligações continuam a ser do resto da página.
     const locate = (point) => { const box = hero.getBoundingClientRect(); return [point.clientX - box.left + (art.offsetWidth - box.width) / 2, point.clientY - box.top]; };
-    const wave = (spread) => { spot = aim; tap = performance.now(); bend = spread; };
+    const wave = (spread) => { spot = aim; tap = clock; bend = spread; };
     const shine = (point) => { aim = locate(point); if (glow < .02) lamp = aim; };
 
     // Dedo: ilumina e puxa a espiral.
@@ -241,10 +276,16 @@
     }), { passive: true });
     stage.addEventListener("pointerdown", mouse((event) => { shine(event); if (near > 0) wave(0); }), { passive: true });
     stage.addEventListener("pointerleave", mouse(() => { near = 0; }), { passive: true });
+    return true;
   }
 
   place();
   addEventListener("resize", place);
   document.fonts?.ready.then(place);
-  if (!still.matches) image.decode().then(start).catch(() => {});
+  // A imagem parada fica escondida enquanto a viva se prepara, senão aparecia e voltava a apagar-se.
+  const giveUp = () => { delete root.dataset.espiral; };
+  if (!still.matches) {
+    root.dataset.espiral = "viva";
+    image.decode().then(start).then((alive) => { if (!alive) giveUp(); }).catch(giveUp);
+  }
 })();

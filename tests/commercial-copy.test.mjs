@@ -77,7 +77,7 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
   assert.match(css, /\.abertura \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
   for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /\/style\.css\?v=33/);
+    assert.match(await read(file), /\/style\.css\?v=34/);
   }
   const luminance = hex => {
     const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
@@ -108,10 +108,10 @@ test('the portrait phone opening keeps one message and one contact button', asyn
 
 test('the living spiral is an enhancement over the still image', async () => {
   const script = await read('espiral.js');
-  assert.match(script, /if \(!still\.matches\) image\.decode\(\)/);
-  assert.match(script, /if \(!gl\) return;/);
+  assert.match(script, /if \(!still\.matches\) \{[^}]*image\.decode\(\)/);
+  assert.match(script, /if \(!gl\) return false;/);
   assert.match(script, /document\.hidden/);
-  for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=4"><\/script>/);
+  for (const file of ['index.html', 'en/index.html']) assert.match(await read(file), /<script defer src="\/espiral\.js\?v=5"><\/script>/);
 });
 
 test('every presentation text has its key phrases in bold, and never the whole text', async () => {
@@ -133,4 +133,16 @@ test('the mouse only lights the spiral and never bends it', async () => {
   const mouse = (await read('espiral.js')).split('// Rato: só luz')[1].split('\n  }\n')[0];
   assert.doesNotMatch(mouse, /speed|twist|finger/);
   assert.match(mouse, /wave\(0\)/);
+});
+
+test('nothing heavy happens while the light enters the spiral', async () => {
+  const script = await read('espiral.js');
+  // A resolução escolhe-se antes da entrada; dentro do ciclo de desenho não se mexe no canvas.
+  const loop = script.split('function frame(now) {')[1].split('\n    }\n')[0];
+  assert.doesNotMatch(loop, /fit\(|quality|canvas\./);
+  assert.ok(script.indexOf('await rehearse();') < script.indexOf('requestAnimationFrame(frame);\n\n'));
+  // A verificação anti-spam só carrega perto do formulário.
+  const site = await read('site.js');
+  assert.match(site, /approach\.disconnect\(\);\s*loadVerification\(\);/);
+  assert.match(site, /approach\.observe\(form\)/);
 });

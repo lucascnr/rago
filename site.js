@@ -246,7 +246,16 @@ function setupContact(form, language = "pt") {
   form.hidden = false;
   feedback.textContent = ui.pending;
   updateButton();
-  loadVerification();
+  // A verificação é pesada e só serve para enviar: carrega quando o formulário está a um ecrã de distância,
+  // para não disputar o processador com a entrada da página.
+  if (typeof IntersectionObserver === "function") {
+    const approach = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      approach.disconnect();
+      loadVerification();
+    }, { rootMargin: "100% 0px" });
+    approach.observe(form);
+  } else loadVerification();
 }
 
 function setupEmailCopy(button, address, feedback, language = "pt") {
