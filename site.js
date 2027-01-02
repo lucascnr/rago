@@ -37,7 +37,6 @@ function setupFilm(video, language = "pt") {
     video.load(); // volta ao início e à capa
     play.querySelector(".film-title").textContent = language === "en" ? "Watch again" : "Ver novamente";
     play.setAttribute("aria-label", language === "en" ? "Watch again, 00:56, RAGO introduction" : "Ver novamente 00:56 — Apresentação da RAGO");
-    document.querySelector(".film-info .services-link").hidden = true;
     document.querySelector(".film-info .next").hidden = false;
     if (focused) play.focus({ preventScroll: true });
   });

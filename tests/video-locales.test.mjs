@@ -67,3 +67,22 @@ for (const [, video] of urls) {
     assert.equal(invalid.headers.get('Content-Range'), 'bytes */' + size);
   });
 }
+
+test('both presentations link directly to the examples before and after the video', async () => {
+  for (const [file, route, label] of [
+    ['index.html', '/consultoria-ia/', 'Ver exemplos de soluções'],
+    ['en/index.html', '/en/ai-consulting/', 'See examples of solutions'],
+  ]) {
+    const html = await readFile(new URL(file, root), 'utf8');
+    const presentation = html.match(/<section class="apresentacao">[\s\S]*?<\/section>/)[0];
+    const link = presentation.match(/<a class="link consulting-link"[^>]*>[\s\S]*?<\/a>/)[0];
+    assert.ok(link.includes('href="' + route + '"'));
+    assert.ok(link.includes(label));
+    assert.doesNotMatch(link.split('>')[0], /\s+hidden(?:\s|=|$)/);
+    assert.ok(presentation.indexOf(link) > presentation.indexOf('</video>'));
+    assert.match(presentation, /<a class="button next" href="#contacto" hidden/);
+  }
+  const script = await readFile(new URL('site.js', root), 'utf8');
+  assert.doesNotMatch(script, /services-link|consulting-link[^\n]*hidden/);
+  assert.match(script, /querySelector\("\.film-info \.next"\)\.hidden = false/);
+});

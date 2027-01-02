@@ -143,7 +143,7 @@ test('the official Tech Visa purpose is prominent in both specialist pages', asy
     assert.ok(timeline.indexOf('<div class="career-note">') > timeline.lastIndexOf('</article>'));
     assert.match(timeline, /<div class="career-note">\s*<p class="expert-note">/);
     assert.doesNotMatch(page.slice(page.indexOf('class="section light percurso"'),page.indexOf('<div class="timeline">')), /expert-note/);
-    assert.match(page, /style\.css\?v=38/);
+    assert.match(page, /style\.css\?v=39/);
   }
   const css = await read('style.css');
   assert.match(css, /\.tech-visa-highlight \{[\s\S]*?background: #0a172e/);
