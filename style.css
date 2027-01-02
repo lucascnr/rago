@@ -375,6 +375,7 @@ figcaption {
 }
 .film-info {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: start;
   gap: 1.5rem;
@@ -1246,10 +1247,6 @@ textarea {
   .nav-actions > .button {
     display: none;
   }
-}
-
-html[lang^="en"] .film-info {
-  flex-wrap: wrap;
 }
 
 /* Formulário de diagnóstico: uma ação principal, contactos alternativos sempre disponíveis. */
