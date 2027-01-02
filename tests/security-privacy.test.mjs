@@ -49,3 +49,21 @@ test('404 page is not indexable and sitemap includes both privacy pages', async 
   assert.match(sitemap, /<loc>https:\/\/www\.rago\.pt\/privacidade\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/www\.rago\.pt\/en\/privacy\/<\/loc>/);
 });
+
+test('only the deliberately invalid tax ID is used in the fictitious invoice and its static comparison', async () => {
+  // Starts with zero and also fails the Portuguese control digit check.
+  const sample = '000 123 456';
+  for (const file of ['consultoria-ia/index.html', 'en/ai-consulting/index.html']) {
+    assert.ok(publicFiles.includes(file));
+    const page = await readFile(new URL('../' + file, import.meta.url), 'utf8');
+    const text = page.split('<main')[1].split('</main>')[0].replace(/<[^>]+>/g, '');
+    const identifiers = text.match(/\d(?:[\s.\u00a0-]*\d){8,}/g);
+    assert.deepEqual(identifiers, [sample, sample], file);
+    const fields = [...page.matchAll(/<tspan class="personal">([^<]+)<\/tspan>/g)];
+    assert.deepEqual(fields.map(m => m[1]), ['Ana Exemplo', sample]);
+    assert.match(page, /(?:NIF|Tax ID) ••• ••• •••/);
+    const privacy = file.startsWith('en/') ? '/en/privacy/' : '/privacidade/';
+    assert.ok(page.split('<footer')[1].includes('href="' + privacy + '"'));
+  }
+  for (const file of ['consultoria.css', 'sinistros.js']) assert.ok(publicFiles.includes(file));
+});

@@ -78,6 +78,7 @@ window.addEventListener("load", () => {
   }
   const routes = [
     { pt: "/", en: "/en/" },
+    { pt: "/consultoria-ia/", en: "/en/ai-consulting/" },
     { pt: "/especialista/", en: "/en/specialist/" },
     { pt: "/privacidade/", en: "/en/privacy/" },
   ];

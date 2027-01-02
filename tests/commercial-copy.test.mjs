@@ -53,7 +53,7 @@ test('client data protection is stated in the opening and development block, and
   }
 });
 
-test('the consulting line is not repeated: it stays in the opening only', async () => {
+test('the consulting tagline is not repeated in services outside the discovery link', async () => {
   for (const [file, term, label, discovery] of [
     ['index.html', /consultoria/i, 'O que fazemos', 'Oportunidades e prioridades'],
     ['en/index.html', /consulting/i, 'What we do', 'Opportunities and priorities'],
@@ -62,7 +62,10 @@ test('the consulting line is not repeated: it stays in the opening only', async 
     const hero = html.match(/<section class="abertura">[\s\S]*?<\/section>/)[0];
     const scenes = html.match(/<section class="servicos"[\s\S]*?<\/section>/)[0].replace(/<\/?strong>/g, '');
     assert.match(hero, term, file);
-    assert.doesNotMatch(scenes, term, file);
+    const links = scenes.match(/<a class="link" href="\/(?:consultoria-ia|en\/ai-consulting)\/">[\s\S]*?<\/a>/g);
+    assert.equal(links?.length, 1, file);
+    assert.match(links[0], term, file);
+    assert.doesNotMatch(scenes.replace(links[0], ''), term, file);
     assert.ok(scenes.includes('<p class="eyebrow">' + label + '</p>'), file);
     assert.ok(scenes.includes('<h3>' + discovery + '</h3>'), file);
   }

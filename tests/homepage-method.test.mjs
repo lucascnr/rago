@@ -37,7 +37,7 @@ test('the approach is not repeated: only its commitment remains, next to the for
 });
 
 test('contact is the only call to action in the navigation of every page', async () => {
-  for (const [file, home] of [['index.html', ''], ['especialista/index.html', '/'], ['privacidade/index.html', '/'], ['en/index.html', ''], ['en/specialist/index.html', '/en/'], ['en/privacy/index.html', '/en/']]) {
+  for (const [file, home] of [['index.html', ''], ['especialista/index.html', '/'], ['consultoria-ia/index.html', '/'], ['privacidade/index.html', '/'], ['en/index.html', ''], ['en/specialist/index.html', '/en/'], ['en/ai-consulting/index.html', '/en/'], ['en/privacy/index.html', '/en/']]) {
     const header = (await read(file)).match(/<header class="topbar">[\s\S]*?<\/header>/)[0];
     assert.doesNotMatch(header, /menu-toggle|navlinks/);
     assert.equal(header.split('class="button"').length - 1, 1, file);
@@ -59,7 +59,7 @@ test('everything is visible when the homepage script does not run or motion is r
 });
 
 test('pages keep to external styles and scripts, as the content security policy expects', async () => {
-  for (const file of ['index.html', 'especialista/index.html', 'privacidade/index.html', 'en/index.html', 'en/specialist/index.html', 'en/privacy/index.html']) {
+  for (const file of ['index.html', 'consultoria-ia/index.html', 'en/ai-consulting/index.html', 'especialista/index.html', 'privacidade/index.html', 'en/index.html', 'en/specialist/index.html', 'en/privacy/index.html']) {
     const html = await read(file);
     assert.doesNotMatch(html, /\sstyle="|<style|\son[a-z]+="|<script>/, file);
   }

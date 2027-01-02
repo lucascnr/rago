@@ -4,10 +4,10 @@ import { readFile } from 'node:fs/promises';
 
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
 const origin = 'https://www.rago.pt';
-const translations = [['/', '/en/'], ['/especialista/', '/en/specialist/'], ['/privacidade/', '/en/privacy/']];
+const translations = [['/', '/en/'], ['/consultoria-ia/', '/en/ai-consulting/'], ['/especialista/', '/en/specialist/'], ['/privacidade/', '/en/privacy/']];
 const metadata = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 
-test('sitemap lists the six indexable canonical URLs and reciprocal translations', async () => {
+test('sitemap lists the eight indexable canonical URLs and reciprocal translations', async () => {
   assert.ok((await read('robots.txt')).includes('Sitemap: ' + origin + '/sitemap.xml'));
   const sitemap = await read('sitemap.xml');
   const entries = sitemap.match(/<url>[\s\S]*?<\/url>/g);
@@ -53,4 +53,33 @@ test('Pages has a dedicated non-indexable 404 document', async () => {
   const html = await read('404.html');
   assert.match(html, /name="robots" content="noindex"/);
   assert.doesNotMatch(html, /rel="canonical"/);
+});
+
+test('consulting pages describe a localised service and connect discovery to the existing meeting form', async () => {
+  for (const [home, path, specialist, link, title, heading] of [
+    ['/', '/consultoria-ia/', '/especialista/', 'Consultoria de IA',
+      'Consultoria de IA para empresas em Portugal', 'Consultoria em inteligência artificial para empresas'],
+    ['/en/', '/en/ai-consulting/', '/en/specialist/', 'AI consulting',
+      'AI consulting for businesses in Portugal', 'AI consulting for businesses in Portugal'],
+  ]) {
+    const homepage = await read(home.slice(1) + 'index.html');
+    const page = await read(path.slice(1) + 'index.html');
+    const discovery = homepage.split(/<p class="label">(?:Diagnóstico|Discovery)<\/p>/)[1].split('</div>')[0];
+    const anchor = 'href="' + path + '">' + link;
+    assert.ok(discovery.includes(anchor));
+    assert.ok(homepage.split('<footer')[1].includes(anchor));
+    assert.ok(page.includes('<title>' + title + ' | RAGO</title>'));
+    const headings = [...page.matchAll(/<h1>([\s\S]*?)<\/h1>/g)];
+    assert.deepEqual(headings.map(m => m[1].replace(/<[^>]+>/g, '')), [heading]);
+    assert.ok(page.includes('property="og:url" content="' + origin + path + '"'));
+    const service = metadata(page);
+    const org = metadata(homepage)['@graph'].find(node => node['@type'] === 'Organization');
+    assert.equal(service['@type'], 'Service');
+    assert.equal(service.provider['@id'], org['@id']);
+    assert.equal(service.url, origin + path);
+    assert.equal(service.areaServed.name, 'Portugal');
+    const closing = page.split('id="especialista"')[1].split('</main>')[0];
+    assert.ok(closing.includes('href="' + specialist + '"'));
+    assert.ok(closing.includes('href="' + home + '#contacto"'));
+  }
 });

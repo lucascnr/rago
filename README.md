@@ -22,9 +22,13 @@ Uma página normal, com o scroll do browser: abertura, vídeo e um bloco por ser
 - **Movimento reduzido**, sem JavaScript, ou se `inicio.js` falhar (`language.js` retira a classe `js`): tudo aparece já montado.
 - A política de segurança (`_headers`) não prevê estilos nem scripts no HTML; use classes.
 
+## Consultoria de IA
+
+As páginas de [consultoria](http://127.0.0.1:8080/consultoria-ia/) e [AI consulting](http://127.0.0.1:8080/en/ai-consulting/) usam `consultoria.css` e `sinistros.js`. A animação ilustra uma triagem com dados fictícios. O exemplo de ocultação não processa ficheiros reais. Sem JavaScript ou com movimento reduzido, o SVG mostra o resultado final e o exemplo «Proteger dados» permite comparar as duas versões da fatura.
+
 ## Idioma
 
-Português: `/`, `/especialista/` e `/privacidade/`. Inglês: `/en/`, `/en/specialist/` e `/en/privacy/`. Na primeira visita, cada URL mostra o respetivo idioma. Se o navegador preferir inglês ou não indicar um idioma suportado, a página portuguesa sugere a tradução sem redirecionar. Uma escolha explícita de inglês continua a ser respeitada nas visitas seguintes. Os URLs ingleses explícitos permanecem em inglês. O seletor PT/EN guarda a decisão do visitante no `localStorage` e mantém a página, a secção e os parâmetros do URL. Sem JavaScript, ambas as versões continuam acessíveis pelos links. Cada página inicial usa o filme no respetivo idioma: `assets/rago-video.mp4` (PT) ou `assets/rago-video-en.mp4` (EN), com locução, legendas incorporadas, poster e versão em texto no idioma da página.
+Português: `/`, `/consultoria-ia/`, `/especialista/` e `/privacidade/`. Inglês: `/en/`, `/en/ai-consulting/`, `/en/specialist/` e `/en/privacy/`. Na primeira visita, cada URL mostra o respetivo idioma. Se o navegador preferir inglês ou não indicar um idioma suportado, a página portuguesa sugere a tradução sem redirecionar. Uma escolha explícita de inglês continua a ser respeitada nas visitas seguintes. Os URLs ingleses explícitos permanecem em inglês. O seletor PT/EN guarda a decisão do visitante no `localStorage` e mantém a página, a secção e os parâmetros do URL. Sem JavaScript, ambas as versões continuam acessíveis pelos links. Cada página inicial usa o filme no respetivo idioma: `assets/rago-video.mp4` (PT) ou `assets/rago-video-en.mp4` (EN), com locução, legendas incorporadas, poster e versão em texto no idioma da página.
 
 ## Privacidade no formulário
 
