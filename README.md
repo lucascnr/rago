@@ -24,7 +24,7 @@ Uma página normal, com o scroll do browser: abertura, vídeo e um bloco por ser
 
 ## Consultoria de IA
 
-As páginas de [consultoria](http://127.0.0.1:8080/consultoria-ia/) e [AI consulting](http://127.0.0.1:8080/en/ai-consulting/) usam `consultoria.css` e `sinistros.js`. A animação ilustra uma triagem com dados fictícios. O exemplo de ocultação não processa ficheiros reais. Sem JavaScript ou com movimento reduzido, o SVG mostra o resultado final e o exemplo «Proteger dados» permite comparar as duas versões da fatura.
+As páginas de [consultoria](http://127.0.0.1:8080/consultoria-ia/) e [AI consulting](http://127.0.0.1:8080/en/ai-consulting/) usam `consultoria.css` e `faturas.js`. A animação ilustra a conferência de uma fatura em PDF, a leitura da fotografia de um recibo e um valor que não coincide com a encomenda, sempre com dados fictícios. O exemplo de ocultação não processa ficheiros reais. Sem JavaScript ou com movimento reduzido, o SVG mostra o resultado final e o exemplo «Proteger dados» permite comparar o original com a cópia.
 
 ## Idioma
 

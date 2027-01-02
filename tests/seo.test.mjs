@@ -83,3 +83,30 @@ test('consulting pages describe a localised service and connect discovery to the
     assert.ok(closing.includes('href="' + home + '#contacto"'));
   }
 });
+
+test('consulting pages answer what an AI consultancy does in plain view, and name the country', async () => {
+  for (const [file, question] of [
+    ['consultoria-ia/index.html', 'O que faz uma consultoria de IA?'],
+    ['en/ai-consulting/index.html', 'What does an AI consultancy do?'],
+  ]) {
+    const main = (await read(file)).split('<main')[1].split('</main>')[0];
+    const definition = main.match(/<section class="light tinted definition"[\s\S]*?<\/section>/)[0];
+    assert.ok(definition.includes('<h2>' + question + '</h2>'), file);
+    assert.doesNotMatch(definition, /<details/, 'the answer is visible without a click');
+    assert.match(definition, /Portugal/, file);
+    assert.ok(main.indexOf(definition) < main.indexOf('id="exemplos"'), file);
+  }
+});
+
+test('every footer links to the consulting page outside the tagline, which is hidden on phones', async () => {
+  for (const [files, path, label, tagline] of [
+    [['index.html', 'especialista/index.html', 'privacidade/index.html'], '/consultoria-ia/', 'Consultoria de IA', 'Consultoria em IA e automação · Portugal'],
+    [['en/index.html', 'en/specialist/index.html', 'en/privacy/index.html'], '/en/ai-consulting/', 'AI consulting', 'AI and automation consulting · Portugal'],
+  ]) {
+    for (const file of files) {
+      const footer = (await read(file)).split('<footer')[1];
+      assert.ok(footer.includes('<p>' + tagline + '</p>'), file);
+      assert.ok(footer.replace(/<p>[\s\S]*?<\/p>/g, '').includes('<a href="' + path + '">' + label + '</a>'), file);
+    }
+  }
+});

@@ -13,7 +13,6 @@
     g,
     hi: pick('.highlight', g),
     rects: all('.highlight rect', g),
-    clip: pick('.paperclip', g),
     places: [],
   }));
   const lanes = all('.lane').map(g => ({
@@ -35,22 +34,22 @@
     span = (a, b, t) => clamp((t - a) / (b - a)),
     smooth = x => x * x * (3 - 2 * x),
     ease = x => 1 - Math.pow(1 - x, 3);
-  // A segunda mensagem reserva tempo para comparar a fatura com a cópia.
+  // A segunda mensagem reserva tempo para comparar o recibo com a cópia.
   const step = 3100,
     privacyHold = 2350,
     maskAt = step + 1600;
   const end = step * 2 + privacyHold + 2650;
-  const invoice = pick('.invoice');
-  const protectedHeader = pick('.protected', invoice);
-  const fields = all('.personal', invoice).map(el => ({ el, sample: el.textContent }));
+  const receipt = pick('.receipt');
+  const protectedHeader = pick('.protected', receipt);
+  const fields = all('.personal', receipt).map(el => ({ el, sample: el.textContent }));
   const subject = pick('.subject'),
     originalTitle = subject.textContent;
   let masked, phase;
-  function showInvoice(ms) {
+  function showReceipt(ms) {
     const hideFields = ms >= maskAt;
     if (masked !== hideFields) {
       masked = hideFields;
-      invoice.classList.toggle('masked', masked);
+      receipt.classList.toggle('masked', masked);
       for (const { el, sample } of fields) {
         el.textContent = masked ? sample.replace(/\S/g, '•') : sample;
       }
@@ -92,7 +91,6 @@
         const el = pick(selector, mail.g);
         const b = el.getBBox(),
           rect = mail.rects[i];
-        if (i === 2) attr(mail.clip, 'x', b.x - 31);
         attr(rect, 'x', b.x - 2.9);
         attr(rect, 'width', b.width + 5.8);
         return b.x + b.width / 2;
@@ -103,9 +101,9 @@
   // Todas as linhas passam pelo símbolo da RAGO e terminam na coluna correspondente.
   function route(i) {
     const from = mails[i].places,
-      targets = [79, 223, 407];
+      targets = [79, 234, 407];
     lanes.forEach(({ line, track, pin }, k) => {
-      const x = i === 1 && k === 1 ? 276 : from[k],
+      const x = from[k],
         tx = targets[k];
       const start = 'M' + x + ' 155 C' + x + ' 183 ' + (x + (276 - x) * 0.23) + ' 187 276 198';
       const finish = ' C' + (276 + (tx - 276) * 0.65) + ' 211 ' + tx + ' 218 ' + tx + ' 243';
@@ -116,7 +114,7 @@
     });
   }
   function paint(ms) {
-    showInvoice(ms);
+    showReceipt(ms);
     // Parar o relógio dos três envios antes do segundo impulso de luz.
     const elapsed = ms - Math.min(privacyHold, Math.max(0, ms - step - 250));
     const current = Math.min(2, Math.floor(elapsed / step)),

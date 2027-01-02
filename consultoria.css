@@ -69,6 +69,7 @@ main .shell {
   stroke-linejoin: round;
   flex: none;
 }
+.definition,
 .examples,
 .questions {
   padding-block: clamp(2.875rem, 4.2vw, 4.375rem);
@@ -100,7 +101,7 @@ main .eyebrow {
 }
 .collection {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 2.1rem;
   align-items: start;
   border-block: 1px solid var(--line);
@@ -208,10 +209,19 @@ details[open] .plus {
 .sample [aria-hidden='true'] {
   color: #02695a;
 }
+.definition .shell,
 .questions .shell {
   display: grid;
   grid-template-columns: 36% 57%;
   gap: 7%;
+}
+.explanation p {
+  max-width: 62ch;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.56;
+}
+.explanation p + p {
+  margin-top: 1rem;
 }
 .answers details {
   border-bottom: 1px solid var(--line);
@@ -348,6 +358,7 @@ details[open] .plus {
   .meta {
     font-size: 0.875rem;
   }
+  .definition,
   .examples,
   .questions {
     padding-block: 2.25rem 2.6rem;
@@ -383,8 +394,12 @@ details[open] .plus {
   .sample {
     margin-left: 3rem;
   }
+  .definition .shell,
   .questions .shell {
     display: block;
+  }
+  .explanation {
+    margin-top: 1.1rem;
   }
   .answers {
     margin-top: 1.5rem;
@@ -396,6 +411,12 @@ details[open] .plus {
   }
   .bio img {
     width: 3.56rem;
+  }
+}
+@media (max-width: 335px) {
+  .actions {
+    flex-direction: column;
+    align-items: start;
   }
 }
 @media (max-width: 370px) {
@@ -461,8 +482,10 @@ details[open] .plus {
   flex: none;
   color: #b9d1e9;
 }
+/* Guarda o lugar do botão para a página não saltar quando ele aparece. */
 .toggle[hidden] {
-  display: none;
+  display: grid !important;
+  visibility: hidden;
 }
 .toggle:before {
   content: '';
@@ -629,14 +652,13 @@ details[open] .plus {
   }
 }
 
-.transfer .paperclip {
-  color: #75f3d9;
-}
-.transfer .exception .mark.loc {
+.transfer .exception .mark.loc,
+.transfer .diff {
   fill: #ffce86;
 }
-.transfer .exception .paperclip {
-  color: #ffce86;
+.transfer .diff {
+  font-size: 20px;
+  font-weight: 700;
 }
 .transfer .status {
   font-weight: 655;
@@ -649,11 +671,29 @@ details[open] .plus {
   fill: #b9cce6;
   font-size: 22.5px;
 }
-.transfer .attachments {
-  font-size: 22.5px;
+.transfer .receipt .bodytext {
+  font-size: 19.5px;
 }
-.transfer .invoice .bodytext {
-  font-size: 21px;
+:lang(en) .transfer .receipt .bodytext {
+  font-size: 18.6px;
+}
+.transfer .loc {
+  fill: none;
+}
+/* A fotografia do recibo: letras de papel e barras que tapam os dados pessoais. */
+.transfer .shot,
+.transfer .shot.personal,
+.transfer .shot .personal,
+.transfer .masked .shot .personal {
+  fill: #2c3440;
+  letter-spacing: -0.02em;
+}
+.transfer .cover {
+  fill: #063f45;
+  opacity: 0;
+}
+.transfer .masked .cover {
+  opacity: 1;
 }
 .transfer .protected .mailhead,
 .transfer .masked .personal {
@@ -676,22 +716,31 @@ details[open] .plus {
   }
 }
 
-/* Usar a largura disponível para comparar a fatura com a cópia. */
+/* Usar a largura disponível para comparar o original com a cópia. */
 @media (min-width: 901px) {
   @supports selector(details::details-content) {
     .service {
       display: contents;
     }
-    .service summary {
+    /* Seis cartões em duas filas de três; a explicação abre por baixo, a toda a largura. */
+    .collection {
+      row-gap: 1.75rem;
+    }
+    .service summary,
+    .service:first-child summary,
+    .service:last-child summary {
       grid-row: 1;
-      padding-inline: clamp(0.75rem, 1.4vw, 2rem);
+      padding-inline: clamp(0.75rem, 1.8vw, 2rem);
       border-left: 1px solid var(--line);
     }
-    .service:first-child summary {
+    .service:nth-child(n + 4) summary {
+      grid-row: 2;
+    }
+    .service:nth-child(3n + 1) summary {
       padding-left: 0;
       border-left: 0;
     }
-    .service:last-child summary {
+    .service:nth-child(3n) summary {
       padding-right: 0;
     }
     .service:not([open])::details-content {
@@ -703,7 +752,6 @@ details[open] .plus {
       gap: 2rem;
       align-items: center;
       justify-content: space-between;
-      margin-top: 1.75rem;
       padding-top: 1.6rem;
       border-top: 1px solid var(--line);
     }
