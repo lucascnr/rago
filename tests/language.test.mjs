@@ -29,7 +29,7 @@ test('browser language preferences do not change the default page or choice', ()
   }
 });
 test('no redundant language banner remains on any localized page', async () => {
-  for (const file of ['index.html','especialista/index.html','privacidade/index.html','en/index.html','en/specialist/index.html','en/privacy/index.html']) {
+  for (const file of ['index.html','consultoria-ia/index.html','en/ai-consulting/index.html','especialista/index.html','privacidade/index.html','en/index.html','en/specialist/index.html','en/privacy/index.html']) {
     const html = await readFile(new URL('../'+file,import.meta.url),'utf8');
     assert.doesNotMatch(html,/language-hint|View this page in English/);
     assert.match(html,/data-language="(?:pt|en)"/);
@@ -53,7 +53,7 @@ test('no storage: explicit choice still works; internal navigation retains it', 
   assert.equal(x.redirected,undefined);assert.equal(x.clean,undefined);assert.equal(x.internal.href,'https://www.rago.pt/especialista/?lang=pt');
 });
 test('all locales contain working links, reciprocal alternates and contact routes', async () => {
-  for(const [file,lang,path,other] of [['index.html','pt-PT','/','/en/'],['especialista/index.html','pt-PT','/especialista/','/en/specialist/'],['en/index.html','en-GB','/en/','/'],['en/specialist/index.html','en-GB','/en/specialist/','/especialista/']]) {
+  for(const [file,lang,path,other] of [['index.html','pt-PT','/','/en/'],['consultoria-ia/index.html','pt-PT','/consultoria-ia/','/en/ai-consulting/'],['en/ai-consulting/index.html','en-GB','/en/ai-consulting/','/consultoria-ia/'],['especialista/index.html','pt-PT','/especialista/','/en/specialist/'],['en/index.html','en-GB','/en/','/'],['en/specialist/index.html','en-GB','/en/specialist/','/especialista/']]) {
     const html = await readFile(new URL('../'+file,import.meta.url),'utf8');
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.ok(html.includes(`rel="canonical" href="https://www.rago.pt${path}"`));
@@ -61,4 +61,12 @@ test('all locales contain working links, reciprocal alternates and contact route
     assert.ok(html.includes(`href="${other}?lang=${lang==='pt-PT'?'en':'pt'}"`));
     assert.ok(html.includes('mailto:contacto@rago.pt'));assert.ok(html.includes('https://www.instagram.com/rago.pt/'));assert.ok(html.includes('https://www.linkedin.com/company/rago-pt/'));assert.equal(html.includes('<form id="contact-form"'), path === '/' || path === '/en/');
   }
+});
+
+test('consulting links retain the section and query in both directions', () => {
+  const pt = navigate('/consultoria-ia/?utm_source=test#exemplos', ['pt-PT']);
+  assert.equal(pt.links[1].href, 'https://www.rago.pt/en/ai-consulting/?utm_source=test&lang=en#exemplos');
+  const en = navigate('/en/ai-consulting/?utm_source=test#perguntas', ['en']);
+  assert.equal(en.links[0].href, 'https://www.rago.pt/consultoria-ia/?utm_source=test&lang=pt#perguntas');
+  assert.equal(navigate('/consultoria-ia/', [], 'en').redirected, 'https://www.rago.pt/en/ai-consulting/');
 });

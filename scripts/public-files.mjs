@@ -3,6 +3,7 @@ import { access } from 'node:fs/promises';
 // Direct Upload manifest: do not infer public files from every tracked path.
 export const publicFiles = [
   'index.html', 'en/index.html', 'especialista/index.html', 'en/specialist/index.html',
+  'consultoria-ia/index.html', 'en/ai-consulting/index.html', 'consultoria.css', 'faturas.js',
   'privacidade/index.html', 'en/privacy/index.html', '404.html',
   'style.css', 'site.js', 'inicio.js', 'espiral.js', 'paginas.js', 'language.js', 'robots.txt', 'sitemap.xml',
   'assets/dm-sans-LICENSE.txt', 'assets/dm-sans.woff2',

@@ -53,7 +53,7 @@ test('client data protection is stated in the opening and development block, and
   }
 });
 
-test('the consulting line is not repeated: it stays in the opening only', async () => {
+test('the consulting tagline is not repeated in services outside the discovery link', async () => {
   for (const [file, term, label, discovery] of [
     ['index.html', /consultoria/i, 'O que fazemos', 'Oportunidades e prioridades'],
     ['en/index.html', /consulting/i, 'What we do', 'Opportunities and priorities'],
@@ -62,7 +62,10 @@ test('the consulting line is not repeated: it stays in the opening only', async 
     const hero = html.match(/<section class="abertura">[\s\S]*?<\/section>/)[0];
     const scenes = html.match(/<section class="servicos"[\s\S]*?<\/section>/)[0].replace(/<\/?strong>/g, '');
     assert.match(hero, term, file);
-    assert.doesNotMatch(scenes, term, file);
+    const links = scenes.match(/<a class="link" href="\/(?:consultoria-ia|en\/ai-consulting)\/">[\s\S]*?<\/a>/g);
+    assert.equal(links?.length, 1, file);
+    assert.match(links[0], term, file);
+    assert.doesNotMatch(scenes.replace(links[0], ''), term, file);
     assert.ok(scenes.includes('<p class="eyebrow">' + label + '</p>'), file);
     assert.ok(scenes.includes('<h3>' + discovery + '</h3>'), file);
   }
@@ -77,7 +80,7 @@ test('mobile hero meeting and privacy text has a high-contrast backing without c
   assert.match(rule[1], /box-shadow: 0 0 0 0\.28rem #0a172e;/);
   assert.match(css, /\.abertura \.hero \.duration\.protecao a \{\s*text-decoration-color: #b7c8de;/);
   for (const file of ['index.html', 'en/index.html']) {
-    assert.match(await read(file), /\/style\.css\?v=37/);
+    assert.match(await read(file), /\/style\.css\?v=38/);
   }
   const luminance = hex => {
     const channels = hex.match(/../g).map(c => parseInt(c, 16) / 255)
